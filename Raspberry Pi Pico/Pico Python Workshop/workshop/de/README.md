@@ -20,8 +20,10 @@ zwei 1 kΩ in Reihe). Nicht jedes gelieferte Kit enthält diese Teile.
 Folien-Website][slides-site] — das Repository muss nicht geklont werden.
 
 **Die nächste Präsentation freischalten:** Tag 1 ist offen. Bearbeitet am Ende
-jedes Tages das Abschlussticket mit fünf Fragen, verbessert Fehler mithilfe der
-Hinweise und notiert das angezeigte Passwort. Gebt es ein, um die Präsentation
+jedes Tages das Abschlussticket mit fünf Fragen und gebt alle Antworten zusammen
+ab. Lest bei Bedarf die verlinkten Folien und versucht es mit einem leeren Test
+und anderen Fragevarianten erneut. Notiert nach einem vollständig richtigen
+Versuch das Passwort. Gebt es ein, um die Präsentation
 des nächsten Tages zu öffnen. An Tag 5 gibt es stattdessen einen Abschlusscode.
 Arbeitsblätter, Downloads und Schaltbilder bleiben ohne Passwort zugänglich.
 

@@ -8,7 +8,7 @@ its exact connection table.
 | Test | Component and expected result | Build diagram |
 |---|---|---|
 | [`01_onboard_led.py`](01_onboard_led.py) | onboard LED blinks | [Pico only; no external wiring](../../diagrams/onboard-led.html) |
-| [`02_external_led.py`](02_external_led.py) | ordinary LED on GP15 blinks | [ordinary LED](../../diagrams/ordinary-led.html) |
+| [`day1_04_external_led_test.py`](day1_04_external_led_test.py) | ordinary LED on GP15 blinks | [ordinary LED](../../diagrams/ordinary-led.html) |
 | [`03_button.py`](03_button.py) | GP13 reports each press and release | [button only](../../diagrams/button-only.html) |
 | [`04_potentiometer.py`](04_potentiometer.py) | GP26 reports raw and percentage values | [potentiometer only](../../diagrams/potentiometer-only.html) |
 | [`05_rgb_pixels.py`](05_rgb_pixels.py) | one GP16 pixel moves and changes colour | [8-RGB module](../../diagrams/rgb8-module.html) |

@@ -4,10 +4,18 @@
 
 Organise repeated code into functions and bring eight RGB pixels to life.
 
+**Today's two phases:** about 30 minutes learning functions and loops together,
+with Thonny examples and no new wiring. Then work in pairs at your own pace:
+add and test RGB, followed by your main project, Pixel Pet. The slides announce
+the end of the together phase and the project start; use their staged directions.
+
 **Python:** imports, functions, parameters, return values, lists, tuples,
 `for`, `range`, indexes, nested loops, local variables<br>
 **Hardware:** Freenove 8-RGB LED module, potentiometer<br>
 ## 1. Meet the RGB module
+
+Keep the Day 2 LED, button and potentiometer in place on the 65-column board.
+Add only the RGB module and its three cables; the RGB test ignores GP13/GP15.
 
 Look at the physical module first: it has eight individually controllable
 RGB LEDs. Each can mix red, green, and blue, so the same component can show
@@ -41,7 +49,7 @@ BLUE = (0, 0, 30)
 In `GREEN`, red is `0`, green is `30`, and blue is `0`.
 Keep values low; `255, 255, 255` is unnecessarily bright.
 
-Run [`code/day-3/01_neopixel_colours.py`](../../code/day-3/01_neopixel_colours.py).
+Run [`code/day-3/day3_01_neopixel_colours.py`](../../code/day-3/day3_01_neopixel_colours.py).
 
 Create the hardware object before using `pixels`:
 
@@ -119,7 +127,7 @@ tuple and call `pixels.write()` again; exactly that LED should change.
 
 What error do you predict for `pixels[8]`?
 
-Run [`code/day-3/02_pixel_functions.py`](../../code/day-3/02_pixel_functions.py).
+Run [`code/day-3/day3_02_pixel_functions.py`](../../code/day-3/day3_02_pixel_functions.py).
 Find:
 
 - a function with no parameter;
@@ -153,15 +161,15 @@ A function is a promise: given suitable inputs, it performs one named job.
 
 ## Daily build: Pixel Pet
 
-Keep the RGB module on GP16. Add the potentiometer on GP26 using 3.3 V and GND.
-There is no ordinary LED in this build.
+Keep the RGB module on GP16 and Day 2's potentiometer on GP26 using 3.3 V and
+GND. Keep the ordinary LED and button too; this program does not use them.
 
 Use the complete
 [NeoPixel-and-potentiometer diagram and connection table](../../diagrams/neopixel-and-potentiometer.html):
 
 ![Eight RGB pixels connected by jumper cables with a GP26 potentiometer](../../diagrams/neopixel-and-potentiometer.png)
 
-Keep the three RGB connections from the Day 3 diagram, then add:
+Keep the three RGB connections and check the existing potentiometer connections:
 
 | Potentiometer pin | Connection |
 |---|---|
@@ -169,11 +177,11 @@ Keep the three RGB connections from the Day 3 diagram, then add:
 | centre `WIPER` | GP26 / ADC0 |
 | `GND` outer pin | the same common GND rail as RGB `IN G` |
 
-Stop the RGB test and disconnect USB before adding the potentiometer. Partner
-check the three new contacts, reconnect, and print raw ADC values before
-starting the Pixel Pet.
+Stop the RGB test and disconnect USB. Partner-check the three RGB connections
+and the three existing potentiometer connections without rebuilding them.
+Reconnect and print raw ADC values before starting the Pixel Pet.
 
-Start from [`code/day-3/03_pixel_pet_1_starter.py`](../../code/day-3/03_pixel_pet_1_starter.py).
+Start from [`code/day-3/day3_03_pixel_pet_1_starter.py`](../../code/day-3/day3_03_pixel_pet_1_starter.py).
 The knob controls the pet's “energy”:
 
 - 0-32%: sleepy, slow blue pulse;
@@ -214,7 +222,9 @@ No three-argument `range()` or `%` operator is needed.
 ## Exit ticket
 
 Open the [five-question test](../../slides/exit-ticket.html?day=3&lang=en).
-Choose one answer per question and use the hints to correct mistakes.
+Answer all five questions before submitting. If the attempt is unsuccessful,
+open the linked review slides in a separate tab, then return and start a fresh
+attempt. Answers are blank each time; question variants and answer order change.
 After five correct answers, write down the password for the Day 4 presentation.
 
 Discuss afterwards:

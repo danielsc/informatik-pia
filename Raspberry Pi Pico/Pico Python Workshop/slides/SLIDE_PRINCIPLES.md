@@ -10,6 +10,43 @@ The slides provide the explicit teaching and guided practice. The daily
 Markdown lesson provides the student lab, detailed wiring instructions, code
 links, and extension work.
 
+Start each day with an approximately 30-minute interactive concept session.
+Teach all programming prerequisites for its examples and project before the
+self-paced practical section. Opening activities use no new wiring: Local
+Python 3, the onboard LED, or a checked circuit from a previous day. Every
+runnable activity links a complete downloadable sample. Afterwards, slides
+must provide visible, staged directions without relying on another class-wide
+lecture; name the main project and its starting file explicitly.
+Day 1 is the exception to self-paced hardware preparation: after the concept
+opening, the teacher guides the first external-LED build, unplugged check and
+test with the whole class. Allow additional shared build time and bring
+everyone to a working LED before launching independent project work.
+
+## Daily structure and transition map
+
+Every deck opens with a visible two-phase overview: about 30 minutes learning
+together, then independent work in pairs at their own pace. An explicit slide
+ends the together phase and gives the first independent action. When hardware
+preparation comes first, a separate slide announces the main-project start.
+On Day 1, hardware preparation remains teacher-led: slide 20 introduces the
+guided build, and slide 27 ends the together phase and launches Secret Signal.
+All necessary programming explanations precede the independent-work boundary;
+later slides guide application, component checks and incremental project work.
+Safety checks and individual help do not constitute another class-wide lesson.
+
+The same slide numbers apply to English and German:
+
+| Day | Two-phase overview | Independent work begins | Main project begins |
+|---|---|---|---|
+| 1 | 3 | 27: after the guided external-LED build/check/test (slides 20–26) | 27: Secret Signal |
+| 2 | 3 | 19: add/test button, then potentiometer | 29: three-round reaction game |
+| 3 | 3 | 16: add/test the RGB module | 21: Pixel Pet |
+| 4 | 3 | 15: build/test protected sensor, then buzzer | 23: Proximity Alarm |
+| 5 | 3 | 14: inspect/retest the retained circuit | 21: Parking Assistant implementation |
+
+Keep this map current when changing slide order, along with semantic quiz
+review targets. Audit visible directions and presenter notes, not just headings.
+
 ## 1. Write for students in the room
 
 - Every visible heading, label, question, and instruction must make sense to a
@@ -93,7 +130,8 @@ For each circuit:
 Combined circuits must be introduced as layered builds. Students retest each
 known-working layer before running the combined program.
 
-Prefer additive hardware transitions within a day. If a later task needs a
+Use additive hardware transitions across days on the classroom's 65-column
+breadboard. Introduce builder/checker roles before the Day 1 LED build. If a later task needs a
 component that is already connected safely, keep it in place and add the next
 component around it. Explicitly say when the current program ignores connected
 hardware. Require dismantling only for safety, pin conflicts, space, or the

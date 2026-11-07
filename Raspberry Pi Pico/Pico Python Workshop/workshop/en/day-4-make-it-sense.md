@@ -4,10 +4,20 @@
 
 Measure distance safely, handle unreliable data, and prototype an alarm.
 
+**Today's two phases:** about 30 minutes learning measurement, `None`, timeouts,
+dictionaries and test rules together, without new wiring. Then work in pairs
+at your own pace: build/check/test the sensor, then the buzzer, followed by
+your main project, the Proximity Alarm. The slides announce both transitions.
+Run the complete alarm example only after both component tests pass.
+
 **Python:** sensor functions, return values, `None`, dictionaries, timeouts,
 requirements, test cases<br>
 **Hardware:** HC-SR04, passive buzzer and NPN driver<br>
 ## Safety gate
+
+Keep the Day 3 LED, button, potentiometer and RGB module in place.
+Extend the 65-column build with the protected sensor, then its buzzer driver;
+do not move existing components or join the 3.3 V and 5 V rails.
 
 The HC-SR04 is a 5 V device, but Pico GPIO is 3.3 V-only. You must add the
 1 kΩ/2 kΩ Echo voltage divider described in
@@ -39,7 +49,7 @@ driver. Never omit the divider.
 
 ## 1. Measure a round trip
 
-Run [`code/day-4/01_distance_sensor.py`](../../code/day-4/01_distance_sensor.py).
+Run [`code/day-4/day4_01_distance_sensor.py`](../../code/day-4/day4_01_distance_sensor.py).
 The sensor sends an ultrasonic pulse and times its return:
 
 ```text
@@ -109,7 +119,7 @@ For comparison and attribution, see the official Freenove
 and [Buzzer lesson](https://docs.freenove.com/projects/fnk0063/en/latest/fnk0063/codes/Python/7_Buzzer.html).
 The local diagram is original course artwork informed by that source.
 
-Run [`code/day-4/02_buzzer_test.py`](../../code/day-4/02_buzzer_test.py). Start with
+Run [`code/day-4/day4_02_buzzer_test.py`](../../code/day-4/day4_02_buzzer_test.py). Start with
 brief sounds and low PWM duty. Visual-only participation is always acceptable.
 
 ## 4. A dictionary holds configuration
@@ -142,7 +152,7 @@ Changing configuration should not require rewriting measurement logic.
 
 ## Daily build: Proximity Alarm Prototype
 
-Run [`code/day-4/03_proximity_alarm.py`](../../code/day-4/03_proximity_alarm.py).
+Run [`code/day-4/day4_03_proximity_alarm.py`](../../code/day-4/day4_03_proximity_alarm.py).
 Today the Shell and onboard LED provide visual information; tomorrow the RGB
 module replaces them.
 
@@ -156,8 +166,8 @@ the Pico's onboard LED; no external LED is required.
 Build in layers:
 
 1. Stop the separate tests and disconnect USB.
-2. Keep the verified sensor divider and add the buzzer circuit in the positions
-   shown by the combined diagram.
+2. Keep the verified sensor divider and tested buzzer circuit in their existing
+   positions. Add nothing; the combined diagram shows the same retained build.
 3. Compare every combined connection with the HTML table.
 4. Ask an instructor to check 5 V, the divider, transistor `E/B/C`, and common
    ground.
@@ -196,7 +206,9 @@ sound. Boundary values such as exactly 25 cm are especially important.
 ## Exit ticket
 
 Open the [five-question test](../../slides/exit-ticket.html?day=4&lang=en).
-Choose one answer per question and use the hints to correct mistakes.
+Answer all five questions before submitting. If the attempt is unsuccessful,
+open the linked review slides in a separate tab, then return and start a fresh
+attempt. Answers are blank each time; question variants and answer order change.
 After five correct answers, write down the password for the Day 5 presentation.
 
 Discuss afterwards:

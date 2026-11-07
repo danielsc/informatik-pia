@@ -7,6 +7,13 @@ Verbindungstabelle unter dem skalierbaren HTML-Diagramm.
 
 ## Regeln für jeden Aufbau
 
+Das Kurs-Breadboard hat **65 waagerechte Lochspalten**. Lasst fertige Bauteile
+stecken und erweitert den Aufbau über die Tage anhand des vollständigen
+Diagramms der jeweiligen Stufe. Einzelne Lehrkraft-Testdiagramme verlangen
+keinen Abbau der Schülerschaltung. Vor der externen LED an Tag 1 gilt:
+Eine Person verkabelt ohne USB, die andere prüft jede Verbindung; erst dann
+verbinden beide gemeinsam USB.
+
 1. Stoppt das Programm und trennt USB, bevor ihr Kabel oder Bauteile verändert.
 2. Baut nur nach dem Kursdiagramm für die aktuelle Aktivität.
 3. Steckt nur ein Kabel oder Bauteilbein in jedes Breadboard-Loch.

@@ -43,19 +43,18 @@
       </section>
 
       <section>
-        <p class="eyebrow">Today’s route</p>
-        <h2>Four steps to a tested system</h2>
-        <div class="flow equal-flow">
-          <div class="flow-box">Agree on behaviour</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Retest each hardware layer</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Add one function at a time</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Run written test cases</div>
+        <p class="eyebrow">Today's route</p>
+        <h2>Learn together, then build your product</h2>
+        <p class="activity watch">Watch and discuss · Two clearly separated phases</p>
+        <div class="grid-2">
+          <div class="card"><h3>1 · Together · About 30 minutes</h3><p>Requirements, expected results, function jobs, configuration and shutdown. Predict fixed-value tests and try colour lookup in Local Python 3. No new wiring.</p></div>
+          <div class="card"><h3>2 · In pairs · Your own pace</h3><p>Inspect and retest the retained circuit. Then implement your main project, the Parking Assistant: complete and test one function at a time using the starter and following slides.</p></div>
         </div>
-        <div class="callout warning"><p>Do not wire everything and start the final endless loop as one first test.</p></div>
+        <div class="callout warning"><p>Work in pairs at your own pace. Keep the Day 4 circuit intact; do not rebuild it or start with an untested final loop.</p></div>
         <aside class="notes">
           This follows the TEALS Unit 8 project cycle but applies it to a constrained,
           already-chosen physical product.
-        </aside>
+          Teach the complete opening before any independent hardware work. Explicitly end the together phase at the practical transition. Pairs then follow visible stages independently; do not plan another whole-class concept lesson.</aside>
       </section>
 
       <section class="section-slide">
@@ -84,7 +83,7 @@
         </aside>
       </section>
 
-      <section>
+      <section id="parking-states">
         <p class="eyebrow">Baseline requirements</p>
         <h2>Every input belongs to one state</h2>
         <p class="activity paper">On paper · Check every boundary</p>
@@ -103,7 +102,7 @@
         </aside>
       </section>
 
-      <section>
+      <section id="testable-requirements">
         <p class="eyebrow">From requirement to test</p>
         <h2>Use an exact setup and expected result</h2>
         <p class="activity paper">On paper · Complete the missing expected result</p>
@@ -125,117 +124,7 @@
 
       <section class="section-slide">
         <span class="section-number">02</span>
-        <p class="eyebrow">Part 2 · Hardware integration</p>
-        <h2>Keep the Day 4 build; add colour</h2>
-        <p class="lede">Sensor and buzzer are already together from Day 4. Retain and retest them. Only the RGB module and final software integration are new today.</p>
-        <aside class="notes">
-          Disconnect USB. Prepare the final diagram and all three earlier test files.
-        </aside>
-      </section>
-
-      <section class="diagram-slide">
-        <div class="diagram-header">
-          <div><p class="eyebrow">Build while unplugged · Final circuit</p><h2>Complete parking assistant</h2></div>
-          <a class="diagram-link" href="../../diagrams/parking-assistant.html">Exact diagram + table</a>
-        </div>
-        <div class="diagram-frame">
-          <img src="../../diagrams/parking-assistant.png" alt="Complete parking assistant: retained protected HC-SR04 on GP18/GP19 and transistor buzzer on GP14, plus off-board 8-RGB module on GP16, with separate 5 V and 3.3 V supplies and common ground.">
-        </div>
-        <aside class="notes">
-          This diagram belongs to parking_assistant_1_starter.py. Identify all three
-          subsystems: retained sensor on GP18/GP19, retained buzzer control on GP14,
-          new RGB data on GP16. Do not rebuild the Day 4 base. Move an existing connection
-          only if the final layout requires it, while unplugged, then retest.
-          Both modules remain off-board with male–female jumpers.
-          Instructor checks every power domain before USB.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Two voltages, one common ground</p>
-        <h2>Power each part from the correct source</h2>
-        <p class="activity watch">Watch and discuss · Point to each route on the diagram</p>
-        <div class="grid-3">
-          <div class="card"><h3>5 V / VBUS</h3><p>HC-SR04 VCC and passive buzzer power.</p></div>
-          <div class="card"><h3>3.3 V</h3><p>RGB module power and Pico GPIO logic.</p></div>
-          <div class="card"><h3>GND</h3><p>Every subsystem shares the same reference.</p></div>
-        </div>
-        <div class="callout danger" style="margin-top: 0.7em;"><p>HC-SR04 Echo still passes through the 1 kΩ/2 kΩ divider before GP18.</p></div>
-        <aside class="notes">
-          Students should trace the Echo divider and transistor driver from memory,
-          then verify against the exact table.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Layer 1 · Sensor</p>
-        <h2>Retain, inspect, and rerun the known test</h2>
-        <p class="activity build">Check while unplugged · Instructor checks before USB</p>
-        <ol>
-          <li>Keep the Day 4 HC-SR04 and Echo divider; do not rebuild them.</li>
-          <li>Check VBUS, GND, GP19 Trigger, and protected GP18 Echo.</li>
-          <li>Reconnect and run <a href="../../code/day-4/01_distance_sensor.py" download="01_distance_sensor.py"><code>01_distance_sensor.py</code></a>.</li>
-          <li>Confirm a flat target produces believable distances and no echo produces <code>None</code>.</li>
-        </ol>
-        <aside class="notes">
-          No new sensor layer today. Keep the HC-SR04 off-board with male–female jumpers.
-          Retest before adding RGB. Record any problem before changing a wire.
-          Reuse the earlier downloaded test or click its filename to download it again.
-          Open from Downloads in Thonny's left computer Files pane, select MicroPython
-          (Raspberry Pi Pico), and click the green play button after the circuit check.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Layer 2 · Sound</p>
-        <h2>Retest the buzzer already built on Day 4</h2>
-        <p class="activity build">Check while unplugged · Check transistor E/B/C</p>
-        <ol>
-          <li>Stop the sensor test and unplug USB.</li>
-          <li>Keep the passive buzzer, S8050, and 1 kΩ base resistor on GP14. Check E/B/C; add nothing.</li>
-          <li>Reconnect and run <a href="../../code/day-4/02_buzzer_test.py" download="02_buzzer_test.py"><code>02_buzzer_test.py</code></a>.</li>
-          <li>Rerun the distance test to prove the sensor still works.</li>
-        </ol>
-        <aside class="notes">
-          A regression is when a previously working part stops after a change. Use
-          the word only after explaining it in this concrete context.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Layer 3 · Colour</p>
-        <h2>Add the RGB module on 3.3 V</h2>
-        <p class="activity build">Build while unplugged · Use the header marked IN</p>
-        <ol>
-          <li>Stop and unplug. Keep the RGB module off-board; use male–female jumpers, <code>IN S</code> to GP16.</li>
-          <li>Connect <code>IN V</code> to 3.3 V and <code>IN G</code> to common GND.</li>
-          <li>Partner + instructor check while unplugged; then reconnect and run <a href="../../code/day-3/01_neopixel_colours.py" download="01_neopixel_colours.py"><code>01_neopixel_colours.py</code></a>.</li>
-          <li>Rerun sensor and buzzer tests once more.</li>
-        </ol>
-        <aside class="notes">
-          The full parking-assistant diagram immediately precedes this layered task,
-          so every connection is introduced in context. Keep RGB values low.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Final unplugged check</p>
-        <h2>Read the table aloud</h2>
-        <p class="activity build">Partner + instructor check · USB remains disconnected</p>
-        <div class="grid-2">
-          <div class="card"><h3>Partner traces</h3><p>Every signal, voltage, ground, divider resistor, transistor lead, and RGB IN pin.</p></div>
-          <div class="card"><h3>Instructor confirms</h3><p>No 5 V reaches GPIO, both grounds are common, and every protection part is present.</p></div>
-        </div>
-        <div class="callout danger" style="margin-top: 0.7em;"><p>Only after this check may the final program be connected to live hardware.</p></div>
-        <aside class="notes">
-          Use the HTML connection table, not visual memory alone. One student reads;
-          one points; then swap for the critical Echo and buzzer paths.
-        </aside>
-      </section>
-
-      <section class="section-slide">
-        <span class="section-number">03</span>
-        <p class="eyebrow">Part 3 · Software architecture</p>
+        <p class="eyebrow">Part 2 · Plan and test functions together</p>
         <h2>Give each function one job</h2>
         <p class="lede">Small jobs can be tested before the endless loop uses them together.</p>
         <aside class="notes">
@@ -279,10 +168,10 @@ sound_zone(zone)
         </aside>
       </section>
 
-      <section>
+      <section id="isolated-tests">
         <p class="eyebrow">Test logic without the sensor</p>
         <h2>Use fixed values first</h2>
-        <p class="activity">Try in Thonny · Run before the endless loop</p>
+        <p class="activity watch">Discuss · Predict these tests; run them later in your completed function</p>
         <pre><code class="language-python" data-trim>
 print(classify_distance(100))   # safe
 print(classify_distance(40))    # caution
@@ -291,15 +180,17 @@ print(classify_distance(None))  # invalid
         </code></pre>
         <div class="callout"><p>If this test fails, the problem is classification logic—not sensor wiring.</p></div>
         <aside class="notes">
+          Opening: predict only; do not call an undefined or unfinished starter function. During independent implementation, return here and run these fixed-value tests after completing classify_distance.
+
           Students add temporary print tests after completing classify_distance.
           Remove or comment them only after all expected states appear.
         </aside>
       </section>
 
-      <section>
+      <section id="parking-colours">
         <p class="eyebrow">Configuration lookup</p>
         <h2>The state selects its colour</h2>
-        <p class="activity watch">Watch and discuss · Predict the tuple</p>
+        <p class="activity">Try in Thonny · Local Python 3 · Predict the tuple, then run</p>
         <pre><code class="language-python" data-trim>
 ZONE_COLOURS = {
     "safe": (0, 20, 0),
@@ -309,9 +200,13 @@ ZONE_COLOURS = {
 }
 
 colour = ZONE_COLOURS["caution"]
+print(colour)
         </code></pre>
         <div class="callout success"><p>The result is <code>(25, 8, 0)</code>: low red plus some green produces amber.</p></div>
+        <p class="tiny"><a href="../../code/day-5/day5_00_zone_colours.py" download="day5_00_zone_colours.py"><code>day5_00_zone_colours.py</code></a></p>
         <aside class="notes">
+          Run the complete hardware-free sample. Change the lookup key to stop or invalid and predict the printed tuple; no pixel controller is created.
+
           This reuses Day 4 dictionary lookup and Day 3 RGB tuples. No new concept is
           introduced here.
         </aside>
@@ -336,11 +231,127 @@ while True:
       </section>
 
       <section class="section-slide">
-        <span class="section-number">04</span>
-        <p class="eyebrow">Part 4 · Implement and prove</p>
-        <h2>Complete one function at a time</h2>
-        <p class="lede">Working evidence decides when to move on—not how much code has been typed.</p>
+        <span class="section-number">03</span>
+        <p class="eyebrow">Part 3 · The together phase is over</p>
+        <h2>Now inspect and retest in pairs</h2>
+        <p class="activity">Independent work · Follow the next slides at your own pace</p>
+        <p class="lede">Stop and unplug USB. Keep the complete Day 4 build. Check the next diagram, then retest sensor, buzzer and RGB before implementing your project.</p>
         <aside class="notes">
+          End whole-class teaching explicitly. The following retained-circuit checks are independent partner work. No new wiring or later concept lecture is planned.
+
+          Disconnect USB. Prepare the final diagram and all three earlier test files.
+        </aside>
+      </section>
+
+      <section class="diagram-slide">
+        <div class="diagram-header">
+          <div><p class="eyebrow">Check while unplugged · Final circuit</p><h2>Complete parking assistant</h2></div>
+          <a class="diagram-link" href="../../diagrams/parking-assistant.html">Exact diagram + table</a>
+        </div>
+        <div class="diagram-frame">
+          <img src="../../diagrams/parking-assistant.png" alt="Complete parking assistant: retained protected HC-SR04 on GP18/GP19 and transistor buzzer on GP14, plus off-board 8-RGB module on GP16, with separate 5 V and 3.3 V supplies and common ground.">
+        </div>
+        <aside class="notes">
+          This diagram belongs to day5_01_parking_assistant_1_starter.py. Identify all three
+          subsystems: retained sensor on GP18/GP19, retained buzzer control on GP14,
+          retained RGB data on GP16. Do not rebuild the Day 4 base or move earlier components.
+          Both modules remain off-board with male–female jumpers.
+          Instructor checks every power domain before USB.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Two voltages, one common ground</p>
+        <h2>Power each part from the correct source</h2>
+        <p class="activity watch">Read and discuss with your partner · Trace the unpowered circuit</p>
+        <div class="grid-3">
+          <div class="card"><h3>5 V / VBUS</h3><p>HC-SR04 VCC and passive buzzer power.</p></div>
+          <div class="card"><h3>3.3 V</h3><p>RGB module power and Pico GPIO logic.</p></div>
+          <div class="card"><h3>GND</h3><p>Every subsystem shares the same reference.</p></div>
+        </div>
+        <div class="callout danger" style="margin-top: 0.7em;"><p>HC-SR04 Echo still passes through the 1 kΩ/2 kΩ divider before GP18.</p></div>
+        <aside class="notes">
+          Students should trace the Echo divider and transistor driver from memory,
+          then verify against the exact table.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Layer 1 · Sensor</p>
+        <h2>Retain, inspect, and rerun the known test</h2>
+        <p class="activity build">Check while unplugged · Instructor checks before USB</p>
+        <ol>
+          <li>Keep the Day 4 HC-SR04 and Echo divider; do not rebuild them.</li>
+          <li>Check VBUS, GND, GP19 Trigger, and protected GP18 Echo.</li>
+          <li>Reconnect, select <strong>MicroPython (Raspberry Pi Pico)</strong> and run <a href="../../code/day-4/day4_01_distance_sensor.py" download="day4_01_distance_sensor.py"><code>day4_01_distance_sensor.py</code></a>.</li>
+          <li>Confirm a flat target produces believable distances and no echo produces <code>None</code>.</li>
+        </ol>
+        <aside class="notes">
+          No new sensor layer today. Keep the HC-SR04 off-board with male–female jumpers.
+          Retest before combining the RGB output. Record any problem before changing a wire.
+          Reuse the earlier downloaded test or click its filename to download it again.
+          Open from Downloads in Thonny's left computer Files pane, select MicroPython
+          (Raspberry Pi Pico), and click the green play button after the circuit check.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Layer 2 · Sound</p>
+        <h2>Retest the buzzer already built on Day 4</h2>
+        <p class="activity build">Check while unplugged · Check transistor E/B/C</p>
+        <ol>
+          <li>Stop the sensor test and unplug USB.</li>
+          <li>Keep the passive buzzer, S8050, and 1 kΩ base resistor on GP14. Check E/B/C; add nothing.</li>
+          <li>Reconnect and run <a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py"><code>day4_02_buzzer_test.py</code></a>.</li>
+          <li>Rerun the distance test to prove the sensor still works.</li>
+        </ol>
+        <aside class="notes">
+          A regression is when a previously working part stops after a change. Use
+          the word only after explaining it in this concrete context.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Layer 3 · Colour</p>
+        <h2>Check the retained RGB module on 3.3 V</h2>
+        <p class="activity build">Check while unplugged · Use the header marked IN</p>
+        <ol>
+          <li>Stop and unplug. Keep the RGB module off-board; use male–female jumpers, <code>IN S</code> to GP16.</li>
+          <li>Check <code>IN V</code> to 3.3 V and <code>IN G</code> to common GND; add nothing.</li>
+          <li>Partner + instructor check while unplugged; then reconnect and run <a href="../../code/day-3/day3_01_neopixel_colours.py" download="day3_01_neopixel_colours.py"><code>day3_01_neopixel_colours.py</code></a>.</li>
+          <li>Rerun sensor and buzzer tests once more.</li>
+        </ol>
+        <aside class="notes">
+          The full parking-assistant diagram immediately precedes this layered task,
+          so every connection is introduced in context. Keep RGB values low.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Final unplugged check</p>
+        <h2>Read the table aloud</h2>
+        <p class="activity build">Partner + instructor check · USB remains disconnected</p>
+        <div class="grid-2">
+          <div class="card"><h3>Partner traces</h3><p>Every signal, voltage, ground, divider resistor, transistor lead, and RGB IN pin.</p></div>
+          <div class="card"><h3>Instructor confirms</h3><p>No 5 V reaches GPIO, both grounds are common, and every protection part is present.</p></div>
+        </div>
+        <div class="callout danger" style="margin-top: 0.7em;"><p>Only after this check may the final program be connected to live hardware.</p></div>
+        <aside class="notes">
+          Use the HTML connection table, not visual memory alone. One student reads;
+          one points; then swap for the critical Echo and buzzer paths.
+        </aside>
+      </section>
+
+      <section class="section-slide">
+        <span class="section-number">04</span>
+        <p class="eyebrow">Part 4 · Your Parking Assistant starts now</p>
+        <h2>Complete one function at a time</h2>
+        <p class="activity">Work in pairs · Follow the project stages at your own pace</p>
+        <p class="lede">After all circuit checks, open the starter. Complete classification first and test fixed values. The next slides guide outputs, measurement and integration.</p>
+        <p class="tiny"><a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py"><code>day5_01_parking_assistant_1_starter.py</code></a></p>
+        <aside class="notes">
+          Explicit main-project implementation launch after the independent component checks. Teams use the starter and proceed through visible stages, without another whole-class lesson.
+
           Open the starter only after the circuit layers and fixed requirements are
           ready.
         </aside>
@@ -349,7 +360,7 @@ while True:
       <section>
         <p class="eyebrow">Starter file</p>
         <h2>Know what is supplied and what is yours</h2>
-        <p class="activity">Try in Thonny · Open <a href="../../code/day-5/parking_assistant_1_starter.py" download="parking_assistant_1_starter.py"><code>parking_assistant_1_starter.py</code></a></p>
+        <p class="activity">Try in Thonny · Open <a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py"><code>day5_01_parking_assistant_1_starter.py</code></a></p>
         <div class="grid-2">
           <div class="card">
             <h3>Already supplied</h3>
@@ -361,7 +372,7 @@ while True:
           </div>
         </div>
         <aside class="notes">
-          Use the complete parking_assistant_2_solution.py only for teacher demonstration,
+          Use the complete day5_01_parking_assistant_2_solution.py only for teacher demonstration,
           recovery, or final comparison.
         </aside>
       </section>
@@ -370,7 +381,7 @@ while True:
         <p class="eyebrow">Implementation order</p>
         <h2>Finish, test, then move down the list</h2>
         <ol>
-          <li>Complete <code>classify_distance()</code>; test fixed values.</li>
+          <li>Complete <code>classify_distance()</code>; run the <a href="#/isolated-tests">fixed-value tests</a>.</li>
           <li>Complete <code>show_zone()</code>; call it with each state.</li>
           <li>Complete <code>sound_zone()</code>; keep safe and invalid silent.</li>
           <li>Complete <code>measure_distance_cm()</code>; test target and no echo.</li>
@@ -383,7 +394,7 @@ while True:
         </aside>
       </section>
 
-      <section>
+      <section id="shutdown-tests">
         <p class="eyebrow">Test evidence</p>
         <h2>Normal, boundary, invalid, shutdown</h2>
         <p class="activity">Test the product · Record actual results</p>
@@ -445,7 +456,7 @@ while True:
           <div class="card">
             <h3>Five questions about today's ideas</h3>
             <p>Requirements, isolated tests, boundaries, invalid input, and shutdown.</p>
-            <p style="margin-top: 0.7em;">Choose one answer per question. If you miss one, use the hint and try again.</p>
+            <p style="margin-top: 0.7em;">Answer all five, then submit. If needed, review the linked slides and retry with fresh questions.</p>
           </div>
           <div class="card">
             <h3><a href="../exit-ticket.html?day=5&amp;lang=en">Open the five-question test</a></h3>
@@ -454,7 +465,7 @@ while True:
         </div>
         <div class="footer"><span>Workshop complete</span><span>Stop outputs · unplug USB · dismantle safely</span></div>
         <aside class="notes">
-          Have every student complete the quiz, not just one person per pair. Allow retries and ask students to explain corrected answers. The test checks understanding, not memorised hardware setup. Day 5 reveals a completion code, not a password for another day. Ask which idea became clearer, which bug they diagnosed, and what a real safety product would need beyond this classroom prototype. Teacher codes are in the teacher guide. Finish with safe shutdown and a component inventory.
+          Have every student complete the quiz, not just one person per pair. Assess only complete attempts. After submission, the result links to topics to review without identifying correct selections. Review slides open in a separate tab. Each retry starts blank and switches question variants; there is no attempt limit. Ask students to explain what they learned from the review. The test checks understanding, not memorised hardware setup. Day 5 reveals a completion code, not a password for another day. Ask which idea became clearer, which bug they diagnosed, and what a real safety product would need beyond this classroom prototype. Teacher codes are in the teacher guide. Finish with safe shutdown and a component inventory.
         </aside>
       </section>
 
@@ -464,7 +475,7 @@ while True:
         <p class="activity watch">Teacher-led reference · Demonstration, recovery, or final comparison</p>
         <div class="card">
           <h3>Complete solution</h3>
-          <p><a href="../../code/day-5/parking_assistant_2_solution.py" download="parking_assistant_2_solution.py"><code>parking_assistant_2_solution.py</code></a></p>
+          <p><a href="../../code/day-5/day5_01_parking_assistant_2_solution.py" download="day5_01_parking_assistant_2_solution.py"><code>day5_01_parking_assistant_2_solution.py</code></a></p>
           <p>Compare measurement, classification, RGB output, and sound with your own tested functions. Do not replace your starter with this file as the normal workflow.</p>
           <p>Uses the complete sensor + transistor-driven buzzer + RGB circuit.</p>
         </div>
@@ -472,7 +483,7 @@ while True:
         <aside class="notes">
           This reference follows the final reflection and is not the project launch.
           Use only for teacher demonstration, recovery, or comparison after students
-          have implemented and tested their own parking_assistant_1_starter.py.
+          have implemented and tested their own day5_01_parking_assistant_1_starter.py.
           The reference and starter are self-contained; the earlier colour, distance,
           and buzzer programs are separate component tests, not imported helper files.
         </aside>

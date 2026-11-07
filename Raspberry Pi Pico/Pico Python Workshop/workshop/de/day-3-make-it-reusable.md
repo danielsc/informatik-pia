@@ -4,10 +4,19 @@
 
 Ordnet wiederholten Code in Funktionen und erweckt acht RGB-Pixel zum Leben.
 
+**Zwei Phasen heute:** etwa 30 Minuten gemeinsam Funktionen und Schleifen lernen,
+mit Thonny-Beispielen und ohne neue Verkabelung. Danach arbeitet ihr zu zweit
+in eurem Tempo: RGB ergänzen und testen, dann das Tagesprojekt Pixel Pet.
+Die Folien kündigen das Ende der gemeinsamen Phase und den Projektstart an
+und begleiten die einzelnen Schritte.
+
 **Python:** Importe, Funktionen, Parameter, Rückgabewerte, Listen, Tupel,
 `for`, `range`, Indizes, verschachtelte Schleifen, lokale Variablen<br>
 **Hardware:** Freenove-8-RGB-LED-Modul, Potentiometer<br>
 ## 1. Lernt das RGB-Modul kennen
+
+Lasst LED, Taster und Potentiometer von Tag 2 auf dem Board mit 65 Spalten
+stecken. Ergänzt nur RGB-Modul und drei Kabel; der RGB-Test ignoriert GP13/GP15.
 
 Schaut euch zuerst das Bauteil an: Es hat acht einzeln steuerbare RGB-LEDs.
 Jede mischt Rot, Grün und Blau. Das Modul kann Farben, ein wanderndes Licht
@@ -43,7 +52,7 @@ BLUE = (0, 0, 30)
 Bei `GREEN` ist Rot `0`, Grün `30` und Blau `0`.
 Haltet die Werte niedrig; `255, 255, 255` ist unnötig hell.
 
-Führt [`code/day-3/01_neopixel_colours.py`](../../code/day-3/01_neopixel_colours.py) aus.
+Führt [`code/day-3/day3_01_neopixel_colours.py`](../../code/day-3/day3_01_neopixel_colours.py) aus.
 
 Erzeugt das Hardwareobjekt, bevor ihr `pixels` verwendet:
 
@@ -124,7 +133,7 @@ sollte ihre Farbe ändern.
 
 Welchen Fehler erwartet ihr bei `pixels[8]`?
 
-Führt [`code/day-3/02_pixel_functions.py`](../../code/day-3/02_pixel_functions.py)
+Führt [`code/day-3/day3_02_pixel_functions.py`](../../code/day-3/day3_02_pixel_functions.py)
 aus. Findet:
 
 - eine Funktion ohne Parameter;
@@ -160,15 +169,16 @@ eine benannte Aufgabe.
 
 ## Tagesprojekt: Pixel Pet
 
-Lasst das RGB-Modul an GP16 angeschlossen. Ergänzt das Potentiometer an GP26
-mit 3.3 V und GND. In diesem Aufbau gibt es keine gewöhnliche LED.
+Lasst das RGB-Modul an GP16 und das Potentiometer von Tag 2 an GP26 mit
+3.3 V und GND angeschlossen. LED und Taster bleiben ebenfalls liegen;
+dieses Programm nutzt sie nicht.
 
 Verwendet das vollständige
 [NeoPixel-und-Potentiometer-Diagramm mit Verbindungstabelle](../../diagrams/neopixel-and-potentiometer.html):
 
 ![Acht RGB-Pixel über Jumperkabel angeschlossen und ein Potentiometer an GP26](../../diagrams/neopixel-and-potentiometer.png)
 
-Behaltet die drei RGB-Verbindungen aus dem Schaltplan von Tag 3 und ergänzt:
+Behaltet die drei RGB-Verbindungen und prüft die vorhandenen Potentiometer-Verbindungen:
 
 | Potentiometer-Pin | Verbindung |
 |---|---|
@@ -176,12 +186,12 @@ Behaltet die drei RGB-Verbindungen aus dem Schaltplan von Tag 3 und ergänzt:
 | mittlerer `WIPER` | GP26 / ADC0 |
 | äußerer Pin `GND` | dieselbe gemeinsame GND-Schiene wie RGB `IN G` |
 
-Stoppt den RGB-Test und trennt USB, bevor ihr das Potentiometer ergänzt.
-Kontrolliert zu zweit die drei neuen Kontakte, verbindet USB wieder und gebt
-die ADC-Rohwerte aus, bevor ihr mit dem Pixel Pet beginnt.
+Stoppt den RGB-Test und trennt USB. Kontrolliert zu zweit die drei RGB- und
+die drei vorhandenen Potentiometer-Verbindungen, ohne sie neu aufzubauen.
+Verbindet USB wieder und gebt die ADC-Rohwerte aus, bevor ihr mit dem Pixel Pet beginnt.
 
 Beginnt mit
-[`code/day-3/03_pixel_pet_1_starter.py`](../../code/day-3/03_pixel_pet_1_starter.py).
+[`code/day-3/day3_03_pixel_pet_1_starter.py`](../../code/day-3/day3_03_pixel_pet_1_starter.py).
 Der Drehknopf steuert die „Energie“ des Tiers:
 
 - 0-32%: sleepy, langsames blaues Pulsieren;
@@ -224,7 +234,9 @@ Farbwechsel. Weder `range()` mit drei Argumenten noch `%` sind nötig.
 ## Abschlussticket
 
 Öffnet den [Test mit fünf Fragen](../../slides/exit-ticket.html?day=3&lang=de).
-Wählt pro Frage eine Antwort und verbessert Fehler mithilfe der Hinweise.
+Beantwortet alle fünf Fragen vor der Abgabe. Falls der Versuch nicht erfolgreich
+ist, lest die verlinkten Folien in einem neuen Tab und startet danach einen neuen
+Versuch. Es ist nichts vorausgefüllt; Fragevarianten und Antwortreihenfolge ändern sich.
 Notiert nach fünf richtigen Antworten das Passwort für die Präsentation von Tag 4.
 
 Besprecht anschließend:

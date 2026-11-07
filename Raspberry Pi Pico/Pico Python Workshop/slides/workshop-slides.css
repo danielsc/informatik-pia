@@ -339,8 +339,8 @@ body {
 }
 
 .diagram-frame {
-  width: 880px;
-  height: 520px;
+  width: 100%;
+  height: 460px;
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -352,10 +352,10 @@ body {
 .diagram-frame img {
   display: block;
   width: 100%;
-  height: 520px;
+  height: 100%;
   margin: 0;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  object-position: center;
 }
 
 .diagram-frame.contain img {

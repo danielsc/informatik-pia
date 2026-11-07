@@ -6,12 +6,139 @@ Verwandelt physische Eingaben in Entscheidungen und baut anschließend eine
 Reaktionszeit-Challenge.
 
 **Python:** Boolean-Werte, Vergleiche, Casting, `if`/`elif`/`else`, `while`,
-Listen, Indizes, `append`, `len`<br>
+Listen, Indizes, `append`, `len`, `min`, `randint`, `ticks_ms`, `ticks_diff`<br>
 **Hardware:** Taster, ADC, Potentiometer, PWM-LED<br>
-## 1. Ein Taster stellt eine Boolean-Frage
+## 1. Gemeinsam lernen, bevor ihr baut
 
-Trennt die USB-Verbindung. Holt den Taster, einen 10-kΩ-Widerstand, einen
-220-Ω-Widerstand, eine rote LED und Jumperkabel.
+Beginnt mit etwa 30 Minuten angeleiteten Erklärungen und kurzen Thonny-Versuchen.
+**Ergänzt noch keine Bauteile auf dem Breadboard.** Die meisten Beispiele laufen
+mit **Local Python 3** ohne Pico. LED und Uhr nutzen
+**MicroPython (Raspberry Pi Pico)**; verwendet die geprüfte GP15-LED mit
+220-Ω-Widerstand von Tag 1. Nutzt Taster und Potentiometer erst nach ihrem Aufbau.
+
+### Typen und Casting
+
+Ladet [day2_01_values_casting.py](../../code/day-2/day2_01_values_casting.py)
+herunter. Sagt die Ausgaben voraus, startet mit Local Python 3 und ersetzt
+`raw_value = 32768` durch `raw_value = 65535`:
+
+```python
+raw_value = 32768
+fraction = raw_value / 65535
+percent = int(fraction * 100)
+```
+
+Ein `int` ist eine ganze Zahl; ein `float` hat einen Dezimalteil. Eine Division
+erzeugt einen Float. Casting mit `int(...)` erzeugt eine ganze Zahl, indem
+der Dezimalteil wegfällt. Prüft dies mit `print(type(percent))`.
+
+### Boolean-Bedingungen und Verzweigungen
+
+Ladet [day2_02_boolean_decisions.py](../../code/day-2/day2_02_boolean_decisions.py)
+herunter und nutzt Local Python 3. Ein Vergleich erzeugt `True` oder `False`,
+einen Boolean-Wert. `=` weist zu; `==` prüft Gleichheit; `!=` prüft Ungleichheit.
+Sagt `score < 350` erst für `score = 347`, dann für `score = 350` voraus.
+
+`not` kehrt einen Wahrheitswert um; `and` braucht beide Bedingungen; `or`
+mindestens eine. `pressed`, `ready` und `waiting` sind hier erfundene Werte,
+keine Hardwaremessungen. Ändert einen Wert und besprecht die neue Antwort.
+
+`if` prüft eine Bedingung, `elif` bei Bedarf eine weitere, und `else` übernimmt
+den übrigen Fall. Nur der erste passende Zweig läuft:
+
+```python
+percent = 45
+if percent < 20:
+    print("off")
+elif percent <= 70:
+    print("dim")
+else:
+    print("bright")
+```
+
+Testet 10, 45 und 92, dann genau 20 und 70. Einrückung gruppiert die
+Anweisungen eines Zweigs. Für dieselben Verzweigungen ohne neue Verkabelung
+ladet [day2_03_led_brightness.py](../../code/day-2/day2_03_led_brightness.py)
+herunter, wechselt zu MicroPython und ändert nur `percent`. Die geprüfte LED
+von Tag 1 zeigt die Helligkeit drei Sekunden lang und schaltet danach aus.
+
+**PWM (Pulse-Width Modulation)** schaltet einen Ausgang schnell ein und aus.
+Der Tastgrad ist der Anteil der Einschaltzeit: Mehr Einschaltzeit macht die
+LED heller. `duty_u16(0)` ist aus, `20000` schwach, `65535` ganz an. GPIO
+schaltet weiterhin zwischen 0 V und 3.3 V, nicht auf eine konstante
+Zwischen-Spannung. **ADC (Analog-Digital-Wandler)** übernimmt die andere
+Aufgabe: eine Eingangsspannung als Zahl lesen. Später stellt der GP26-Drehknopf
+ungefähr 0–3.3 V als `0`–`65535` dar. Niemals VBUS/5 V am Drehknopf verwenden.
+
+### While wiederholt, solange eine Boolean-Bedingung wahr ist
+
+Ladet [day2_04_while_conditions.py](../../code/day-2/day2_04_while_conditions.py)
+herunter. Nutzt Local Python 3, sagt die Ausgabe voraus und ersetzt 3 durch 5:
+
+```python
+remaining = 3
+while remaining > 0:
+    print(remaining)
+    remaining = remaining - 1
+print("Finished")
+```
+
+Wie `if` prüft `while` eine Boolean-Bedingung. Anders als `if` prüft es nach
+jeder Wiederholung seines eingerückten Blocks erneut. Der veränderte Wert
+`remaining` macht die Bedingung falsch und beendet die Schleife.
+`while True` wird nie falsch: Die späteren Bauteiltests laufen bis Stop
+oder `Ctrl+C`.
+
+### Listen speichern mehrere Werte in einer Reihenfolge
+
+Ladet [day2_05_lists.py](../../code/day-2/day2_05_lists.py) herunter.
+Nutzt Local Python 3. Eckige Klammern umgeben eine Liste, Kommas trennen die
+Elemente, und `[]` ist eine leere Liste:
+
+```python
+times = [410, 375, 522]
+print(times[0])
+times.append(330)
+print(len(times))
+print(min(times))
+```
+
+Ein Index wählt ein Element: `0` ist das erste, `-1` das letzte.
+`times.append(330)` ergänzt ein Element am Ende. Die eingebaute Funktion
+`len(times)` liefert die Anzahl; `min(times)` den kleinsten Wert, also die
+schnellste Reaktionszeit. Sagt Anzahl und Minimum voraus, ersetzt 330 durch
+390 und testet erneut. Eine leere Liste nicht indizieren und `min` erst
+aufrufen, wenn ein Ergebnis enthalten ist.
+
+### Zufall und vergangene Millisekunden
+
+Ladet [day2_06_random_timing.py](../../code/day-2/day2_06_random_timing.py)
+herunter und nutzt MicroPython ohne neue Verkabelung.
+`randint(1000, 3000)` wählt eine ganze Zahl einschließlich beider Grenzen.
+**1000 ms = 1 Sekunde**; die zufällige Wartezeit beträgt also 1–3 Sekunden:
+
+```python
+wait_ms = randint(1000, 3000)
+start_ms = ticks_ms()
+sleep_ms(wait_ms)
+end_ms = ticks_ms()
+elapsed_ms = ticks_diff(end_ms, start_ms)
+```
+
+Die Datei enthält Importe und gibt gewählte sowie gemessene Wartezeit aus.
+Startet zweimal und vergleicht; der Zufall kann denselben Wert erneut wählen.
+`ticks_ms()` liest die Uhr; `ticks_diff(end, start)` berechnet vergangene
+Millisekunden auch beim Überlauf der Uhr. Dieses Beispiel misst die Wartezeit.
+Im Spiel beginnt die Messung erst beim Aufleuchten der LED, **nach** der
+Zufallswartezeit.
+
+## 2. Selbstständige Arbeit: Taster ergänzen
+
+<a id="1-ein-taster-stellt-eine-boolean-frage"></a>
+
+
+Trennt USB und behaltet die GP15-LED mit 220-Ω-Widerstand von Tag 1.
+Holt den Taster, einen 10-kΩ-Widerstand und Jumperkabel.
 
 [Öffnet das skalierbare HTML-Schaltbild des Kurses](../../diagrams/button-and-led.html).
 Es zeigt die Pico-Anschlüsse, die Ausrichtung des Breadboards, die internen
@@ -23,8 +150,8 @@ Baut in dieser Reihenfolge:
 
 1. Richtet den Pico wie gezeigt mit dem USB-Anschluss nach links aus.
 2. Setzt den Taster genau wie gezeigt über die mittlere Rinne.
-3. Fügt den 10-kΩ-Pull-down-Widerstand und den 220-Ω-LED-Widerstand hinzu.
-4. Verbindet Stromversorgung, GND, GP13 und GP15.
+3. Ergänzt den 10-kΩ-Pull-down; den 220-Ω-LED-Widerstand behalten.
+4. Ergänzt Versorgung, GND und GP13 für den Taster; GP15 bleibt unverändert.
 5. Eine Person liest die HTML-Verbindungstabelle laut vor, während die andere
    auf jedes Loch zeigt.
 
@@ -46,7 +173,7 @@ dauerhaft gedrückt wirken. Falls das Programm immer `Pressed: 1` ausgibt,
 trennt USB und prüft die Ausrichtung, bevor ihr den Code ändert.
 
 Führt
-[`code/day-2/01_button_decisions.py`](../../code/day-2/01_button_decisions.py)
+[`code/day-2/day2_07_button_decisions.py`](../../code/day-2/day2_07_button_decisions.py)
 aus. Die Kursschaltung ist active-high:
 
 ```python
@@ -82,7 +209,33 @@ pressed and score > 0
 pressed or time_is_up
 ```
 
-## 2. Von der analogen Welt zu Zahlen
+### Die while-Bedingung am geprüften Taster anwenden
+
+Ladet eine getrennte Kopie des Tastertests herunter. Importe, Einrichtung und
+`finally` behalten; nur den Inhalt von `try` durch eine der folgenden
+Schleifen ersetzen. Danach außerhalb der Schleife
+`print("Finished waiting")` ergänzen. Starten, Tasterzustand ändern und
+anschließend die andere Schleife vergleichen. Originaltest für Fehlersuche behalten.
+
+```python
+while button.value():
+    sleep_ms(10)
+```
+
+Dies wiederholt, solange gedrückt, und endet beim Loslassen.
+
+```python
+while not button.value():
+    sleep_ms(1)
+```
+
+Dies wiederholt, solange losgelassen, und endet beim Druck. Vor dem Start
+besprechen, welche Boolean-Bedingung wahr ist. Stop oder `Ctrl+C` unterbricht
+einen Wartevorgang.
+
+<a id="2-von-der-analogen-welt-zu-zahlen"></a>
+
+## 3. Taster behalten; Potentiometer ergänzen
 
 Ein digitaler Eingang hat zwei Zustände. Ein Potentiometer kann viele Werte
 liefern. Trennt USB, **lasst die Taster-und-LED-Schaltung unverändert** und
@@ -98,7 +251,7 @@ Das nächste Programm verwendet GP13 nicht. Der angeschlossene Taster
 beeinflusst den Potentiometer-Test daher nicht.
 
 Führt
-[`code/day-2/02_potentiometer_led.py`](../../code/day-2/02_potentiometer_led.py)
+[`code/day-2/day2_08_potentiometer_led.py`](../../code/day-2/day2_08_potentiometer_led.py)
 aus.
 
 Der Pico liest eine Zahl von 0 bis 65535:
@@ -161,81 +314,16 @@ else:
 
 Verwendet `if`, `elif` und `else`.
 
-## 3. Listen merken sich mehrere Ergebnisse
-
-Probiert dies in der Shell aus:
-
-```python
-times = [410, 375, 522]
-print(times[0])
-times.append(330)
-print(len(times))
-print(min(times))
-```
-
-Indizes beginnen bei null. Sagt voraus, was `times[-1]` zurückgibt.
-
-## 4. Eine `while`-Schleife wiederholt, solange eine Bedingung wahr ist
-
-Ein Spiel muss den Taster beim Warten ständig prüfen:
-
-```python
-while not button.value():
-    sleep_ms(1)
-```
-
-Lest dies so: „Solange der Taster losgelassen ist, wartet 1 ms und prüft
-erneut.“ Die Schleife endet, wenn `button.value()` zu `1` wird. Anders als
-`while True` hat diese Schleife eine Bedingung, die falsch werden kann.
-
-Das entgegengesetzte Warten prüft direkt, ob der Taster gedrückt ist:
-
-```python
-while button.value():
-    sleep_ms(10)
-```
-
-Lest dies so: „Solange der Taster gedrückt ist, wartet, bis er losgelassen
-wird.“ Testet beide Schleifen mit print-Ausgaben, bevor ihr sie in das Spiel
-einbaut.
-
-Sagt voraus, welche Schleife sich für welche Aufgabe eignet:
-
-- das gesamte Spiel weiterlaufen lassen;
-- warten, bis der Taster gedrückt wird;
-- wiederholen, bis fünf Ergebnisse gespeichert sind.
-
-Die Datei für das Reaktionsspiel verwendet außerdem vorgegebene Timing-Werkzeuge
-wie `randint()` und `ticks_ms()`. Ihr dürft diese Werkzeuge aufrufen, ohne zu
-wissen, wie sie aufgebaut sind.
-
-### Bereitschaftscheck vor dem Spiel
-
-Alles, was ihr für die Grundversion schreiben müsst, wurde jetzt geübt:
-
-| Spielcode | Wo er eingeführt wurde |
-|---|---|
-| Variablen und Zuweisung | Tag 1 |
-| active-high `button.value()`, `not` und `and` | Tag 2, Abschnitt 1 |
-| `if`/`else` und Vergleiche | Tag 2, Abschnitte 1 und 2 |
-| `scores = []`, `append`, `len` und `min` | Tag 2, Abschnitt 3 |
-| `while` mit einer Bedingung | Tag 2, Abschnitt 4 |
-| Aufruf vorgegebener Werkzeuge wie `sleep_ms()` | Beispiele seit Tag 1 |
-
-Für die Grundversion braucht ihr **kein** `for`, `range`, `def`, keine
-Dictionaries und keine endlose `while True`-Schleife. Diese Ideen lernt ihr
-entweder später oder sie bleiben Teil des vorgegebenen Gerüsts. `randint()`,
-`ticks_ms()` und `ticks_diff()` sind vorgegebene Timing-Werkzeuge; ihr
-verwendet nur die unten aufgeführten Aufrufmuster.
-
 ## Tagesprojekt: Reaktionszeit-Challenge
 
 Lasst die vollständige Schaltung verbunden. Das Reaktionsspiel nutzt den
 Taster an GP13 und die LED an GP15; das Potentiometer an GP26 wird einfach
 ignoriert. Beginnt mit
-[`code/day-2/03_reaction_game_1_starter.py`](../../code/day-2/03_reaction_game_1_starter.py).
-Der Starter enthält Importe, Pin-Einrichtung, eine leere `scores`-Liste und das
-sichere Ausschalten der LED. **Ihr schreibt das Spiel.**
+[`code/day-2/day2_09_reaction_game_1_starter.py`](../../code/day-2/day2_09_reaction_game_1_starter.py).
+Der Starter enthält Importe, Pin-Einrichtung, eine leere `scores`-Liste,
+sicheres Ausschalten und eine **funktionierende Zeitmessung für eine Runde**.
+Testet das zuerst. Ergänzt dann die TODOs für Speicherung, Ergebnisentscheidung
+und drei Runden. Die folgenden Schritte begleiten eure selbstständige Arbeit.
 
 ### So funktioniert das Spiel
 
@@ -245,9 +333,9 @@ Dieser Versuch zählt nicht, und ihr versucht es erneut. Spielt drei gültige
 Runden und vergleicht eure Reaktionszeiten. Die erste Version hat zwei
 Ergebniskategorien.
 
-### Schritt 1: Schreibt den Plan als Kommentare
+### Schritt 1: Runde starten und Plan besprechen
 
-Bringt diese Ideen in die richtige Reihenfolge, bevor ihr Python schreibt:
+Findet diese Schritte im Starter und erklärt eurem Partner ihre Reihenfolge:
 
 - wiederholen, bis die Ergebnisliste drei Werte enthält;
 - warten, bis der Taster losgelassen ist;
@@ -259,9 +347,9 @@ Bringt diese Ideen in die richtige Reihenfolge, bevor ihr Python schreibt:
 - das Ergebnis zur Liste hinzufügen;
 - das Ergebnis einordnen und ausgeben.
 
-### Schritt 2: Baut eine funktionierende Runde
+### Schritt 2: Zeitmessung verstehen und Ergebnis speichern
 
-Verwendet die vorgegebenen Werkzeuge:
+Diese Funktionen wurden im gemeinsamen Einstieg eingeführt:
 
 - `randint(1000, 3000)` wählt die Wartezeit in Millisekunden;
 - `sleep_ms(wait_ms)` wartet diese Zeit;
@@ -269,7 +357,7 @@ Verwendet die vorgegebenen Werkzeuge:
 - `ticks_ms()` speichert einen Zeitstempel;
 - `ticks_diff(end, start)` berechnet die vergangenen Millisekunden.
 
-Schreibt und testet eine Runde, bevor ihr die äußere Spielschleife hinzufügt.
+Testet die vorgegebene Runde, bevor ihr die äußere Spielschleife hinzufügt.
 Nach dem Tastendruck muss die LED ausgehen und die Shell eine glaubwürdige
 Reaktionszeit ausgeben. Denkt daran: Dieser active-high-Taster liest `0`, wenn
 er losgelassen ist, und `1`, wenn er gedrückt ist. Verwendet eine
@@ -283,8 +371,8 @@ Einschalten der LED:
 sleep_ms(wait_ms)
 ```
 
-Prüft danach mit `if button.value():` auf einen Fehlstart. LED, Reaktionsmessung
-und Ergebnis gehören in den `else`-Zweig. Diese Grundversion erkennt einen
+Prüft danach mit `if button.value():` auf einen Fehlstart. LED und Reaktionsmessung stehen bereits im `else`-Zweig. Ergänzt dort für
+TODO 1 `scores.append(reaction_ms)`, niemals im Fehlstart-Zweig. Diese Grundversion erkennt einen
 beim Start gehaltenen Taster, aber keinen während der Wartezeit bereits
 losgelassenen Druck.
 
@@ -317,7 +405,7 @@ Ergebnis aus.
 
 Das vorgegebene `try`/`finally`-Gerüst nutzt das Aufräummuster von Tag 1.
 Lasst es stehen. Verwendet
-[`code/day-2/03_reaction_game_2_solution.py`](../../code/day-2/03_reaction_game_2_solution.py)
+[`code/day-2/day2_09_reaction_game_2_solution.py`](../../code/day-2/day2_09_reaction_game_2_solution.py)
 nur zur Wiederherstellung oder zum Vergleich, nachdem eure Version mit drei
 Runden funktioniert.
 
@@ -332,7 +420,7 @@ Wählt erst eine Erweiterung, wenn die Grundversion funktioniert:
 - erstellt eine Version für zwei Personen.
 
 Die optionale Datei
-[`code/day-2/03_reaction_game_3_extension.py`](../../code/day-2/03_reaction_game_3_extension.py)
+[`code/day-2/day2_09_reaction_game_3_extension.py`](../../code/day-2/day2_09_reaction_game_3_extension.py)
 ergänzt nach der funktionierenden Grundversion fünf Runden, eine dritte
 Ergebniskategorie und einen Durchschnitt. Sie prüft außerdem während der
 Wartezeit auf Tastendrücke, auch wenn diese vor ihrem Ende losgelassen werden.
@@ -350,7 +438,9 @@ Diese zusätzliche Logik ist optional.
 ## Abschlussticket
 
 Öffnet den [Test mit fünf Fragen](../../slides/exit-ticket.html?day=2&lang=de).
-Wählt pro Frage eine Antwort und verbessert Fehler mithilfe der Hinweise.
+Beantwortet alle fünf Fragen vor der Abgabe. Falls der Versuch nicht erfolgreich
+ist, lest die verlinkten Folien in einem neuen Tab und startet danach einen neuen
+Versuch. Es ist nichts vorausgefüllt; Fragevarianten und Antwortreihenfolge ändern sich.
 Notiert nach fünf richtigen Antworten das Passwort für die Präsentation von Tag 3.
 
 Besprecht anschließend:

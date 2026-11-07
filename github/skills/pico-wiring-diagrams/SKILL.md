@@ -168,11 +168,19 @@ Draw from back to front:
 
 Use a landscape breadboard as the dominant object. Keep component proportions
 close to real hardware. Components should not become oversized teaching icons.
-The breadboard may be widened to a maximum of 80 hole columns when a combined
-circuit needs more routing space. Preserve the canonical `26 px` horizontal
-hole pitch, extend all hole fields and rails consistently, and never shrink
-canonical components to fit. Use only as much width as improves readability;
-an unnecessarily wide board makes the rendered PNG harder to read.
+The workshop hardware has exactly **65 horizontal hole columns**. Every
+terminal field and rail row must show 65 columns at the canonical `26 px`
+horizontal pitch: field `x=78`, width `1690`, first hole `x=91`, last hole
+`x=1755`. Preserve this geometry in isolated circuits as well as full builds;
+never widen the board or shrink canonical components to make a circuit fit.
+Plan the complete build first, then reuse the same holes and component
+positions for each student stage: GP15 LED → GP13 button → GP26 knob →
+GP16 RGB module → protected HC-SR04 → GP14 buzzer driver. Later programs may
+ignore earlier components; their diagrams must not remove or relocate them.
+Only explicitly isolated teacher component tests may omit prior parts.
+The button uses its right B pair for GP13 and its left A pair for 3.3 V.
+Place the 10 kΩ pull-down with GND at the left end and GP13 at the right,
+in the same upper strip as the B pair, without the extra blue strip jumper.
 
 ### 5. Use consistent visual conventions
 
@@ -315,6 +323,14 @@ is available: Quick Look can position SVG `<use>` instances differently from
 the browser while leaving separately drawn contact markers unchanged. Compare
 the PNG against the browser-rendered SVG at endpoint-level zoom before
 accepting it.
+
+`render-preview.sh` captures only the **complete SVG viewBox** at its native
+pixel dimensions, including off-board modules, wires, labels, legend and safety
+insets. The exact connection table and prose remain below the SVG in HTML but
+do not appear in the PNG. Do not capture the full HTML page or crop to just the
+breadboard body: either would make slide previews tiny or hide circuit details.
+The renderer uses an adjacent, automatically removed SVG-only HTML wrapper and
+requires Chromium/Chrome/Edge; its default output is the sibling PNG.
 
 Commit the sibling PNG and embed it in the relevant Markdown lesson. GitHub
 can display committed SVG and PNG files, but it does not render an HTML page

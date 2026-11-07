@@ -552,16 +552,16 @@
     }
 
     .diagram-slide .diagram-frame {
-      width: 880px;
-      height: 520px;
+      width: 100%;
+      height: 460px;
       margin: 0 auto;
     }
 
     .diagram-slide .diagram-frame img {
-      height: 520px;
+      height: 100%;
       max-height: none;
-      object-fit: cover;
-      object-position: top;
+      object-fit: contain;
+      object-position: center;
     }
 
     .corner-link {
@@ -693,25 +693,29 @@
 
       <section>
         <p class="eyebrow">Unser Weg heute</p>
-        <h2>Vier Schritte zum Lichtsignal</h2>
-        <div class="flow equal-flow">
-          <div class="flow-box">Python kennenlernen</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">Code lesen</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">Licht steuern</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">Signal bauen</div>
+        <h2>Gemeinsam lernen, dann ein eigenes Signal gestalten</h2>
+        <p class="activity watch">Anschauen und besprechen · Zwei klare Phasen</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1 · Gemeinsam lernen und bauen</h3>
+            <p>Etwa 30 Minuten Python und Thonny, danach die externe LED Schritt für Schritt mit der Lehrkraft aufbauen und testen. Wir bleiben zusammen, bis die LED bei jedem Team funktioniert.</p>
+          </div>
+          <div class="card">
+            <h3>2 · Im Team · Euer eigenes Tempo</h3>
+            <p>Ab Folie 27 gestaltet ihr euer Tagesprojekt: eine geheime Nachricht aus Licht. Nutzt die geprüfte LED und folgt den Projektfolien zu zweit.</p>
+          </div>
         </div>
         <div class="callout">
-          <p>
-            Beim Lernen: <strong>vor Run vorhersagen</strong>. Beim Bauen:
-            <strong>immer nur eine Sache ändern</strong>.
-          </p>
+          <p>Zuerst bringen wir die LED bei allen zum Leuchten. Auf Folie 27 beginnt die selbstständige Projektarbeit: Ab dann bestimmt euer Team das Tempo.</p>
         </div>
         <aside class="notes">
-          Legen Sie den Unterrichtsrhythmus fest. Die Projektlösung bleibt beim Lernen
-          geschlossen. Teamrollen: Driver tippt, Navigator sagt voraus und prüft.
+          Etwa 30 Minuten gemeinsamen Unterricht mit kurzen Thonny-Versuchen planen.
+          Zusätzliche gemeinsame Zeit für den ersten Breadboard-Aufbau einplanen.
+          Teil 3 bleibt angeleitet: jede Platzierung und Verbindung vormachen,
+          auf die Klasse warten, stromlos prüfen und gemeinsam testen. Erst
+          wenn die externe LED bei jedem Team funktioniert, beendet Teil 4 auf
+          Folie 27 die gemeinsame Phase. Danach keine weitere gemeinsame Einführung voraussetzen.
+          Lösung geschlossen halten. Teamrollen: Driver tippt, Navigator sagt voraus und prüft.
         </aside>
       </section>
 
@@ -922,8 +926,8 @@ NameError: name 'pritn' is not defined
           <div class="card">
             <h3>Herunterladen → öffnen → starten</h3>
             <ol>
-              <li>Klickt auf <a href="../../code/day-1/00_first_script.py" download="00_first_script.py"><code>00_first_script.py</code></a>, um die Datei nach <strong>Downloads</strong> herunterzuladen.</li>
-              <li>Öffnet in Thonny <strong>links unter Dateien</strong> den Ordner <strong>Downloads</strong>. Doppelklick auf <code>00_first_script.py</code>.</li>
+              <li>Klickt auf <a href="../../code/day-1/day1_00_first_script.py" download="day1_00_first_script.py"><code>day1_00_first_script.py</code></a>, um die Datei nach <strong>Downloads</strong> herunterzuladen.</li>
+              <li>Öffnet in Thonny <strong>links unter Dateien</strong> den Ordner <strong>Downloads</strong>. Doppelklick auf <code>day1_00_first_script.py</code>.</li>
               <li>Lasst <strong>Lokales Python 3</strong> ausgewählt. Sagt die Ausgabe voraus und klickt dann auf den <strong>grünen Play-Button (Run)</strong>.</li>
             </ol>
           </div>
@@ -943,7 +947,7 @@ NameError: name 'pritn' is not defined
           Den Klick auf den Dateinamen vorführen und dann zu Thonny wechseln.
           Fehlt links die Dateiansicht, Ansicht → Dateien wählen; bei englischer
           Oberfläche View → Files. In der Dateiliste des Computers zu Downloads
-          navigieren und 00_first_script.py doppelt anklicken.
+          navigieren und day1_00_first_script.py doppelt anklicken.
           Den Dateinamen im Editor-Tab zeigen.
           Schritte 2 und 3 den nummerierten Rahmen im Bild zuordnen: nur die
           Dateiliste des Computers oben links, dann der grüne Play-Button oben.
@@ -981,7 +985,7 @@ print("One...")
           beginnen: Python bündelt fertige Werkzeuge in Modulen. Hier ist time
           das Modul und sleep die Funktion, die wir nutzen möchten. Der Import
           stellt sleep bereit; er pausiert das Programm noch nicht. sleep(1)
-          wartet eine Sekunde. Den Inhalt von 00_first_script.py durch dieses
+          wartet eine Sekunde. Den Inhalt von day1_00_first_script.py durch dieses
           vollständige Beispiel ersetzen. Die Klasse sagt Three..., Two..., One...
           und die beiden Pausen voraus, wählt Datei → Speichern und klickt dann auf
           den grünen Play-Button, um das Programm auf dem Computer auszuführen.
@@ -1026,7 +1030,7 @@ print("One...")
         </aside>
       </section>
 
-      <section>
+      <section id="pico-connection">
         <p class="eyebrow">Vom Computer zum Pico</p>
         <h2>Den Pico in Thonny verbinden</h2>
         <p class="activity">Gemeinsam ausprobieren · USB verbinden und Interpreter wechseln</p>
@@ -1061,8 +1065,8 @@ print("One...")
         <div class="grid-2 pico-first-run">
           <div class="card">
             <ol>
-              <li>Klickt auf <a href="../../code/day-1/01_hello_pico.py" download="01_hello_pico.py"><code>01_hello_pico.py</code></a>, um die Datei nach <strong>Downloads</strong> herunterzuladen.</li>
-              <li>Öffnet <strong>links unter Dateien</strong> den Ordner <strong>Downloads auf eurem Computer</strong>. Doppelklick auf <code>01_hello_pico.py</code>.</li>
+              <li>Klickt auf <a href="../../code/day-1/day1_01_hello_pico.py" download="day1_01_hello_pico.py"><code>day1_01_hello_pico.py</code></a>, um die Datei nach <strong>Downloads</strong> herunterzuladen.</li>
+              <li>Öffnet <strong>links unter Dateien</strong> den Ordner <strong>Downloads auf eurem Computer</strong>. Doppelklick auf <code>day1_01_hello_pico.py</code>.</li>
               <li>USB verbunden, <strong>MicroPython (Raspberry Pi Pico)</strong> ausgewählt? Klickt auf den <strong>grünen Play-Button (Run)</strong>.</li>
             </ol>
             <p><strong>Sicherheitszeilen behalten:</strong> <code>try</code> führt die Abfolge aus; <code>finally</code> schaltet die LED aus, auch bei Fehlern oder Stop.</p>
@@ -1099,7 +1103,7 @@ finally:
           Dateiansicht, Ansicht → Dateien wählen, auf Englisch View → Files.
           Nicht die Dateiliste des Pico wählen und nicht als main.py speichern;
           die Datei bleibt auf dem Computer, Run überträgt das Programm zum Pico.
-          Im Editor-Tab muss 01_hello_pico.py stehen, nicht 00_first_script.py.
+          Im Editor-Tab muss day1_01_hello_pico.py stehen, nicht day1_00_first_script.py.
           USB, MicroPython und automatische Port-Erkennung prüfen.
           Der Code rechts entspricht der vollständigen heruntergeladenen Datei.
           Vor dem ersten Klick auf Run try und finally in der heruntergeladenen
@@ -1137,7 +1141,7 @@ led.on()
         </code></pre>
         <div class="callout warning">
           <p>
-            Diese Zeilen stehen schon in <code>01_hello_pico.py</code>; ihr müsst
+            Diese Zeilen stehen schon in <code>day1_01_hello_pico.py</code>; ihr müsst
             sie nicht auswendig lernen. Denkt an das gerade ausgeführte Programm:
             Was hat sich auf dem Bildschirm verändert und was am Pico?
           </p>
@@ -1154,7 +1158,7 @@ led.on()
         </aside>
       </section>
 
-      <section>
+      <section id="variables">
         <p class="eyebrow">Variablen</p>
         <h2>Variablen: Namen für Werte</h2>
         <p class="activity watch">Besprechen · Sagt die Ausgabe von <code>print(message)</code> voraus</p>
@@ -1187,15 +1191,15 @@ print(message)
           Fragen, was passiert, wenn die erste Zeile stattdessen "Team Rocket" zuweist.
           Erwartete Ausgabe: Team Rocket. Der Name bleibt gleich; sein Wert ändert sich.
           Dieses kurze Beispiel braucht weder Hardwareeinrichtung noch Download.
-          Die nächste Folie überträgt die Idee auf einen Pausenwert in 02_variable_blink.py.
+          Die nächste Folie überträgt die Idee auf einen Pausenwert in day1_02_variable_blink.py.
         </aside>
       </section>
 
-      <section>
+      <section id="variable-reuse">
         <p class="eyebrow">Warum Namen wichtig sind</p>
         <h2>Ein Wert, drei Verwendungen</h2>
         <p class="activity">
-          In Thonny ausprobieren · <a href="../../code/day-1/02_variable_blink.py" download="02_variable_blink.py"><code>02_variable_blink.py</code></a> herunterladen, öffnen, dann Run
+          In Thonny ausprobieren · <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a> herunterladen, öffnen, dann Run
         </p>
         <pre><code class="language-python" data-trim>
 on_time = 0.15
@@ -1235,7 +1239,7 @@ sleep(off_time)
         </div>
         <aside class="notes">
           Zuerst die unveränderte Datei ausführen. Die drei Karten zeigen die
-          aufeinanderfolgenden Lichtsignal-Blöcke aus 02_variable_blink.py zum
+          aufeinanderfolgenden Lichtsignal-Blöcke aus day1_02_variable_blink.py zum
           Vergleich nebeneinander; die Datei gibt dazwischen auch Meldungen aus.
           Karten von links nach rechts lesen: Die Lichtsignale laufen nicht gleichzeitig.
           Alle drei Aufrufe von sleep(on_time) zur einzigen Zuweisung oben verfolgen.
@@ -1243,14 +1247,14 @@ sleep(off_time)
           Alle drei EIN-Pausen dauern dann 1.5 Sekunden; die drei AUS-Pausen bleiben
           bei 0.35 Sekunden, weil off_time unverändert ist. sleep-Aufrufe nicht bearbeiten.
           1.5 ist ein Float, kein String. Die Wiederholung ist beabsichtigt;
-          Schleifen werden an Tag 3 eingeführt.
+          while-Schleifen werden an Tag 2 eingeführt; for-Schleifen und Funktionen folgen an Tag 3.
         </aside>
       </section>
 
-      <section>
+      <section id="comments">
         <p class="eyebrow">Kommentare</p>
         <h2>Ein Kommentar ist eine Notiz im Code</h2>
-        <p class="activity watch">Besprechen · Findet diese Stelle in <a href="../../code/day-1/02_variable_blink.py" download="02_variable_blink.py"><code>02_variable_blink.py</code></a></p>
+        <p class="activity watch">Besprechen · Findet diese Stelle in <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a></p>
         <div class="callout">
           <p>Beginnt einen Kommentar mit <code>#</code>. Er reicht bis zum Ende dieser Zeile. Python ignoriert den Kommentar.</p>
         </div>
@@ -1271,7 +1275,7 @@ led.off()
           </div>
         </div>
         <aside class="notes">
-          Die bereits geöffnete 02_variable_blink.py aus der vorigen Aktivität nutzen.
+          Die bereits geöffnete day1_02_variable_blink.py aus der vorigen Aktivität nutzen.
           Kommentar direkt nach print("Flash 1") finden; der Ausschnitt entspricht
           dieser Datei. Auf # zeigen: Es beginnt eine Notiz, die am Zeilenende endet.
           Python ignoriert die Notiz und führt dann die drei LED-Anweisungen darunter aus.
@@ -1285,18 +1289,23 @@ led.off()
 
       <section class="section-slide">
         <span class="section-number">03</span>
-        <p class="eyebrow">Teil 3 · Vom Code zur Schaltung</p>
-        <h2>Macht die physische Ausgabe sicher</h2>
-        <p class="lede">Code lässt sich mit Run erneut testen. Die Verkabelung muss vor dem Einschalten geprüft werden.</p>
+        <p class="eyebrow">Teil 3 · Wir arbeiten weiter gemeinsam</p>
+        <h2>Baut eure erste Schaltung gemeinsam</h2>
+        <p class="activity build">Gemeinsam ohne Strom bauen · Folgt der Lehrkraft Schritt für Schritt</p>
+        <p class="lede">Stoppt das Programm und trennt USB. Wir stecken, verkabeln, prüfen und testen die externe LED gemeinsam. Wartet vor jedem nächsten Schritt auf die Lehrkraft.</p>
         <aside class="notes">
-          Stoppen Sie das Programm und trennen Sie USB, bevor Sie Bauteile verteilen.
+          Die Klasse auf Folien 20–26 zusammenhalten. Jede Platzierung und jedes
+          Kabel vormachen, dann auf alle Teams warten. Aufbau- und Prüfrollen
+          beibehalten, aber niemand arbeitet selbstständig voraus. Vor dem
+          Projektstart auf Folie 27 muss die externe LED bei jedem Team funktionieren.
+          Programm stoppen und USB trennen, bevor Bauteile verteilt werden.
         </aside>
       </section>
 
       <section>
         <p class="eyebrow">Im Inneren eines Breadboards</p>
         <h2>Welche Löcher sind schon verbunden?</h2>
-        <p class="activity watch">Anschauen und besprechen · USB bleibt getrennt</p>
+        <p class="activity watch">Gemeinsam anschauen und besprechen · USB bleibt getrennt</p>
         <a href="../../diagrams/breadboard-connectivity.html" aria-label="Skalierbare Breadboard-Abbildung mit Verbindungserklärung öffnen">
           <img src="../../diagrams/breadboard-connectivity.png" alt="Breadboard aus der Vorlage mit nummerierten Markierungen: 1 verbindet fünf Löcher f–j einer Spalte; 2 ist eine getrennte a–e-Gruppe jenseits der Mittelrinne; 3 markiert eine verbundene Schienenreihe, getrennt von den anderen Schienen" style="display:block;width:100%;height:310px;object-fit:contain;margin:0;">
         </a>
@@ -1306,9 +1315,21 @@ led.off()
       </section>
 
       <section>
+        <p class="eyebrow">Mit einem Partner arbeiten</p>
+        <h2>Eine Person baut; die andere prüft</h2>
+        <p class="activity watch">Anschauen und besprechen · Vor dem Verkabeln die Rollen klären</p>
+        <div class="grid-2">
+          <div class="card"><h3>Aufbauen</h3><p>Programm stoppen und USB trennen. Bauteile und Kabel nach dem vollständigen Diagramm stecken. Ein Kontakt pro Loch.</p></div>
+          <div class="card"><h3>Prüfen</h3><p>Jede Verbindung mit Diagramm und Tabelle vergleichen. Pins, Widerstandswerte und Polung prüfen. USB bleibt dabei getrennt.</p></div>
+        </div>
+        <div class="callout warning" style="margin-top:0.7em;"><p>Erst nach der Partnerkontrolle USB verbinden und den kleinsten Test starten. Vor jeder Korrektur erneut stoppen und USB trennen. Diese Rollen gelten für jede spätere Erweiterung.</p></div>
+        <aside class="notes">Diesen Ablauf vor der ersten externen LED erklären. Aufbau- und Prüfrolle mit einem echten Bauteil und Diagramm vormachen. Beide Personen sollen erklären können, warum USB bis nach der Kontrolle getrennt bleibt.</aside>
+      </section>
+
+      <section id="led-safety">
         <p class="eyebrow">Sicherheitskontrolle</p>
         <h2 style="font-size:1.35em;">Trennen → bauen → im Team prüfen → einschalten</h2>
-        <p class="activity build">Aufbau vorbereiten · Programm mit Stop beenden und USB trennen</p>
+        <p class="activity build">Gemeinsamen Aufbau vorbereiten · Programm stoppen und USB trennen</p>
         <div class="grid-2">
           <div class="card">
             <h3><span class="pulse-dot"></span>Vor dem Berühren der Kabel</h3>
@@ -1335,13 +1356,16 @@ led.off()
         <aside class="notes">
           Zeigen Sie den 220-Ohm-Widerstand und vergleichen Sie seine Ringe mit der
           Kit-Übersicht. Lassen Sie an einer echten LED langes Bein und flache Kante zeigen.
+          Die beiden Rollen jetzt vor dem ersten externen LED-Aufbau erklären:
+          USB trennen, eine Person baut, die andere prüft, dann gemeinsam verbinden.
+          Bei jeder späteren Erweiterung genauso vorgehen.
         </aside>
       </section>
 
       <section class="diagram-slide">
         <div class="diagram-header">
           <div>
-            <p class="eyebrow">Gewöhnliche LED · GP15</p>
+            <p class="eyebrow">Gemeinsam ohne Strom bauen · GP15</p>
             <h2>Folgt dem Weg, nicht nur der Farbe</h2>
           </div>
           <a class="corner-link" href="../../diagrams/ordinary-led.html">
@@ -1359,13 +1383,18 @@ led.off()
           LED-Bein, kurzes LED-Bein, schwarzes Jumperkabel, GND-Schiene, Pico-GND.
           Die oberen Schienen bleiben sichtbar unbenutzt. Öffnen Sie bei Bedarf die
           verlinkte HTML-Tabelle oder die skalierbare Ansicht.
+          Bei getrenntem USB die Pico-Ausrichtung, LED-Polung und Platzierung des
+          Widerstands vormachen, dann jedes Kabel einzeln stecken. Nach jedem
+          Schritt auf alle Teams warten. Partner prüfen anhand der Tabelle;
+          jede Schaltung vor der Freigabe zum USB-Verbinden kontrollieren.
+          Noch kein Team beginnt das Projekt.
         </aside>
       </section>
 
       <section>
         <p class="eyebrow">Was EIN und AUS bedeuten</p>
         <h2>Warum die LED leuchtet</h2>
-        <p class="activity watch">Besprechen · Verfolgt den vollständigen Stromkreis</p>
+        <p class="activity">Gemeinsam testen · USB erst nach der Schaltungsprüfung verbinden</p>
         <div class="flow">
           <div class="flow-box"><code>led.on()</code><br><span class="tiny">GP15 wird zu 3,3 V</span></div>
           <div class="flow-arrow">→</div>
@@ -1382,8 +1411,9 @@ led.off()
         </div>
         <div class="callout success">
           <p>
-            Ändert in einer Kopie von <a href="../../code/day-1/02_variable_blink.py" download="02_variable_blink.py"><code>02_variable_blink.py</code></a> nur
+            Ändert in einer Kopie von <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a> nur
             <code>Pin("LED", Pin.OUT)</code> zu <code>Pin(15, Pin.OUT)</code>.
+            Nach Freigabe durch die Lehrkraft USB verbinden und gemeinsam starten.
           </p>
         </div>
         <aside class="notes">
@@ -1392,7 +1422,10 @@ led.off()
           technische Strom fließt durch Widerstand und richtig ausgerichtete LED. AUS
           bringt GP15 nahe GND; der nötige Spannungsunterschied fehlt. Fragen Sie,
           warum der Widerstand nötig bleibt und was eine umgedrehte LED bewirkt.
-          Eine Kopie von 02_variable_blink.py verwenden; das Original für die eingebaute LED behalten.
+          Eine Kopie von day1_02_variable_blink.py verwenden; das Original für die eingebaute LED behalten.
+          Erst nach den stromlosen Schaltungsprüfungen alle durch Pin-Änderung,
+          USB-Verbindung und ersten Durchlauf führen. Prüfen, dass jede externe
+          LED blinkt und am Ende aus ist; die Klasse bleibt zusammen.
         </aside>
       </section>
 
@@ -1417,8 +1450,8 @@ led.off()
         <div class="callout fragment" style="margin-top: 0.65em;">
           <p>
             <strong>Wenn die externe LED dunkel bleibt:</strong> Führt zuerst die
-            <a href="../../code/day-1/01_hello_pico.py" download="01_hello_pico.py">Datei für die eingebaute LED</a> aus. Klappt das, ladet den
-            <a href="../../code/teacher-tests/02_external_led.py" download="02_external_led.py">GP15-EIN/AUS-Test</a> herunter und führt ihn aus. Leuchtet die LED weiterhin nicht, drückt
+            <a href="../../code/day-1/day1_01_hello_pico.py" download="day1_01_hello_pico.py">Datei für die eingebaute LED</a> aus. Klappt das, ladet den
+            <a href="../../code/teacher-tests/day1_04_external_led_test.py" download="day1_04_external_led_test.py">GP15-EIN/AUS-Test</a> herunter und führt ihn aus. Leuchtet die LED weiterhin nicht, drückt
             Stop, trennt USB und vergleicht die Schaltung mit dem Diagramm.
           </p>
         </div>
@@ -1428,17 +1461,24 @@ led.off()
           Scheitert danach der bekannte GP15-Test, stoppen und trennen Sie USB, bevor
           LED-Ausrichtung, Widerstand, GP15 und GND geprüft werden. Ändern Sie nie
           gleichzeitig Code und Verkabelung.
+          Dies ist der gemeinsame Kontrollpunkt: Erst wenn die externe LED bei
+          jedem Team funktioniert, auf Folie 27 wechseln.
         </aside>
       </section>
 
       <section class="section-slide">
         <span class="section-number">04</span>
-        <p class="eyebrow">Teil 4 · Euer Projekt</p>
+        <p class="eyebrow">Teil 4 · Die gemeinsame Phase ist beendet</p>
         <h2>Sendet eine geheime Nachricht</h2>
-        <p class="lede">In der Startdatei blinkt die LED bereits einmal kurz. Macht daraus eure eigene Nachricht aus kurzen und langen Lichtsignalen.</p>
+        <p class="activity">Jetzt selbstständig arbeiten · Euer Tagesprojekt in eurem Tempo</p>
+        <p class="lede">Eure LED funktioniert. Plant jetzt zu zweit eine Nachricht. Folgt dann den nächsten Folien und macht aus dem einzelnen Blinken im Starter eure eigenen kurzen und langen Signale.</p>
         <aside class="notes">
-          Wechseln Sie zur Anleitung und Starterdatei. Dieser praktische Teil entspricht
-          dem Projekt aus TEALS Unit 1, angepasst an eine physische Ausgabe.
+          Ausdrücklich ankündigen: Gemeinsamer Aufbau und Test sind beendet,
+          jetzt beginnt die selbstständige Arbeit zu zweit. Alle Teams haben
+          denselben Kontrollpunkt mit funktionierender LED erreicht; ab hier
+          müssen sie nicht mehr miteinander Schritt halten.
+          Die folgenden Folien begleiten Anforderungen und schrittweises
+          Programmieren im eigenen Tempo. Anleitung und Starter verlinken, nicht die Lösung.
         </aside>
       </section>
 
@@ -1459,16 +1499,16 @@ led.off()
         <div class="callout warning" style="margin-top: 0.6em;">
           <p>
             Beginnt mit
-            <a href="../../code/day-1/03_secret_signal_1_starter.py" download="03_secret_signal_1_starter.py"><code>03_secret_signal_1_starter.py</code></a>.
+            <a href="../../code/day-1/day1_03_secret_signal_1_starter.py" download="day1_03_secret_signal_1_starter.py"><code>day1_03_secret_signal_1_starter.py</code></a>.
             Öffnet die Lösung erst, wenn euer eigenes Signal funktioniert.
           </p>
         </div>
         <aside class="notes">
           Geben Sie die Referenz am Ende des Foliensatzes nur gezielt frei;
-          die Klasse beginnt mit diesem Starter, nicht mit der Lösung. Für den
-          Mindesterfolg genügt die eingebaute LED; stärkere Arbeiten übertragen dieselbe
-          Logik auf die geprüfte GP15-Schaltung. Die Wiederholung an Tag 1 ist beabsichtigt;
-          Schleifen folgen an Tag 3.
+          die           Klasse beginnt mit diesem Starter, nicht mit der Lösung. Alle Teams
+          nutzen die beim gemeinsamen Aufbau geprüfte externe GP15-LED.
+          Die Wiederholung an Tag 1 ist beabsichtigt;
+          while-Schleifen folgen an Tag 2, dann for-Schleifen und Funktionen an Tag 3.
         </aside>
       </section>
 
@@ -1499,16 +1539,16 @@ led.off()
           <div class="card">
             <h3>Fünf Fragen zu den heutigen Themen</h3>
             <p>Variablen, Kommentare, sichere LED-Schaltungen und Programme auf dem Pico.</p>
-            <p style="margin-top: 0.7em;">Wählt pro Frage eine Antwort. Liegt ihr daneben, nutzt den Hinweis und versucht es erneut.</p>
+            <p style="margin-top: 0.7em;">Erst alle fünf beantworten und abgeben. Bei Bedarf die verlinkten Folien lesen und mit neuen Fragen starten.</p>
           </div>
           <div class="card">
             <h3><a href="../exit-ticket.html?day=1&amp;lang=de">Test mit fünf Fragen öffnen</a></h3>
             <p>Fünf richtige Antworten zeigen euch das Passwort. Notiert es und gebt es ein, um Tag 2 zu öffnen.</p>
           </div>
         </div>
-        <div class="footer"><span>Tag 1 abgeschlossen</span><span>Programm stoppen · USB trennen · Bauteile zurückgeben</span></div>
+        <div class="footer"><span>Tag 1 abgeschlossen</span><span>Programm stoppen · USB trennen · Schaltung aufgebaut aufbewahren</span></div>
         <aside class="notes">
-          Jede Person bearbeitet den Test selbst, nicht nur eine Person pro Team. Erlauben Sie neue Versuche und lassen Sie korrigierte Antworten erklären. Der Test prüft Verständnis, nicht auswendig gelernte Hardware-Einrichtung. Der Code schaltet die nächste Präsentation nicht automatisch frei; die Lernenden geben ihn selbst ein. Lehrkraft-Codes stehen im Leitfaden. Mit sicherem Abschalten und Zählen der Bauteile beenden.
+          Jede Person bearbeitet den Test selbst, nicht nur eine Person pro Team. Nur vollständige Versuche auswerten. Nach der Abgabe verlinkt das Ergebnis Themen zum Nachlesen, ohne richtige Auswahlantworten zu markieren. Die Folien öffnen in einem neuen Tab. Jeder neue Versuch beginnt ohne ausgefüllte Antworten und wechselt die Fragevarianten; die Zahl der Versuche ist unbegrenzt. Lassen Sie erklären, was beim Nachlesen klarer wurde. Der Test prüft Verständnis, nicht auswendig gelernte Hardware-Einrichtung. Der Code schaltet die nächste Präsentation nicht automatisch frei; die Lernenden geben ihn selbst ein. Lehrkraft-Codes stehen im Leitfaden. Mit sicherem Abschalten und Zählen der Bauteile beenden.
         </aside>
       </section>
 
@@ -1518,7 +1558,7 @@ led.off()
         <p class="activity watch">Referenz mit der Lehrkraft · Nicht die Startdatei</p>
         <div class="card">
           <h3>Vollständige Lösung</h3>
-          <p><a href="../../code/day-1/03_secret_signal_2_solution.py" download="03_secret_signal_2_solution.py"><code>03_secret_signal_2_solution.py</code></a></p>
+          <p><a href="../../code/day-1/day1_03_secret_signal_2_solution.py" download="day1_03_secret_signal_2_solution.py"><code>day1_03_secret_signal_2_solution.py</code></a></p>
           <p>Für eine Demonstration, einen gemeinsamen Neustart oder den Vergleich nach eurem eigenen funktionierenden Signal. Vergleicht Zeitvariablen und Signalgruppen; arbeitet in eurem Starter weiter.</p>
         </div>
         <div class="callout warning" style="margin-top: 0.7em;"><p>Dateinamen anklicken, nach Downloads herunterladen und in Thonny links in der Dateiansicht des Computers öffnen. Nur mit MicroPython und passender geprüfter Schaltung ausführen.</p></div>
@@ -1526,7 +1566,7 @@ led.off()
           Diese Referenz steht bewusst nach dem Abschlussticket, nicht beim normalen
           Einstieg. Nur für Demonstration, gemeinsamen Neustart oder Vergleich nach
           dem eigenen funktionierenden Signal freigeben. Die Klasse verwendet
-          normalerweise 03_secret_signal_1_starter.py. Kein Klonen und kein ZIP nötig.
+          normalerweise day1_03_secret_signal_1_starter.py. Kein Klonen und kein ZIP nötig.
         </aside>
       </section>
 

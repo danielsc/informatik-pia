@@ -7,6 +7,13 @@ diagram.
 
 ## Rules for every build
 
+The classroom board has **65 horizontal hole columns**. Keep completed parts
+in place and extend the build across days, using the full diagram for the
+current stage. Isolated teacher-test diagrams are not instructions to dismantle
+the student circuit. Introduce the builder/checker procedure before Day 1's
+external LED: one student wires while unplugged, the other verifies every
+connection, then they reconnect together.
+
 1. Stop the program and disconnect USB before changing any wire or component.
 2. Build only from the course diagram for the current activity.
 3. Put one wire or component lead in each breadboard hole.

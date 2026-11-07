@@ -27,7 +27,7 @@ Arbeitsblatt der Lernenden mit Schaltbildern, Code-Links und Baukriterien.
 
 - Installieren Sie die aktuelle Version von Thonny und die
   MicroPython-Firmware auf jedem Pico.
-- Führen Sie `code/day-1/01_hello_pico.py` an jedem Arbeitsplatz aus.
+- Führen Sie `code/day-1/day1_01_hello_pico.py` an jedem Arbeitsplatz aus.
 - Gleichen Sie jedes Kit mit den Bauteillisten der Tageslektionen ab.
 - Identifizieren Sie den passiven Buzzer. Er hat meist keine versiegelte
   Unterseite; verlassen Sie sich bei beschrifteten Bauteilen nicht allein auf
@@ -133,10 +133,21 @@ Stellen Sie beim Herumgehen diese Fragen:
 
 Planen Sie etwa zehn Minuten für den Multiple-Choice-Test mit fünf Fragen ein,
 den die letzte Unterrichtsfolie jedes Tages verlinkt. Jede Person beantwortet
-alle fünf Fragen. Nach Fehlern gibt es Hinweise und neue Versuche; lassen Sie
-die korrigierte Idee vor dem Weitergehen erklären. Es gibt weder Zeitlimit
-noch eine begrenzte Zahl von Versuchen. Der Code erscheint erst nach fünf
-richtigen Antworten.
+alle fünf Fragen und kann die Auswahl vor der Abgabe des gesamten Versuchs
+ändern. Während des Tests gibt es keine Rückmeldung zu einzelnen Antworten.
+Ein nicht bestandener Versuch zeigt nach der Abgabe die Punktzahl und Links
+zu Themen zum Nachlesen, nicht die richtigen Antworten oder welche Auswahl
+richtig war. Die passenden Folien öffnen in einem neuen Tab mit allen
+Einblendungen sichtbar; die Ergebnisseite
+bleibt verfügbar.
+
+Jeder neue Versuch ist ein leerer Test mit fünf Fragen. Zu jedem Thema gibt es
+zwei gleichwertige Varianten; aufeinanderfolgende Versuche wechseln die
+Varianten und mischen die Antwortreihenfolge. Richtige Antworten werden nicht
+übernommen. Lassen Sie erklären, was beim Nachlesen klarer wurde. Es gibt
+weder Zeitlimit noch eine begrenzte Zahl von Versuchen oder einen Lehrkraft-Code
+für neue Versuche. Das Tagespasswort erscheint erst nach fünf richtigen
+Antworten in einem Versuch.
 
 | Test | Geprüfte Konzepte | Ausgegebener Code |
 |---|---|---|
@@ -153,8 +164,11 @@ Für die Lehrkraft-Präsentation geben Sie den passenden Code aus der Tabelle
 ein. In beiden Sprachen gelten dieselben Codes; Groß-/Kleinschreibung und
 Leerzeichen am Anfang und Ende spielen keine Rolle. Der Browser merkt sich
 eine richtige Eingabe pro Tag während der aktuellen Tab-Sitzung. Eine neue
-Browser-Sitzung fragt erneut; das Neuladen eines Tests beginnt seine Fragen
-von vorn.
+Browser-Sitzung fragt erneut; das Neuladen eines Tests startet einen neuen,
+zufällig zusammengestellten Versuch. Die Folien-Tabs derselben Website
+übernehmen eine vorhandene Tagesfreigabe aus dem Test-Tab. Wird der Test direkt
+ohne vorherige Tagesfreigabe geöffnet, verlangt die Präsentation zum Nachlesen
+weiterhin das Passwort des Vortags.
 
 Nur die Präsentationen sind gesperrt. Arbeitsblätter, Programme und
 Schaltbilder bleiben offen. Dies ist bewusst eine einfache Lernhürde, kein
@@ -170,11 +184,18 @@ und Bauteile zählen.
 ### Tag 1: Geheime Signalmaschine
 
 Minimum: eine benannte Nachricht, mindestens zwei Zeitvariablen und ein
-erkennbares LED-Muster. Gute Arbeiten ergänzen eine externe LED und Kommentare,
-die die Absicht erklären. Präsentieren Sie
-[`slides/day-1.html`](../../slides/de/day-1.html), bevor Sie die Laborphase
-starten. Die Präsentationsnotizen enthalten Fragen, Demonstrationen, erwartete
-Antworten, Sicherheitshinweise zur Schaltung und empfohlene Übergänge.
+erkennbares Muster auf der geprüften externen LED. Gute Arbeiten ergänzen
+Kommentare, die die Absicht erklären. Nutzen Sie
+[`slides/day-1.html`](../../slides/de/day-1.html) etwa 30 Minuten für gemeinsame
+Grundlagen und kurze Thonny-Versuche; planen Sie zusätzliche Zeit für den
+ersten angeleiteten Breadboard-Aufbau ein. In Teil 3 (Folie 20) bleibt die
+Klasse zusammen: Platzierung und jedes Kabel vormachen, nach jedem Schritt
+warten, die stromlosen Schaltungen prüfen und dann den LED-Test anleiten.
+Beheben Sie Probleme gemeinsam, bis die externe LED bei jedem Team funktioniert.
+Teil 4 (Folie 27) beendet die gemeinsame Phase ausdrücklich und startet die
+selbstständigen Signalprojekte zu zweit. Danach keine weitere gemeinsame
+Einführung voraussetzen. Die Notizen enthalten Fragen,
+Demonstrationen, erwartete Antworten und Sicherheitshinweise.
 
 Behalten Sie die Picos während der ersten Python-Übungen bei sich. Nutzen Sie
 Thonnys **Lokales Python 3** (eingebautes Python) für Shell, Typen, Ausdrücke,
@@ -182,7 +203,7 @@ Fehler, gespeicherte Skripte und das Verfolgen des reinen Text-Countdowns.
 Teilen Sie die Platinen erst bei „Was ist der Raspberry Pi Pico?“ aus.
 Stellen Sie die Platine ohne USB vor, verbinden Sie danach USB und wechseln Sie
 zu **MicroPython (Raspberry Pi Pico)** mit **automatischer Port-Erkennung**.
-Leiten Sie den ersten Pico-Durchlauf ausdrücklich an: `01_hello_pico.py` nach
+Leiten Sie den ersten Pico-Durchlauf ausdrücklich an: `day1_01_hello_pico.py` nach
 Downloads herunterladen, links in der Dateiansicht des Computers öffnen,
 MicroPython prüfen und den grünen Play-Button anklicken.
 Das vorgegebene Aufräumen mit `try`/`finally` vor diesem ersten Durchlauf kurz
@@ -192,8 +213,8 @@ besprechen. Das vorgegebene Aufräumen beim Bearbeiten des Programms beibehalten
 
 ### Tag 2: Reaktionszeit-Challenge
 
-Minimum: Die Lernenden programmieren eine zufällige Wartezeit, messen einen
-Tastendruck, klassifizieren ihn mit `if`/`else`, wiederholen dies mit `while`
+Minimum: Die Lernenden verstehen die vorgegebene Zufallswartezeit und Messung
+einer Runde, klassifizieren den Tastendruck mit `if`/`else`, wiederholen dies mit `while`
 über drei Runden, hängen jeden Wert an und melden den schnellsten. Gute Arbeiten
 ergänzen `elif` oder einen Durchschnitt. Nach der zufälligen Wartezeit einmal
 vor dem Licht prüfen: Ein gehaltener Taster ist ein Fehlstart und zählt nicht.
@@ -209,9 +230,16 @@ Einträgen, und jede Tasterschleife endet, wenn sich die Eingabe ändert.
 `randint`, `ticks_ms` und `ticks_diff` sind bereitgestellte APIs, keine
 Implementierungsziele.
 
-Präsentieren Sie
-[`slides/day-2.html`](../../slides/de/day-2.html) vor und zwischen den Aufgaben
-zu Taster, Potentiometer und Reaktionsspiel. Lasst Taster und LED verbunden,
+Präsentieren Sie den Einstieg von
+[`slides/day-2.html`](../../slides/de/day-2.html) etwa 30 Minuten gemeinsam:
+Typen/Casting, Boolean-Ausdrücke, Verzweigungen, bedingtes `while`, Listen,
+Zufall und vergangene Millisekunden. Nutzen Sie die sechs herunterladbaren
+Beispiele: Local Python 3 ohne Hardware und MicroPython für die vorhandene
+GP15-LED sowie die Uhr. In dieser Phase wird nichts neu verkabelt.
+Danach folgen Teams selbstständig den Praxisfolien; keine weitere gemeinsame
+Einführung neuer Konzepte einplanen. Der Starter misst bereits eine Runde;
+die Lernenden ergänzen `append`, Klassifizierung und drei begrenzte Runden.
+Lassen Sie Taster und LED verbunden,
 wenn das Potentiometer ergänzt wird. Das Potentiometer-Programm ignoriert GP13,
 das spätere Reaktionsspiel ignoriert GP26. Daher ist an Tag 2 kein Neuaufbau
 der Schaltung nötig.
@@ -222,10 +250,14 @@ Minimum: drei Zustände, die über den Potentiometer-Eingang ausgewählt und dur
 Funktionen auf dem RGB-Modul angezeigt werden. Gute Arbeiten geben jedem
 Zustand eine kurze Animation mit indizierten Pixeln.
 
-Präsentieren Sie
-[`slides/day-3.html`](../../slides/de/day-3.html) vor dem RGB-Aufbau und
-verwenden Sie die Abschnitte zu Funktionen, Schleifen und Pixel-Haustier, wenn
-die jeweiligen Aufgaben beginnen.
+Den Einstieg von [`slides/day-3.html`](../../slides/de/day-3.html) etwa
+30 Minuten gemeinsam vermitteln: Funktionen, Parameter, Tupel, Rückgabewerte,
+lokale Variablen, Indizes und Schleifen. Das Beispiel ohne Hardware mit
+Local Python 3 nutzen; die vorgegebene Pixel-API ohne angeschlossenes Modul
+besprechen. Folie 16 beendet die gemeinsame Phase. Teams ergänzen und testen
+selbstständig RGB; Folie 21 startet das Pixel Pet mit vorhandenem Drehknopf
+und verlinktem Starter. Danach begleiten die Folien die Arbeitsschritte,
+ohne eine weitere gemeinsame Einführung vorauszusetzen.
 
 ### Tag 4: Prototyp eines Näherungsalarms
 
@@ -233,17 +265,27 @@ Minimum: gültige Abstandsmessung, Klassifizierung als safe/caution/stop und
 unterschiedliches Buzzer-Verhalten. Gute Arbeiten behandeln ein fehlendes Echo,
 ohne einzufrieren, und dokumentieren Kalibrierungsnachweise.
 
-Präsentieren Sie
-[`slides/day-4.html`](../../slides/de/day-4.html) abschnittsweise, sodass jedes
-Sicherheitsdiagramm unmittelbar vor dem Sensor-, Buzzer- oder kombinierten
-Aufbau erscheint.
+Den Einstieg von [`slides/day-4.html`](../../slides/de/day-4.html) etwa
+30 Minuten gemeinsam vermitteln: Messung, `None`, Timeouts, Dictionary-Zugriff
+und -Änderung, Zustände und Grenzwerttests. Feste Werte und das Beispiel ohne
+Hardware mit Local Python 3 nutzen; die Zeitmessungs-API erklären, ohne den
+noch nicht aufgebauten Sensor zu starten. Folie 15 beendet die gemeinsame
+Phase. Teams bauen, prüfen und testen selbstständig erst den geschützten Sensor,
+dann den Buzzer. Folie 23 startet den Näherungsalarm mit dem vollständigen
+Beispiel, nicht mit einem erfundenen Starter. Jedes Sicherheitsdiagramm bleibt
+unmittelbar am Einsatzpunkt. Späteres Verfolgen und Kalibrieren sind Teamarbeit,
+keine weiteren gemeinsamen Einführungen.
 
 ### Tag 5: Parkassistent
 
-Präsentieren Sie
-[`slides/day-5.html`](../../slides/de/day-5.html), während die Lernenden
-Anforderungen, schichtweise Hardware-Integration, funktionsweise Umsetzung,
-Tests und Präsentation durchlaufen.
+Den Einstieg von [`slides/day-5.html`](../../slides/de/day-5.html) etwa
+30 Minuten gemeinsam vermitteln: Anforderungen, erwartete Ergebnisse,
+Zerlegung, Datenkette, Konfigurationszugriff und Abschalten. Den Farbzugriff
+ohne Hardware mit Local Python 3 üben; Klassifizierungstests vorhersagen,
+ohne unfertige Starterfunktionen aufzurufen. Folie 14 beendet die gemeinsame
+Phase. Teams prüfen und testen die vorhandene Schaltung selbstständig;
+Folie 21 startet die Umsetzung des Parkassistenten mit dem Starter.
+Umsetzung, Nachweise und Präsentation folgen im jeweiligen Teamtempo.
 
 Mindestanforderungen:
 
@@ -311,8 +353,8 @@ Am Ende jedes Tages:
 - das laufende Skript stoppen;
 - PWM und RGB-LEDs ausschalten;
 - USB trennen;
-- Potentiometer und 3.3-V-/GND-Verkabelung von Tag 2 nach Möglichkeit für Tag 3
-  stehen lassen, aber die normale LED entfernen, bevor das RGB-Modul ergänzt
-  wird;
-- die Schaltung von Tag 3 vor dem Aufbau mit höherer Spannung an Tag 4 abbauen;
+- normale LED, Taster, Potentiometer und später RGB-Modul an ihren bisherigen
+  Positionen auf dem Board mit 65 Spalten behalten und über die Tage erweitern;
+- geschützten Sensor und Buzzer an Tag 4 ergänzen, ohne Tag 3 abzubauen;
+  5 V und 3.3 V getrennt halten und vor USB von der Lehrkraft prüfen lassen;
 - Bauteile zählen und Widerstände nach Werten getrennt aufbewahren.

@@ -43,60 +43,29 @@
       </section>
 
       <section>
-        <p class="eyebrow">Heutiger Weg</p>
-        <h2>Vier Schritte zum Näherungsalarm</h2>
-        <div class="flow equal-flow">
-          <div class="flow-box">Sensor sicher aufbauen</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Entfernung messen</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Buzzer testen</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Kombinieren und einordnen</div>
+        <p class="eyebrow">Unser Weg heute</p>
+        <h2>Gemeinsam lernen, dann den Alarm bauen</h2>
+        <p class="activity watch">Anschauen und besprechen · Zwei klare Phasen</p>
+        <div class="grid-2">
+          <div class="card"><h3>1 · Gemeinsam · Etwa 30 Minuten</h3><p>Messung, None, Timeouts, Dictionaries und Testregeln. Feste Werte mit Local Python 3 ausprobieren. Die Zeitmessungs-API lesen; noch kein Sensor oder neuer Aufbau nötig.</p></div>
+          <div class="card"><h3>2 · Zu zweit · Euer eigenes Tempo</h3><p>Geschützten Sensor aufbauen, prüfen und testen, dann den Buzzer. Euer Tagesprojekt ist ein Näherungsalarm: vollständiges Beispiel nach beiden Tests verstehen und anpassen.</p></div>
         </div>
-        <div class="callout warning"><p>Jede Schaltung muss einzeln funktionieren, bevor sie Teil des Näherungsalarms wird.</p></div>
+        <div class="callout warning"><p>Vorhandene Bauteile bleiben verbunden. Folgt den Praxisfolien in eurem Tempo; der Alarm beginnt erst nach beiden Bauteiltests.</p></div>
         <aside class="notes">
           Erklärt, dass schichtweises Testen zur Programmiermethode gehört und nicht nur eine Vorsichtsmaßnahme beim Verdrahten ist.
-        </aside>
+          Den gesamten Einstieg vor der selbstständigen Hardwarearbeit vermitteln. Die gemeinsame Phase am Praxisübergang ausdrücklich beenden. Danach folgen Teams den sichtbaren Schritten selbstständig; keine weitere gemeinsame Einführung einplanen.</aside>
       </section>
 
       <section class="section-slide">
         <span class="section-number">01</span>
-        <p class="eyebrow">Teil 1 · Entfernung</p>
-        <h2>Baut einen geschützten Sensoreingang</h2>
-        <p class="lede">Zuerst kommt die elektrische Sicherheit, erst dann wird gemessen.</p>
+        <p class="eyebrow">Teil 1 · Gemeinsam lernen</p>
+        <h2>Messwerte und Einstellungen verstehen</h2>
+        <p class="activity">Besprechen und in Thonny ausprobieren · Keine neue Verkabelung</p>
+        <p class="lede">Mit festen Werten fehlende Daten, Zeitmessung und Einstellungen verstehen. Den Sensor baut und testet ihr später zu zweit.</p>
         <aside class="notes">
-          USB bleibt getrennt. Gebt jedem Team einen 1-kΩ- und einen 2-kΩ-Widerstand.
-        </aside>
-      </section>
+          Messung, None, vorgegebenes Timeout-Verhalten, Dictionaries und Testregeln im etwa 30-minütigen Einstieg vermitteln.
 
-      <section class="diagram-slide">
-        <div class="diagram-header">
-          <div><p class="eyebrow">Ohne USB bauen · Aufgabe 1</p><h2>HC-SR04-Entfernungssensor</h2></div>
-          <a class="diagram-link" href="../../diagrams/distance-sensor.html">Genauer Schaltplan + Tabelle</a>
-        </div>
-        <div class="diagram-frame">
-          <img src="../../diagrams/distance-sensor.png" alt="Sichere HC-SR04-Schaltung mit VBUS, Trigger an GP19 und einem Echo-Spannungsteiler aus 1 kΩ und 2 kΩ zum Schutz von GP18.">
-        </div>
-        <aside class="notes">
-          Dieser Schaltplan gehört zu 01_distance_sensor.py. Verfolgt VBUS zu VCC, GP19 zu Trigger, Echo über 1 kΩ zum GP18-Knotenpunkt, von dort 2 kΩ zu GND und Sensor-GND zu gemeinsamer Masse. HC-SR04 neben dem Breadboard lassen: Female-Jumperenden an das Modul, Male-Enden ins Board. Prüfung durch Lehrkraft vor USB.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Warum zwei Widerstände an Echo?</p>
-        <h2>Etwa 5 V auf etwa 3.3 V senken</h2>
-        <p class="activity watch">Anschauen und besprechen · USB bleibt getrennt</p>
-        <div class="flow">
-          <div class="flow-box">Echo<br><span class="tiny">bis etwa 5 V</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">1 kΩ<br><span class="tiny">oberer Widerstand</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">GP18-Knotenpunkt<br><span class="tiny">etwa 3.3 V</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">2 kΩ an GND</div>
-        </div>
-        <div class="callout danger"><p>Verbindet Echo des HC-SR04 nie direkt mit einem Pico-GPIO.</p></div>
-        <p class="tiny">Kein 2-kΩ-Widerstand? Nach Prüfung durch die Lehrkraft <strong>zwei 1-kΩ-Widerstände in Reihe</strong> als unteren Zweig zu GND nutzen. Ein <strong>separater 1-kΩ-Widerstand</strong> bleibt oben an Echo. Der Kursschaltplan zeigt weiterhin 2 kΩ.</p>
-        <aside class="notes">
-          Die Rechnung 5 × 2/(1+2) ≈ 3.33 V ist nur eine Erklärung für Lehrkräfte. Die Klasse muss Widerstandspositionen und den geschützten GP18-Knotenpunkt erkennen. Die Alternative benötigt insgesamt drei separate 1-kΩ-Widerstände, nicht zwei. Untere Widerstände Ende an Ende über getrennte Lochgruppen verbinden, nicht parallel.
+          Folgt TEALS Einheit 6: Schlüssel-Wert-Paare, Zugriff und Änderung vor verschachtelten Strukturen. Beginnt mit einem flachen Dictionary.
         </aside>
       </section>
 
@@ -113,35 +82,25 @@
 distance_cm = pulse_us * 0.0343 / 2
         </code></pre>
         <div class="callout"><p>Teilt durch 2, weil die gemessene Zeit Hin- und Rückweg enthält.</p></div>
-        <aside class="notes">Fragt, warum durch zwei geteilt wird. Die Geschwindigkeitskonstante rechnet Mikrosekunden Laufzeit in Zentimeter um. Das genaue Signalschema folgt nach dem Sensortest, direkt vor der Timeout-API.</aside>
+        <aside class="notes">Fragt, warum durch zwei geteilt wird. Die Geschwindigkeitskonstante rechnet Mikrosekunden Laufzeit in Zentimeter um. Signalschema und Timeout-API folgen in diesem Einstieg, vor dem Sensoraufbau.</aside>
       </section>
 
-      <section>
-        <p class="eyebrow">Sensor testen · Aufgabe 1</p>
-        <h2>Messt, bevor ihr vertraut</h2>
-        <p class="activity">Schaltung testen · Erst Prüfung durch Lehrkraft, dann USB verbinden</p>
-        <div class="grid-2">
-          <div class="card"><h3>Herunterladen und starten</h3><p><a href="../../code/day-4/01_distance_sensor.py" download="01_distance_sensor.py"><code>01_distance_sensor.py</code></a></p><p>Messt einen flachen Gegenstand bei 10, 20, 40, 60 und 100 cm.</p></div>
-          <div class="card"><h3>Vergleichen</h3><p>Nehmt an jeder Position drei Messwerte auf. Notiert die Abweichung vom Abstand am Lineal.</p></div>
-        </div>
-        <div class="callout warning" style="margin-top:0.7em;"><p>Probiert danach einen weichen und einen schrägen Gegenstand. Beschreibt die Änderungen; „repariert“ den Code noch nicht.</p></div>
-        <aside class="notes">Zuerst Messwerte sammeln. Weiche und schräge Flächen können schwache oder umgelenkte Echos liefern. Das bereitet den ungültigen Zustand vor. Dateinamen anklicken, nach Downloads herunterladen, in Thonny links in der Dateiansicht des Computers öffnen, MicroPython (Raspberry Pi Pico) wählen und den grünen Play-Button erst nach der Schaltungsprüfung durch die Lehrkraft anklicken. Kein Klonen nötig.</aside>
-      </section>
-
-      <section>
+      <section id="missing-measurements">
         <p class="eyebrow">Fehlende Daten</p>
         <h2><code>None</code> bedeutet „keine brauchbare Messung“</h2>
-        <p class="activity">In Thonny ausprobieren · Sagt beide Wege voraus</p>
+        <p class="activity">In Thonny ausprobieren · Local Python 3 · Beide Wege mit festen Werten vorhersagen</p>
         <pre><code class="language-python" data-trim>
-distance = measure_distance_cm()
-
-if distance is None:
-    print("No echo")
-else:
-    print(distance)
+for distance in [40, None]:
+    if distance is None:
+        print("No echo")
+    else:
+        print(distance)
         </code></pre>
         <div class="callout danger"><p>Wenn bei einem Fehler <code>0</code> verwendet wird, bedeutet das fälschlich: „Der Gegenstand berührt den Sensor.“</p></div>
-        <aside class="notes">TEALS führt None mit Funktionsrückgaben ein. Vergleicht „kein Wert“ mit der gültigen Zahl null und lasst beide Zweige zeigen.</aside>
+        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
+        <aside class="notes">
+          Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
+          TEALS führt None mit Funktionsrückgaben ein. Vergleicht „kein Wert“ mit der gültigen Zahl null und lasst beide Zweige zeigen.</aside>
       </section>
 
       <section>
@@ -184,77 +143,10 @@ if pulse_us < 0:
         </aside>
       </section>
 
-      <section class="section-slide">
-        <span class="section-number">02</span>
-        <p class="eyebrow">Teil 2 · Ton</p>
-        <h2>Steuert den Buzzer sicher an</h2>
-        <p class="lede">Der Pico steuert den Transistor; der Transistor schaltet den Buzzer.</p>
-        <aside class="notes">
-          Stoppt das Sensorprogramm und trennt USB, bevor die Schaltung verändert wird.
-        </aside>
-      </section>
-
-      <section class="diagram-slide">
-        <div class="diagram-header">
-          <div><p class="eyebrow">Ohne USB bauen · Aufgabe 2</p><h2>Passiver Buzzer mit Transistor</h2></div>
-          <a class="diagram-link" href="../../diagrams/passive-buzzer.html">Genauer Schaltplan + Tabelle</a>
-        </div>
-        <div class="diagram-frame">
-          <img src="../../diagrams/passive-buzzer.png" alt="Passiver Buzzer an VBUS, geschaltet durch einen S8050-Transistor; dessen Basis ist über 1 kΩ mit GP14 verbunden.">
-        </div>
-        <aside class="notes">
-          Dieser Schaltplan gehört zu 02_buzzer_test.py. Lasst Plusmarkierung und flache Transistorseite finden. E, B und C immer mit dem Kursschaltplan prüfen.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Warum ein Transistor?</p>
-        <h2>GP14 steuert, versorgt den Buzzer aber nicht</h2>
-        <p class="activity watch">Anschauen und besprechen · Zeigt beide Wege im Schaltplan</p>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Steuerweg</h3>
-            <p>GP14 → 1-kΩ-Widerstand → Transistorbasis <code>B</code></p>
-          </div>
-          <div class="card">
-            <h3>Stromweg</h3>
-            <p>VBUS → Buzzer → Kollektor <code>C</code> → Emitter <code>E</code> → GND</p>
-          </div>
-        </div>
-        <div class="callout danger" style="margin-top: 0.7em;"><p>Verbindet den Buzzer nicht direkt mit GP14. GP15 bleibt der Pin der gewöhnlichen LED.</p></div>
-        <aside class="notes">
-          Der Transistor ist ein elektronischer Schalter. Mehr Transistorphysik ist für den sicheren Aufbau nicht nötig.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Buzzer testen · Aufgabe 2</p>
-        <h2>Beginnt kurz und leise</h2>
-        <p class="activity">Schaltung testen · E/B/C zu zweit prüfen, dann USB verbinden</p>
-        <div class="grid-2">
-          <div class="card"><h3>Ausführen</h3><p><a href="../../code/day-4/02_buzzer_test.py" download="02_buzzer_test.py"><code>02_buzzer_test.py</code></a></p></div>
-          <div class="card"><h3>Beobachten</h3><p>Drei kurze Töne: 1200 Hz, 1600 Hz und 2000 Hz.</p></div>
-        </div>
-        <div class="callout warning" style="margin-top: 0.7em;"><p>Haltet den Buzzer von Ohren fern. Eine Teilnahme nur mit visuellen Signalen ist immer möglich.</p></div>
-        <aside class="notes">
-          beep-Funktion und PWM-Setup sind vorgegeben. Fragt, was sich zwischen den Tönen ändert und was gleich bleibt.
-        </aside>
-      </section>
-
-      <section class="section-slide">
-        <span class="section-number">03</span>
-        <p class="eyebrow">Teil 3 · Konfiguration</p>
-        <h2>Speichert Einstellungen in einem Dictionary</h2>
-        <p class="lede">Ein Zustandsname führt zu allen Einstellungen dieses Zustands.</p>
-        <aside class="notes">
-          Folgt TEALS Einheit 6: Schlüssel-Wert-Paare, Zugriff und Änderung vor verschachtelten Strukturen. Beginnt mit einem flachen Dictionary.
-        </aside>
-      </section>
-
       <section>
         <p class="eyebrow">Schlüssel-Wert-Paare</p>
         <h2>Ein Dictionary beschriftet jeden Wert</h2>
-        <p class="activity">In Thonny ausprobieren · Verwendet die Shell</p>
+        <p class="activity">In Thonny ausprobieren · Local Python 3 · Vorhersagen, dann starten</p>
         <pre><code class="language-python" data-trim>
 zone = {"colour": "amber", "pause_ms": 600}
 
@@ -265,22 +157,28 @@ print(zone["pause_ms"])
           <div class="card"><h3>Schlüssel</h3><p><code>"colour"</code> ist die Bezeichnung, mit der ein Wert gefunden wird.</p></div>
           <div class="card"><h3>Wert</h3><p><code>"amber"</code> ist die unter diesem Schlüssel gespeicherte Einstellung.</p></div>
         </div>
+        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
         <aside class="notes">
+          Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
+
           Lasst beide Schlüssel und Werte benennen. Die eckigen Klammern dienen hier dem Zugriff und sind kein Listenindex.
         </aside>
       </section>
 
-      <section>
+      <section id="dictionary-settings">
         <p class="eyebrow">Eine Einstellung ändern</p>
         <h2>Ersetzt den Wert über denselben Schlüssel</h2>
-        <p class="activity">In Thonny ausprobieren · Sagt das fertige Dictionary voraus</p>
+        <p class="activity">In Thonny ausprobieren · Local Python 3 · Vorhersagen, dann starten</p>
         <pre><code class="language-python" data-trim>
 zone = {"colour": "amber", "pause_ms": 600}
 zone["pause_ms"] = 400
 print(zone)
         </code></pre>
         <div class="callout"><p>Der Schlüssel bleibt <code>"pause_ms"</code>; sein Wert ändert sich von <code>600</code> zu <code>400</code>.</p></div>
+        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
         <aside class="notes">
+          Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
+
           TEALS behandelt weitere Methoden; diese kurze Lektion braucht nur Zugriff und Änderung. Überladet die Klasse nicht.
         </aside>
       </section>
@@ -299,48 +197,11 @@ ZONE_CONFIG = {
 pause = ZONE_CONFIG["caution"]["pause_ms"]
         </code></pre>
         <div class="callout success"><p>Wählt zuerst <code>"caution"</code> und lest dann <code>"pause_ms"</code> aus: <code>520</code>.</p></div>
+        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
         <aside class="notes">
+          Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
+
           Verschachtelte Dictionaries sind eine Workshop-Erweiterung. Verfolgt genau einen Zugriff, bevor ihr den Alarmcode zeigt.
-        </aside>
-      </section>
-
-      <section class="section-slide">
-        <span class="section-number">04</span>
-        <p class="eyebrow">Teil 4 · Kombinieren</p>
-        <h2>Baut einen Näherungsalarm</h2>
-        <p class="lede">Verwendet die zwei getesteten Schaltungen und ordnet jeder Entfernung einen Zustand zu.</p>
-        <aside class="notes">
-          Beide Einzelschaltungen sollten vor diesem Abschnitt bestanden haben.
-        </aside>
-      </section>
-
-      <section class="diagram-slide">
-        <div class="diagram-header">
-          <div><p class="eyebrow">Ohne USB bauen · Tagesaufgabe</p><h2>Sensor und Buzzer gemeinsam</h2></div>
-          <a class="diagram-link" href="../../diagrams/proximity-alarm.html">Genauer Schaltplan + Tabelle</a>
-        </div>
-        <div class="diagram-frame">
-          <img src="../../diagrams/proximity-alarm.png" alt="Kombinierter Näherungsalarm mit HC-SR04 neben dem Board an GP18 und GP19, geschütztem Echo-Spannungsteiler sowie transistorbetriebenem passivem Buzzer an GP14.">
-        </div>
-        <aside class="notes">
-          Dieser Schaltplan gehört zu 03_proximity_alarm.py. Der geprüfte Spannungsteiler bleibt, die geprüfte Buzzer-Schaltung kommt hinzu. Die eingebaute LED liefert die sichtbare Ausgabe.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Schichtweiser Aufbau · Tagesaufgabe</p>
-        <h2>Vor dem Kombinieren erneut testen</h2>
-        <p class="activity build">Ohne USB bauen · Prüfung durch Lehrkraft vor USB</p>
-        <ol>
-          <li>Lasst den geprüften Sensor und Echo-Spannungsteiler liegen.</li>
-          <li>Ergänzt Buzzer, Transistor und 1-kΩ-Basiswiderstand nach dem kombinierten Schaltplan.</li>
-          <li>Prüft 5 V, gemeinsame Masse, Spannungsteiler-Knotenpunkt und Transistor <code>E/B/C</code>.</li>
-          <li>Verbindet USB wieder und führt den <a href="../../code/day-4/01_distance_sensor.py" download="01_distance_sensor.py">Entfernungstest</a> erneut aus.</li>
-          <li>Führt den <a href="../../code/day-4/02_buzzer_test.py" download="02_buzzer_test.py">Buzzer-Test</a> erneut aus.</li>
-          <li>Ladet erst danach das vollständige Beispiel <a href="../../code/day-4/03_proximity_alarm.py" download="03_proximity_alarm.py"><code>03_proximity_alarm.py</code></a> herunter und öffnet es.</li>
-        </ol>
-        <aside class="notes">
-          Fällt ein Komponententest aus, stoppt und repariert diese Schicht. Das kombinierte Programm dient nicht zur Diagnose zweier ungeprüfter Schaltungen.
         </aside>
       </section>
 
@@ -363,7 +224,7 @@ alert_once(zone)
         </aside>
       </section>
 
-      <section>
+      <section id="alarm-states">
         <p class="eyebrow">Schreibt zuerst die Regeln</p>
         <h2>Jede Entfernung braucht einen erwarteten Zustand</h2>
         <p class="activity paper">Auf Papier · Einigt euch vor jeder Codeänderung</p>
@@ -381,7 +242,7 @@ alert_once(zone)
         </aside>
       </section>
 
-      <section>
+      <section id="distance-boundaries">
         <p class="eyebrow">Grenzwerttests</p>
         <h2>Testet Grenzwerte, nicht nur einfache Beispiele</h2>
         <p class="activity paper">Auf Papier · Sagt jedes Ergebnis voraus</p>
@@ -397,9 +258,169 @@ alert_once(zone)
         </aside>
       </section>
 
+      <section class="section-slide">
+        <span class="section-number">02</span>
+        <p class="eyebrow">Teil 2 · Die gemeinsame Phase ist beendet</p>
+        <h2>Jetzt baut und testet ihr zu zweit</h2>
+        <p class="activity">Selbstständig arbeiten · Folgt den nächsten Folien in eurem Tempo</p>
+        <p class="lede">Vorhandene Bauteile behalten. Stoppt und trennt USB. Erst den geschützten Sensor, dann den Buzzer aufbauen; jeden vor dem Alarm prüfen und testen.</p>
+        <aside class="notes">
+          Der gemeinsame Unterricht ist beendet. Teams folgen selbstständig Schaltplänen, Partnerkontrollen und Bauteiltests. Einzelne Sicherheitsprüfungen begleiten, keine weitere gemeinsame Einführung.
+
+          USB bleibt getrennt. Gebt jedem Team einen 1-kΩ- und einen 2-kΩ-Widerstand.
+        </aside>
+      </section>
+
+      <section class="diagram-slide">
+        <div class="diagram-header">
+          <div><p class="eyebrow">Ohne USB bauen · Aufgabe 1</p><h2>HC-SR04-Entfernungssensor</h2></div>
+          <a class="diagram-link" href="../../diagrams/distance-sensor.html">Genauer Schaltplan + Tabelle</a>
+        </div>
+        <div class="diagram-frame">
+          <img src="../../diagrams/distance-sensor.png" alt="Sichere HC-SR04-Schaltung mit VBUS, Trigger an GP19 und einem Echo-Spannungsteiler aus 1 kΩ und 2 kΩ zum Schutz von GP18.">
+        </div>
+        <aside class="notes">
+          Dieser Schaltplan gehört zu day4_01_distance_sensor.py. Verfolgt VBUS zu VCC, GP19 zu Trigger, Echo über 1 kΩ zum GP18-Knotenpunkt, von dort 2 kΩ zu GND und Sensor-GND zu gemeinsamer Masse. HC-SR04 neben dem Breadboard lassen: Female-Jumperenden an das Modul, Male-Enden ins Board. Prüfung durch Lehrkraft vor USB.
+        </aside>
+      </section>
+
+      <section id="echo-divider">
+        <p class="eyebrow">Warum zwei Widerstände an Echo?</p>
+        <h2>Etwa 5 V auf etwa 3.3 V senken</h2>
+        <p class="activity watch">Zu zweit lesen und besprechen · USB bleibt getrennt</p>
+        <div class="flow">
+          <div class="flow-box">Echo<br><span class="tiny">bis etwa 5 V</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">1 kΩ<br><span class="tiny">oberer Widerstand</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">GP18-Knotenpunkt<br><span class="tiny">etwa 3.3 V</span></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">2 kΩ an GND</div>
+        </div>
+        <div class="callout danger"><p>Verbindet Echo des HC-SR04 nie direkt mit einem Pico-GPIO.</p></div>
+        <p class="tiny">Kein 2-kΩ-Widerstand? Nach Prüfung durch die Lehrkraft <strong>zwei 1-kΩ-Widerstände in Reihe</strong> als unteren Zweig zu GND nutzen. Ein <strong>separater 1-kΩ-Widerstand</strong> bleibt oben an Echo. Der Kursschaltplan zeigt weiterhin 2 kΩ.</p>
+        <aside class="notes">
+          Die Rechnung 5 × 2/(1+2) ≈ 3.33 V ist nur eine Erklärung für Lehrkräfte. Die Klasse muss Widerstandspositionen und den geschützten GP18-Knotenpunkt erkennen. Die Alternative benötigt insgesamt drei separate 1-kΩ-Widerstände, nicht zwei. Untere Widerstände Ende an Ende über getrennte Lochgruppen verbinden, nicht parallel.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Sensor testen · Aufgabe 1</p>
+        <h2>Messt, bevor ihr vertraut</h2>
+        <p class="activity">Schaltung testen · Erst Lehrkraftprüfung, dann USB + MicroPython (Raspberry Pi Pico)</p>
+        <div class="grid-2">
+          <div class="card"><h3>Herunterladen und starten</h3><p><a href="../../code/day-4/day4_01_distance_sensor.py" download="day4_01_distance_sensor.py"><code>day4_01_distance_sensor.py</code></a></p><p>Messt einen flachen Gegenstand bei 10, 20, 40, 60 und 100 cm.</p></div>
+          <div class="card"><h3>Vergleichen</h3><p>Nehmt an jeder Position drei Messwerte auf. Notiert die Abweichung vom Abstand am Lineal.</p></div>
+        </div>
+        <div class="callout warning" style="margin-top:0.7em;"><p>Probiert danach einen weichen und einen schrägen Gegenstand. Beschreibt die Änderungen; „repariert“ den Code noch nicht.</p></div>
+        <aside class="notes">Zuerst Messwerte sammeln. Weiche und schräge Flächen können schwache oder umgelenkte Echos liefern. Den ungültigen Zustand aus dem Einstieg wieder aufgreifen. Dateinamen anklicken, nach Downloads herunterladen, in Thonny links in der Dateiansicht des Computers öffnen, MicroPython (Raspberry Pi Pico) wählen und den grünen Play-Button erst nach der Schaltungsprüfung durch die Lehrkraft anklicken. Kein Klonen nötig.</aside>
+      </section>
+
+      <section class="section-slide">
+        <span class="section-number">03</span>
+        <p class="eyebrow">Teil 3 · Nächster selbstständiger Schritt</p>
+        <h2>Steuert den Buzzer sicher an</h2>
+        <p class="lede">Der Pico steuert den Transistor; der Transistor schaltet den Buzzer.</p>
+        <aside class="notes">
+          Stoppt das Sensorprogramm und trennt USB, bevor die Schaltung verändert wird.
+        </aside>
+      </section>
+
+      <section class="diagram-slide">
+        <div class="diagram-header">
+          <div><p class="eyebrow">Ohne USB bauen · Aufgabe 2</p><h2>Passiver Buzzer mit Transistor</h2></div>
+          <a class="diagram-link" href="../../diagrams/passive-buzzer.html">Genauer Schaltplan + Tabelle</a>
+        </div>
+        <div class="diagram-frame">
+          <img src="../../diagrams/passive-buzzer.png" alt="Passiver Buzzer an VBUS, geschaltet durch einen S8050-Transistor; dessen Basis ist über 1 kΩ mit GP14 verbunden.">
+        </div>
+        <aside class="notes">
+          Dieser Schaltplan gehört zu day4_02_buzzer_test.py. Lasst Plusmarkierung und flache Transistorseite finden. E, B und C immer mit dem Kursschaltplan prüfen.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Warum ein Transistor?</p>
+        <h2>GP14 steuert, versorgt den Buzzer aber nicht</h2>
+        <p class="activity watch">Zu zweit lesen und besprechen · USB bleibt getrennt</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Steuerweg</h3>
+            <p>GP14 → 1-kΩ-Widerstand → Transistorbasis <code>B</code></p>
+          </div>
+          <div class="card">
+            <h3>Stromweg</h3>
+            <p>VBUS → Buzzer → Kollektor <code>C</code> → Emitter <code>E</code> → GND</p>
+          </div>
+        </div>
+        <div class="callout danger" style="margin-top: 0.7em;"><p>Verbindet den Buzzer nicht direkt mit GP14. GP15 bleibt der Pin der gewöhnlichen LED.</p></div>
+        <aside class="notes">
+          Der Transistor ist ein elektronischer Schalter. Mehr Transistorphysik ist für den sicheren Aufbau nicht nötig.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Buzzer testen · Aufgabe 2</p>
+        <h2>Beginnt kurz und leise</h2>
+        <p class="activity">Schaltung testen · E/B/C zu zweit prüfen, dann USB verbinden</p>
+        <div class="grid-2">
+          <div class="card"><h3>Ausführen</h3><p><a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py"><code>day4_02_buzzer_test.py</code></a></p></div>
+          <div class="card"><h3>Beobachten</h3><p>Drei kurze Töne: 1200 Hz, 1600 Hz und 2000 Hz.</p></div>
+        </div>
+        <div class="callout warning" style="margin-top: 0.7em;"><p>Haltet den Buzzer von Ohren fern. Eine Teilnahme nur mit visuellen Signalen ist immer möglich.</p></div>
+        <aside class="notes">
+          beep-Funktion und PWM-Setup sind vorgegeben. Fragt, was sich zwischen den Tönen ändert und was gleich bleibt.
+        </aside>
+      </section>
+
+      <section class="section-slide">
+        <span class="section-number">04</span>
+        <p class="eyebrow">Teil 4 · Jetzt beginnt euer Tagesprojekt</p>
+        <h2>Baut euren Näherungsalarm</h2>
+        <p class="activity">Zu zweit arbeiten · Folgt den nächsten Schritten in eurem Tempo</p>
+        <p class="lede">Beide getesteten Schaltungen behalten. Mit den nächsten Folien prüfen und erneut testen, dann das vollständige Alarmbeispiel starten. Regeln und Einstellungen verfolgen.</p>
+        <p class="tiny"><a href="../../code/day-4/day4_03_proximity_alarm.py" download="day4_03_proximity_alarm.py"><code>day4_03_proximity_alarm.py</code></a></p>
+        <aside class="notes">
+          Das Tagesprojekt nutzt das vollständige Beispiel, keinen Starter. Teams verfolgen, testen und verändern es selbstständig; beide Bauteiltests müssen zuvor bestehen.
+
+          Beide Einzelschaltungen sollten vor diesem Abschnitt bestanden haben.
+        </aside>
+      </section>
+
+      <section class="diagram-slide">
+        <div class="diagram-header">
+          <div><p class="eyebrow">Ohne USB prüfen · Tagesaufgabe</p><h2>Sensor und Buzzer gemeinsam</h2></div>
+          <a class="diagram-link" href="../../diagrams/proximity-alarm.html">Genauer Schaltplan + Tabelle</a>
+        </div>
+        <div class="diagram-frame">
+          <img src="../../diagrams/proximity-alarm.png" alt="Kombinierter Näherungsalarm mit HC-SR04 neben dem Board an GP18 und GP19, geschütztem Echo-Spannungsteiler sowie transistorbetriebenem passivem Buzzer an GP14.">
+        </div>
+        <aside class="notes">
+          Dieser Schaltplan gehört zu day4_03_proximity_alarm.py. Geprüfter Spannungsteiler und getesteter Buzzer-Treiber bleiben an denselben Positionen; keine neuen Teile nötig. Die eingebaute LED liefert die sichtbare Ausgabe. Ungenutzte gewöhnliche LED und frühere Bauteile bleiben angeschlossen.
+        </aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Schichtweiser Aufbau · Tagesaufgabe</p>
+        <h2>Vor dem Kombinieren erneut testen</h2>
+        <p class="activity build">Ohne USB prüfen · Prüfung durch Lehrkraft vor USB</p>
+        <ol>
+          <li>Lasst den geprüften Sensor und Echo-Spannungsteiler liegen.</li>
+          <li>Lasst getesteten Buzzer, Transistor und 1-kΩ-Basiswiderstand liegen; ergänzt nichts.</li>
+          <li>Prüft 5 V, gemeinsame Masse, Spannungsteiler-Knotenpunkt und Transistor <code>E/B/C</code>.</li>
+          <li>Verbindet USB wieder und führt den <a href="../../code/day-4/day4_01_distance_sensor.py" download="day4_01_distance_sensor.py">Entfernungstest</a> erneut aus.</li>
+          <li>Führt den <a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py">Buzzer-Test</a> erneut aus.</li>
+          <li>Ladet erst danach das vollständige Beispiel <a href="../../code/day-4/day4_03_proximity_alarm.py" download="day4_03_proximity_alarm.py"><code>day4_03_proximity_alarm.py</code></a> herunter und öffnet es.</li>
+        </ol>
+        <aside class="notes">
+          Fällt ein Komponententest aus, stoppt und repariert diese Schicht. Das kombinierte Programm dient nicht zur Diagnose zweier ungeprüfter Schaltungen.
+        </aside>
+      </section>
+
       <section>
         <p class="eyebrow">Tagesaufgabe</p>
         <h2>Prototyp eines Näherungsalarms</h2>
+        <p class="activity">Zu zweit arbeiten · Alarm testen und Nachweise festhalten</p>
         <div class="grid-2">
           <div class="card">
             <h3>Code prüfen</h3>
@@ -418,7 +439,7 @@ alert_once(zone)
             </ol>
           </div>
         </div>
-        <div class="callout warning" style="margin-top: 0.7em;"><p>Ungültige Eingaben dürfen nie einen Daueralarm auslösen.</p></div>
+        <div class="callout warning" style="margin-top: 0.7em;"><p>Ungültige Eingaben dürfen nie einen Daueralarm auslösen. Lest bei Bedarf die <a href="#/alarm-states">Zustandsregeln</a> und <a href="#/distance-boundaries">Grenzwerttests</a> nach.</p></div>
         <aside class="notes">
           Heute wird das vollständige Programm verwendet. Schwerpunkte sind Nachverfolgen, Konfiguration, sichere Integration, Kalibrierungsdaten und Anforderungen für morgen.
         </aside>
@@ -432,7 +453,7 @@ alert_once(zone)
           <div class="card">
             <h3>Fünf Fragen zu den heutigen Themen</h3>
             <p>Fehlende Messungen, Echo-Schutz, Dictionaries und Alarmzustände.</p>
-            <p style="margin-top: 0.7em;">Wählt pro Frage eine Antwort. Liegt ihr daneben, nutzt den Hinweis und versucht es erneut.</p>
+            <p style="margin-top: 0.7em;">Erst alle fünf beantworten und abgeben. Bei Bedarf die verlinkten Folien lesen und mit neuen Fragen starten.</p>
           </div>
           <div class="card">
             <h3><a href="../exit-ticket.html?day=4&amp;lang=de">Test mit fünf Fragen öffnen</a></h3>
@@ -441,7 +462,7 @@ alert_once(zone)
         </div>
         <div class="footer"><span>Tag 4 abgeschlossen</span><span>Ausgänge stoppen · USB trennen · geprüfte Schichten beschriftet lassen</span></div>
         <aside class="notes">
-          Jede Person bearbeitet den Test selbst, nicht nur eine Person pro Team. Erlauben Sie neue Versuche und lassen Sie korrigierte Antworten erklären. Der Test prüft Verständnis, nicht auswendig gelernte Hardware-Einrichtung. Der Code schaltet die nächste Präsentation nicht automatisch frei; die Lernenden geben ihn selbst ein. Lehrkraft-Codes stehen im Leitfaden. Mit sicherem Abschalten und Zählen der Bauteile beenden.
+          Jede Person bearbeitet den Test selbst, nicht nur eine Person pro Team. Nur vollständige Versuche auswerten. Nach der Abgabe verlinkt das Ergebnis Themen zum Nachlesen, ohne richtige Auswahlantworten zu markieren. Die Folien öffnen in einem neuen Tab. Jeder neue Versuch beginnt ohne ausgefüllte Antworten und wechselt die Fragevarianten; die Zahl der Versuche ist unbegrenzt. Lassen Sie erklären, was beim Nachlesen klarer wurde. Der Test prüft Verständnis, nicht auswendig gelernte Hardware-Einrichtung. Der Code schaltet die nächste Präsentation nicht automatisch frei; die Lernenden geben ihn selbst ein. Lehrkraft-Codes stehen im Leitfaden. Mit sicherem Abschalten und Zählen der Bauteile beenden.
         </aside>
       </section>
 

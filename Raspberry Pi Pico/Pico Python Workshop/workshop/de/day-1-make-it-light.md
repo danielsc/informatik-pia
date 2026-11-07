@@ -4,6 +4,13 @@
 
 Am Ende des Tages sendet euer Code eine geheime Nachricht mit Licht.
 
+**Zwei Phasen heute:** zuerst gemeinsam lernen, mit etwa 30 Minuten kurzen
+Thonny-Versuchen. Danach baut und testet ihr die externe LED gemeinsam mit
+der Lehrkraft. Steckt Bauteile und Kabel Schritt für Schritt; USB bleibt bis
+zur Schaltungsprüfung getrennt. Sobald die LED bei allen funktioniert,
+beginnt auf Folie 27 die selbstständige Arbeit zu zweit am **geheimen Signal**.
+Folgt den Projektschritten in eurem Tempo.
+
 **Python:** Interpreter, Skript, `print`, Strings, Integer, Floats, Variablen,
 Zuweisung, Kommentare, Importe, Fehler, `try`/`finally`<br>
 **Hardware:** eingebaute LED, externe LED, GPIO-Ausgang<br>
@@ -51,12 +58,12 @@ Fehler liefern Informationen. Sie bedeuten nicht, dass ihr gescheitert seid.
 
 ### Ein Skript auf dem Computer ausführen
 
-1. Klickt auf <a href="../../code/day-1/00_first_script.py" download="00_first_script.py"><code>00_first_script.py</code></a>,
+1. Klickt auf <a href="../../code/day-1/day1_00_first_script.py" download="day1_00_first_script.py"><code>day1_00_first_script.py</code></a>,
    um die Datei nach **Downloads** herunterzuladen. Fragt der Browser nach
    dem Speicherort, wählt **Downloads** und behaltet den Dateinamen mit `.py` bei.
 2. Öffnet in Thonny **links unter Dateien** den Ordner **Downloads** auf eurem
    Computer. Fehlt die Dateiansicht, wählt **Ansicht → Dateien**; bei englischer
-   Oberfläche **View → Files**. Öffnet **`00_first_script.py`** mit einem
+   Oberfläche **View → Files**. Öffnet **`day1_00_first_script.py`** mit einem
    Doppelklick im Editor.
 3. Lasst **Lokales Python 3** ausgewählt. Sagt die Ausgabe voraus und klickt
    dann auf den **grünen Play-Button (Run)**. Die Ausgabe erscheint in der Shell.
@@ -103,13 +110,13 @@ zu **MicroPython (Raspberry Pi Pico)**. Lasst den Port **automatisch erkennen**.
 Prüft, ob `>>>` in der Shell erscheint; Code läuft jetzt auf dem Pico, nicht
 mehr auf eurem Computer. Die eingebaute LED braucht keine externe Verkabelung.
 
-1. Klickt auf <a href="../../code/day-1/01_hello_pico.py" download="01_hello_pico.py"><code>01_hello_pico.py</code></a>,
+1. Klickt auf <a href="../../code/day-1/day1_01_hello_pico.py" download="day1_01_hello_pico.py"><code>day1_01_hello_pico.py</code></a>,
    um die Datei nach **Downloads** herunterzuladen. Fragt der Browser nach
    dem Speicherort, wählt **Downloads**.
 2. Öffnet in Thonny **links unter Dateien** den Ordner **Downloads auf eurem
-   Computer** und klickt **`01_hello_pico.py`** doppelt an. Lasst die Datei auf
+   Computer** und klickt **`day1_01_hello_pico.py`** doppelt an. Lasst die Datei auf
    dem Computer, nicht auf dem Pico. Prüft den Namen im Editor-Tab: Dies ist
-   eine andere Datei als `00_first_script.py`.
+   eine andere Datei als `day1_00_first_script.py`.
 3. Prüft vor dem Ausführen, ob **MicroPython (Raspberry Pi Pico)** ausgewählt
    ist. Der vorgegebene `try`-Block führt die Abfolge aus; `finally` schaltet
    die LED am Ende, bei einem Fehler oder bei Stop aus. Lasst beide Blöcke stehen.
@@ -160,7 +167,7 @@ print(message)
 Die Shell zeigt `Team Comet`, nicht das Wort `message`: `print(message)` nutzt
 den Wert der Variable.
 
-Führt [`code/day-1/02_variable_blink.py`](../../code/day-1/02_variable_blink.py)
+Führt [`code/day-1/day1_02_variable_blink.py`](../../code/day-1/day1_02_variable_blink.py)
 aus.
 
 Ändert nur diese Werte:
@@ -183,8 +190,8 @@ Welche Änderung beeinflusst den Text und welche beeinflussen das Timing? Warum
 sind die Zeitwerte Floats und keine Strings?
 
 Die Datei wiederholt absichtlich drei ähnliche Codeblöcke. Ihr müsst sie noch
-nicht kürzen. An Tag 3 lernt ihr Schleifen und Funktionen kennen, mit denen ihr
-solche Wiederholungen vermeidet.
+nicht kürzen. Tag 2 führt `while`-Schleifen ein; an Tag 3 nutzt ihr
+`for`-Schleifen und Funktionen, um solche Wiederholungen zu vermeiden.
 
 ### Kommentare sind Notizen für Menschen
 
@@ -192,7 +199,7 @@ Ein **Kommentar** ist eine Notiz im Code für die Menschen, die ihn lesen.
 Beginnt ihn mit `#`; er reicht bis zum Ende dieser Zeile.
 Python ignoriert den Kommentar.
 
-Findet diese Stelle in der gerade ausgeführten Datei `02_variable_blink.py`:
+Findet diese Stelle in der gerade ausgeführten Datei `day1_02_variable_blink.py`:
 
 ```python
 # A short flash starts our signal
@@ -206,6 +213,18 @@ Die drei anderen Zeilen schalten die LED ein, warten und schalten sie wieder aus
 Würden andere Wörter nach `#` das Lichtmuster ändern?
 
 ## 4. Baut eine externe LED
+
+Baut diese erste Schaltung mit der ganzen Klasse. Folgt der Lehrkraft beim
+Stecken und Verkabeln und wartet vor dem nächsten Schritt. Testet erst nach
+der stromlosen Partnerkontrolle und der Freigabe durch die Lehrkraft.
+
+### Eine Person baut, die andere prüft
+
+Für die erste LED und jede spätere Erweiterung gilt: Programm stoppen und USB
+trennen; eine Person steckt Bauteile und Kabel; die andere vergleicht jede
+Verbindung, jeden Widerstand und die Polung mit Diagramm und Tabelle.
+Erst nach der Partnerkontrolle USB verbinden und den kleinsten Test starten.
+Vor jeder Korrektur erneut stoppen und USB trennen.
 
 ### So verbindet das Breadboard die Kontakte
 
@@ -249,7 +268,7 @@ geprüft haben:
 - das lange und das kurze Bein der LED sind richtig ausgerichtet;
 - GND und GP15 sind nicht direkt verbunden.
 
-Erstellt eine Kopie von `code/day-1/02_variable_blink.py`. Ersetzt in der Kopie
+Erstellt eine Kopie von `code/day-1/day1_02_variable_blink.py`. Ersetzt in der Kopie
 `Pin("LED", Pin.OUT)` durch `Pin(15, Pin.OUT)`. Führt dann zuerst den kleinsten
 Test für die externe LED aus, bevor ihr das Muster ändert.
 
@@ -289,6 +308,9 @@ Verkabelung.
 
 ## Tagesprojekt: Geheime Signalmaschine
 
+Hier beginnt die selbstständige Arbeit zu zweit (Folie 27), sobald die externe
+LED bei jedem Team funktioniert. Folgt ab jetzt den Projektschritten in eurem Tempo.
+
 Erfindet ein Signal mit:
 
 - einem ausgegebenen Teamnamen;
@@ -299,7 +321,7 @@ Erfindet ein Signal mit:
 - einem sauberen abschließenden `off`-Zustand.
 
 Beginnt mit
-[`code/day-1/03_secret_signal_1_starter.py`](../../code/day-1/03_secret_signal_1_starter.py).
+[`code/day-1/day1_03_secret_signal_1_starter.py`](../../code/day-1/day1_03_secret_signal_1_starter.py).
 Öffnet die Lösung erst, wenn eure eigene Nachricht funktioniert.
 
 Mögliche Themen: Weltraumbake, Robotergruß, Leuchtturm, Torjubel oder
@@ -314,7 +336,9 @@ Morsecode-Initialen.
 ## Abschlussticket
 
 Öffnet den [Test mit fünf Fragen](../../slides/exit-ticket.html?day=1&lang=de).
-Wählt pro Frage eine Antwort und verbessert Fehler mithilfe der Hinweise.
+Beantwortet alle fünf Fragen vor der Abgabe. Falls der Versuch nicht erfolgreich
+ist, lest die verlinkten Folien in einem neuen Tab und startet danach einen neuen
+Versuch. Es ist nichts vorausgefüllt; Fragevarianten und Antwortreihenfolge ändern sich.
 Notiert nach fünf richtigen Antworten das Passwort für die Präsentation von Tag 2.
 
 Besprecht anschließend:

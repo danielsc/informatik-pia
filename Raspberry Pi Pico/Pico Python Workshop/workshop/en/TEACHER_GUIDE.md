@@ -23,7 +23,7 @@ sheet with wiring diagrams, code links, and build criteria.
 ## Before the week
 
 - Install current Thonny and MicroPython firmware on every Pico.
-- Run `code/day-1/01_hello_pico.py` on every workstation.
+- Run `code/day-1/day1_01_hello_pico.py` on every workstation.
 - Inventory each kit against the component lists in the daily lessons.
 - Identify the passive buzzer. It usually has no sealed underside; do not rely
   on appearance alone if the components are labelled.
@@ -119,9 +119,17 @@ Use these prompts while circulating:
 
 Reserve about ten minutes for the five-question multiple-choice test linked
 from each day's final classroom slide. Each student answers all five
-questions. Mistakes produce hints and can be corrected; ask the student to
-explain the corrected idea before moving on. There is no timer or attempt
-limit. The code appears only after all five answers are correct.
+questions and can change their selections before submitting the whole attempt.
+There is no feedback on individual choices during the test. After submission,
+an unsuccessful attempt shows the score and links to the topics to review, not
+the correct answers or which selections were right. The links open the relevant
+slides in a separate tab with all fragments visible, leaving the result page available.
+
+Every retry is a fresh, blank five-question test. Each topic has two equivalent
+variants; successive attempts switch variants and shuffle the answer positions.
+Correct answers are not carried over. Ask students to explain what they learned
+from the review. There is no timer, attempt limit, or teacher retry code.
+The day password appears only after five correct answers in one attempt.
 
 | Test | Concepts checked | Code awarded |
 |---|---|---|
@@ -137,7 +145,10 @@ does not automatically unlock another presentation. For teacher presentation,
 enter the appropriate code above. The same codes work in both languages;
 letter case and surrounding spaces are ignored. A successful entry is
 remembered per day for the current browser tab's session. A new browser session
-needs the code again; reloading a quiz restarts its questions.
+needs the code again; reloading a quiz starts a fresh, randomly selected attempt.
+Same-origin review tabs inherit an existing day unlock from the quiz tab.
+When opening a quiz directly without first unlocking its day, the review
+presentation still requires the previous day's password.
 
 Only the presentations are gated. Labs, programs, and diagrams stay open.
 This is deliberately a lightweight learning checkpoint, not security or proof
@@ -151,10 +162,16 @@ the Day 5 test, then stop outputs, unplug USB, and inventory the kit.
 ### Day 1: Secret Signal Machine
 
 Minimum: a named message, at least two timing variables, and a recognisable LED
-pattern. Strong work adds an external LED and comments that explain intent.
-Present [`slides/day-1.html`](../../slides/en/day-1.html) before launching the lab. Its
-speaker notes include questions, demonstrations, expected answers, circuit
-safety reminders, and suggested transition points.
+pattern on the checked external LED. Strong work adds comments that explain intent.
+Use [`slides/day-1.html`](../../slides/en/day-1.html) for about 30 minutes of
+whole-class concepts and short Thonny experiments, then allow additional time
+for the first guided breadboard build. Part 3 (slide 20) keeps the class
+together: model component placement and each wire, wait at every step, check
+the unplugged circuits, then lead the LED test. Resolve problems together
+until every pair has a working external LED. Part 4 (slide 27) explicitly
+ends shared work and launches independent Secret Signal projects in pairs.
+Do not depend on another whole-class lesson afterwards. Speaker notes supply questions,
+demonstrations, expected answers and safety reminders.
 
 Keep the Picos with the teacher during the opening Python exercises. Use
 Thonny's **Local Python 3** (built-in Python) for Shell work, types, expressions,
@@ -162,7 +179,7 @@ errors, saved scripts, and the text-only countdown trace. Hand out the boards
 only at “What is the Raspberry Pi Pico?”. Introduce the board while unplugged,
 then connect USB and switch to **MicroPython (Raspberry Pi Pico)** with
 **automatic port detection**. Guide the first Pico run explicitly: download
-`01_hello_pico.py` to Downloads, open it from the computer's left Files pane,
+`day1_01_hello_pico.py` to Downloads, open it from the computer's left Files pane,
 check the MicroPython interpreter, and click the green play button.
 Briefly explain the supplied `try`/`finally` cleanup before that first run.
 Observe text and light first; then unpack `Pin` and `led.on()`/`led.off()`.
@@ -171,7 +188,7 @@ Do not run `machine.Pin` examples in local Python.
 
 ### Day 2: Reaction-Time Challenge
 
-Minimum: students write a random wait, measure one button press, classify it
+Minimum: students understand the supplied random wait and one-round measurement, classify a press
 with `if`/`else`, repeat for three rounds with `while`, append each score, and
 report the fastest. Check the button once after the random wait, before lighting
 the LED: a held button is a false start and must not add a score. A press released
@@ -184,8 +201,15 @@ the score loop stops at three items, and each button loop stops when the input
 changes. `randint`, `ticks_ms`, and `ticks_diff` are provided APIs, not
 implementation objectives.
 
-Present [`slides/day-2.html`](../../slides/en/day-2.html) before and between the button,
-potentiometer, and reaction-game tasks. Keep the button and LED connected when
+Present the opening of [`slides/day-2.html`](../../slides/en/day-2.html) together
+for about 30 minutes: types/casting, Boolean expressions, branches, conditional
+`while`, lists, randomness and elapsed milliseconds. Use the six downloadable
+concept samples, Local Python 3 for hardware-free examples and MicroPython for
+the existing GP15 LED and clock examples. No new wiring belongs in this phase.
+Then pairs follow the practical slides independently; do not depend on another
+whole-class concept session. The starter supplies a working timed round;
+students add `append`, classification and the bounded three-round loop.
+Keep the button and LED connected when
 students add the potentiometer. The potentiometer program ignores GP13, and the
 reaction-game program later ignores GP26, so no Day 2 circuit rebuild is needed.
 
@@ -195,8 +219,13 @@ Minimum: three states selected by potentiometer input and displayed by
 functions on the RGB module. Strong work gives each state a short animation
 using indexed pixels.
 
-Present [`slides/day-3.html`](../../slides/en/day-3.html) before the RGB build and use
-its function, loop, and Pixel Pet sections as the corresponding tasks begin.
+Teach the opening of [`slides/day-3.html`](../../slides/en/day-3.html) together
+for about 30 minutes: functions, parameters, tuples, return values, local
+variables, indexes and loops. Use the hardware-free opening sample with
+Local Python 3; discuss the supplied pixel API without connecting the module.
+Slide 16 ends the together phase. Pairs independently add/test RGB, then
+slide 21 launches Pixel Pet using the retained knob and the linked starter.
+The remaining slides guide their stages without another whole-class lesson.
 
 ### Day 4: Proximity Alarm Prototype
 
@@ -204,14 +233,25 @@ Minimum: valid distance measurement, safe/caution/stop classification, and
 different buzzer behaviour. Strong work handles no echo without freezing and
 records calibration evidence.
 
-Present [`slides/day-4.html`](../../slides/en/day-4.html) in sections so each safety
-diagram immediately precedes the sensor, buzzer, or combined build.
+Teach the opening of [`slides/day-4.html`](../../slides/en/day-4.html) together
+for about 30 minutes: measurement, `None`, timeouts, dictionary lookup/update,
+states and boundary tests. Use fixed values and the hardware-free sample in
+Local Python 3; explain the timing API without running an unbuilt sensor.
+Slide 15 ends the together phase. Pairs independently build/check/test the
+protected sensor, then the buzzer. Slide 23 launches the Proximity Alarm with
+the complete example, not an invented starter. Each safety diagram stays at
+its point of use. Later tracing and calibration are partner work, not lectures.
 
 ### Day 5: Parking Assistant
 
-Present [`slides/day-5.html`](../../slides/en/day-5.html) while students move through
-requirements, layered hardware integration, function-by-function
-implementation, testing, and demonstration.
+Teach the opening of [`slides/day-5.html`](../../slides/en/day-5.html) together
+for about 30 minutes: requirements, expected results, decomposition, the data
+pipeline, configuration lookup and shutdown. Practise colour lookup with the
+hardware-free Local Python 3 sample; predict classification tests without
+calling unfinished starter functions. Slide 14 ends the together phase.
+Pairs inspect and retest the retained circuit independently; slide 21 starts
+Parking Assistant implementation with the starter. Follow the staged
+implementation, evidence and demonstration slides at each team's own pace.
 
 Minimum acceptance criteria:
 
@@ -273,7 +313,8 @@ At the end of each day:
 - stop the running script;
 - turn off PWM and RGB LEDs;
 - unplug USB;
-- keep Day 2's potentiometer and its 3.3 V/GND wiring for Day 3 if space
-  permits, but remove the ordinary LED before adding the RGB module;
-- dismantle the Day 3 circuit before the Day 4 high-voltage build;
+- retain the ordinary LED, button, potentiometer and later RGB module in their
+  existing positions on the 65-column board; extend the build across days;
+- add the protected Day 4 sensor and buzzer without dismantling Day 3;
+  keep 5 V and 3.3 V supplies separate and get an unplugged instructor check;
 - count components and store resistors separately by value.

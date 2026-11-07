@@ -79,33 +79,51 @@ handout.
 ## Exit tickets and passwords · Abschlusstickets und Passwörter
 
 Each final classroom slide links to a five-question multiple-choice test.
-Students choose one answer per question, receive hints after mistakes, and can
-retry without a time limit. All five answers must be correct before the test
-reveals the next day's password. Day 5 reveals a completion code instead.
-Have each student answer and explain corrections, rather than one person
-clicking for the whole pair.
+Students answer all five questions and can review or change their choices
+before submitting the whole attempt. There is no per-question correctness
+feedback. An unsuccessful attempt shows the score and links to the relevant
+teaching slides, not the correct choices. Those links open in separate tabs
+with `?review=1`, showing all slide fragments immediately for reading.
+Students return to the result page and choose **Try again** for a fresh, blank
+test: all five topics are tested again, using the other of two equivalent
+variants per topic and shuffled answer positions. No correct answers carry over.
+There is no time limit, attempt limit, or teacher retry code. Five correct
+answers in a single attempt reveal the next day's password; Day 5 reveals a
+completion code instead. Have each student answer and explain what the review
+clarified, rather than one person clicking for the whole pair.
 
 Day 1 is open. Days 2–5 require the previous day's password, including when
 opened through a saved link, a slide hash, or a legacy redirect. Finishing the
 test does **not** enter the password automatically. A successful manual entry
 is remembered for that day in the current browser tab's session, in either
 language. Passwords ignore letter case and surrounding spaces. A new browser
-session needs the password again; quiz answers are not saved on reload.
+session needs the password again; reloading a quiz starts a fresh random attempt.
+Same-origin review tabs inherit an existing day unlock from the quiz tab.
+Opening a quiz directly does not bypass the review presentation's day gate.
 JavaScript must be enabled. Labs, Python downloads, and diagrams are not gated.
 
 This is a simple classroom learning checkpoint, **not access security**:
 passwords and answers are visible in the static source. Teacher presentation
 codes are documented in the [English teacher guide](../workshop/en/TEACHER_GUIDE.md#exit-tickets-and-day-passwords)
 and [German teacher guide](../workshop/de/TEACHER_GUIDE.md#abschlusstickets-und-tagespasswörter).
-The shared questions, hints, and codes live in `workshop-checkpoints.js`;
+The shared question variants, review-slide IDs, and codes live in `workshop-checkpoints.js`;
 `exit-ticket.html?day=1&lang=en` selects a day and language. Serve these pages
 over HTTP, as above.
 
 Jede letzte Unterrichtsfolie verlinkt einen Multiple-Choice-Test mit fünf
-Fragen. Pro Frage ist eine Antwort richtig. Nach Fehlern gibt es Hinweise und
-beliebig viele neue Versuche ohne Zeitlimit. Erst nach fünf richtigen Antworten
-erscheint das Passwort für den nächsten Tag, an Tag 5 stattdessen ein
-Abschlusscode. Jede Person antwortet selbst und erklärt Korrekturen.
+Fragen. Pro Frage ist eine Antwort richtig. Die Lernenden beantworten alle
+fünf, prüfen ihre Auswahl und geben den gesamten Versuch ab. Währenddessen
+gibt es keine Richtig-/Falsch-Rückmeldung. Ein nicht bestandener Versuch zeigt
+die Punktzahl und Links zu passenden Unterrichtsfolien, nicht die richtigen
+Auswahlantworten. Die Links öffnen neue Tabs mit `?review=1`; alle Einblendungen
+der Folien sind zum Nachlesen sofort sichtbar. Zurück auf der Ergebnisseite
+startet **Erneut versuchen** einen leeren Test: Alle fünf Themen werden erneut
+geprüft, jeweils mit der anderen von zwei gleichwertigen Varianten und
+gemischter Antwortreihenfolge. Richtige Antworten werden nicht übernommen.
+Es gibt kein Zeitlimit, keine Versuchsbegrenzung und keinen Lehrkraft-Code für
+neue Versuche. Erst nach fünf richtigen Antworten in einem Versuch erscheint
+das Passwort für den nächsten Tag, an Tag 5 stattdessen ein Abschlusscode.
+Jede Person antwortet selbst und erklärt, was beim Nachlesen klarer wurde.
 
 Tag 1 ist offen. Tag 2–5 fragen auch bei gespeicherten Links, direkten
 Folienlinks und alten Weiterleitungsadressen nach dem Passwort des Vortags.
@@ -113,7 +131,10 @@ Der Test trägt das Passwort **nicht automatisch** ein. Nach richtiger Eingabe
 merkt sich der Browser die Freigabe für diesen Tag während der aktuellen
 Tab-Sitzung, auch sprachübergreifend. Groß-/Kleinschreibung und Leerzeichen am
 Anfang und Ende spielen keine Rolle. In einer neuen Browser-Sitzung wird
-erneut gefragt; Testantworten werden beim Neuladen nicht gespeichert.
+erneut gefragt; das Neuladen eines Tests startet einen neuen zufälligen Versuch.
+Folien-Tabs derselben Website übernehmen eine vorhandene Tagesfreigabe aus
+dem Test-Tab. Ein direkter Test-Link umgeht nicht die Sperre der Präsentation
+zum Nachlesen.
 JavaScript muss eingeschaltet sein. Arbeitsblätter, Python-Downloads und
 Schaltbilder bleiben frei. Dies ist eine einfache Lernhürde, **kein
 Zugriffsschutz**; Antworten und Passwörter stehen im statischen Quelltext.

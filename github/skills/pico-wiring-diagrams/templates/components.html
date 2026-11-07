@@ -19,7 +19,7 @@
     }
 
     figure {
-      max-width: 1280px;
+      max-width: 1900px;
       margin: 0 auto;
     }
 
@@ -59,7 +59,7 @@
 </head>
 <body>
   <figure>
-    <svg viewBox="0 0 1280 1390" role="img"
+    <svg viewBox="0 0 1850 1700" role="img"
       aria-labelledby="component-title component-description">
       <title id="component-title">Pico workshop SVG component library</title>
       <desc id="component-description">
@@ -179,9 +179,9 @@
             fill="#94a3b8" stroke="#475569" stroke-width="4"/>
           <circle cx="85" cy="45" r="24" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
           <line x1="85" y1="45" x2="85" y2="25" stroke="#475569" stroke-width="5"/>
-          <text x="36" y="107" text-anchor="middle" class="pin-label">3V3</text>
-          <text x="85" y="107" text-anchor="middle" class="pin-label">WIPER</text>
-          <text x="134" y="107" text-anchor="middle" class="pin-label">GND</text>
+          <text x="36" y="107" text-anchor="middle" class="pin-label" fill="#fff">3V3</text>
+          <text x="85" y="107" text-anchor="middle" class="pin-label" fill="#fff">WIPER</text>
+          <text x="134" y="107" text-anchor="middle" class="pin-label" fill="#fff">GND</text>
         </symbol>
 
         <symbol id="component-rgb-pixel" viewBox="0 0 34 34">
@@ -380,51 +380,153 @@
           .wire-input { fill: none; stroke: #2563eb; stroke-width: 8; }
           .wire-output { fill: none; stroke: #16a34a; stroke-width: 8; }
         </style>
-      </defs>
+      <pattern id="terminal-holes" width="26" height="27" patternUnits="userSpaceOnUse">
+          <circle cx="13" cy="13.5" r="4.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+          <circle cx="13" cy="13.5" r="1.8" fill="#64748b"/>
+        </pattern><linearGradient id="breadboard" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffef9"/>
+          <stop offset="0.5" stop-color="#f8f5ec"/>
+          <stop offset="1" stop-color="#fffef9"/>
+        </linearGradient><clipPath id="pico-footprint-clip">
+          <rect x="78" y="195" width="520" height="192"/>
+        </clipPath><pattern id="pico-pins" x="0" y="-1" width="26" height="27"
+          patternUnits="userSpaceOnUse">
+          <circle cx="13" cy="13.5" r="7" fill="#facc15"
+            stroke="#854d0e" stroke-width="1.5"/>
+          <circle cx="13" cy="13.5" r="3" fill="#1f2937"/>
+        </pattern></defs>
 
-      <rect width="1280" height="1390" rx="14" fill="#fff"/>
+      <rect width="1850" height="1700" rx="14" fill="#fff"/>
       <text class="page-title" x="42" y="55">Pico workshop component library</text>
       <text class="page-note" x="42" y="82">
         Canonical original SVG artwork · copy symbol geometry into standalone diagrams
       </text>
 
-      <g aria-label="Canonical foundation components">
-        <rect class="card" x="40" y="110" width="1200" height="235" rx="14"/>
-        <text class="card-title" x="64" y="142">Canonical Pico and breadboard foundation</text>
-        <use href="#component-pico" x="80" y="153" width="520" height="192"
-          aria-label="Canonical Raspberry Pi Pico"/>
-        <rect x="670" y="180" width="500" height="125" rx="10"
-          fill="#fffef9" stroke="#94a3b8" stroke-width="3"/>
-        <g fill="#cbd5e1" stroke="#64748b">
-          <circle cx="710" cy="215" r="6"/><circle cx="750" cy="215" r="6"/>
-          <circle cx="790" cy="215" r="6"/><circle cx="830" cy="215" r="6"/>
-          <circle cx="870" cy="215" r="6"/><circle cx="910" cy="215" r="6"/>
-          <circle cx="950" cy="215" r="6"/><circle cx="990" cy="215" r="6"/>
-          <circle cx="1030" cy="215" r="6"/><circle cx="1070" cy="215" r="6"/>
-          <circle cx="710" cy="270" r="6"/><circle cx="750" cy="270" r="6"/>
-          <circle cx="790" cy="270" r="6"/><circle cx="830" cy="270" r="6"/>
-          <circle cx="870" cy="270" r="6"/><circle cx="910" cy="270" r="6"/>
-          <circle cx="950" cy="270" r="6"/><circle cx="990" cy="270" r="6"/>
-          <circle cx="1030" cy="270" r="6"/><circle cx="1070" cy="270" r="6"/>
-        </g>
-        <line x1="690" y1="190" x2="1150" y2="190" stroke="#ef4444" stroke-width="3"/>
-        <line x1="690" y1="295" x2="1150" y2="295" stroke="#3b82f6" stroke-width="3"/>
-        <text class="card-note" x="670" y="328">
-          Exact canonical geometry and all 40 labels match wiring-diagram.html.
-        </text>
-      </g>
-
-      <g aria-label="LED component card">
+      <g aria-label="Canonical 65-column breadboard foundation"><g aria-label="65-column landscape breadboard; a at bottom, j at top">
+      <rect id="breadboard" x="38" y="96" width="1774" height="500" rx="14"
+        data-hole-origin-x="13" data-hole-origin-y="13.5"
+        data-hole-pitch-x="26" data-hole-pitch-y="27" data-hole-columns="65"
+        fill="url(#breadboard)" stroke="#94a3b8" stroke-width="2"/>
+<rect id="top-power-rail-holes" data-breadboard-hole-field="true" x="78" y="108" width="1690" height="54" fill="url(#terminal-holes)"/>
+<rect id="top-terminal-holes" data-breadboard-hole-field="true" x="78" y="189" width="1690" height="135" fill="url(#terminal-holes)"/>
+<rect id="bottom-terminal-holes" data-breadboard-hole-field="true" x="78" y="357" width="1690" height="129" fill="url(#terminal-holes)"/>
+<rect id="bottom-power-rail-holes" data-breadboard-hole-field="true" x="78" y="513" width="1690" height="54" fill="url(#terminal-holes)"/>
+<rect x="65" y="327" width="1720" height="30" rx="4" fill="#e7e5df" stroke="#cbd5e1"/>
+<line x1="78" y1="342" x2="1768" y2="342" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8"/>
+<text class="tiny" x="1600" y="348" text-anchor="start">CENTRE CHANNEL</text>
+<line id="top-rail-upper-stripe" x1="82" y1="108" x2="1768" y2="108" stroke="#3b82f6" stroke-width="3"/>
+<line id="top-rail-lower-stripe" x1="82" y1="162" x2="1768" y2="162" stroke="#ef4444" stroke-width="3"/>
+<text class="tiny" x="57" y="112" text-anchor="start">−</text>
+<text class="tiny" x="57" y="166" text-anchor="start">+</text>
+<line id="bottom-rail-upper-stripe" x1="82" y1="513" x2="1768" y2="513" stroke="#3b82f6" stroke-width="3"/>
+<line id="bottom-rail-lower-stripe" x1="82" y1="567" x2="1768" y2="567" stroke="#ef4444" stroke-width="3"/>
+<text class="tiny" x="57" y="517" text-anchor="start">−</text>
+<text class="tiny" x="57" y="571" text-anchor="start">+</text>
+<text class="tiny" x="56" y="204" text-anchor="start">j</text>
+<text class="tiny" x="56" y="231" text-anchor="start">i</text>
+<text class="tiny" x="56" y="258" text-anchor="start">h</text>
+<text class="tiny" x="56" y="285" text-anchor="start">g</text>
+<text class="tiny" x="56" y="312" text-anchor="start">f</text>
+<text class="tiny" x="56" y="366" text-anchor="start">e</text>
+<text class="tiny" x="56" y="393" text-anchor="start">d</text>
+<text class="tiny" x="56" y="420" text-anchor="start">c</text>
+<text class="tiny" x="56" y="447" text-anchor="start">b</text>
+<text class="tiny" x="56" y="474" text-anchor="start">a</text>
+<g aria-label="Breadboard columns 1 through 65" text-anchor="middle">
+<text class="tiny" x="91" y="589" text-anchor="middle">1</text>
+<text class="tiny" x="117" y="589" text-anchor="middle">2</text>
+<text class="tiny" x="143" y="589" text-anchor="middle">3</text>
+<text class="tiny" x="169" y="589" text-anchor="middle">4</text>
+<text class="tiny" x="195" y="589" text-anchor="middle">5</text>
+<text class="tiny" x="221" y="589" text-anchor="middle">6</text>
+<text class="tiny" x="247" y="589" text-anchor="middle">7</text>
+<text class="tiny" x="273" y="589" text-anchor="middle">8</text>
+<text class="tiny" x="299" y="589" text-anchor="middle">9</text>
+<text class="tiny" x="325" y="589" text-anchor="middle">10</text>
+<text class="tiny" x="351" y="589" text-anchor="middle">11</text>
+<text class="tiny" x="377" y="589" text-anchor="middle">12</text>
+<text class="tiny" x="403" y="589" text-anchor="middle">13</text>
+<text class="tiny" x="429" y="589" text-anchor="middle">14</text>
+<text class="tiny" x="455" y="589" text-anchor="middle">15</text>
+<text class="tiny" x="481" y="589" text-anchor="middle">16</text>
+<text class="tiny" x="507" y="589" text-anchor="middle">17</text>
+<text class="tiny" x="533" y="589" text-anchor="middle">18</text>
+<text class="tiny" x="559" y="589" text-anchor="middle">19</text>
+<text class="tiny" x="585" y="589" text-anchor="middle">20</text>
+<text class="tiny" x="611" y="589" text-anchor="middle">21</text>
+<text class="tiny" x="637" y="589" text-anchor="middle">22</text>
+<text class="tiny" x="663" y="589" text-anchor="middle">23</text>
+<text class="tiny" x="689" y="589" text-anchor="middle">24</text>
+<text class="tiny" x="715" y="589" text-anchor="middle">25</text>
+<text class="tiny" x="741" y="589" text-anchor="middle">26</text>
+<text class="tiny" x="767" y="589" text-anchor="middle">27</text>
+<text class="tiny" x="793" y="589" text-anchor="middle">28</text>
+<text class="tiny" x="819" y="589" text-anchor="middle">29</text>
+<text class="tiny" x="845" y="589" text-anchor="middle">30</text>
+<text class="tiny" x="871" y="589" text-anchor="middle">31</text>
+<text class="tiny" x="897" y="589" text-anchor="middle">32</text>
+<text class="tiny" x="923" y="589" text-anchor="middle">33</text>
+<text class="tiny" x="949" y="589" text-anchor="middle">34</text>
+<text class="tiny" x="975" y="589" text-anchor="middle">35</text>
+<text class="tiny" x="1001" y="589" text-anchor="middle">36</text>
+<text class="tiny" x="1027" y="589" text-anchor="middle">37</text>
+<text class="tiny" x="1053" y="589" text-anchor="middle">38</text>
+<text class="tiny" x="1079" y="589" text-anchor="middle">39</text>
+<text class="tiny" x="1105" y="589" text-anchor="middle">40</text>
+<text class="tiny" x="1131" y="589" text-anchor="middle">41</text>
+<text class="tiny" x="1157" y="589" text-anchor="middle">42</text>
+<text class="tiny" x="1183" y="589" text-anchor="middle">43</text>
+<text class="tiny" x="1209" y="589" text-anchor="middle">44</text>
+<text class="tiny" x="1235" y="589" text-anchor="middle">45</text>
+<text class="tiny" x="1261" y="589" text-anchor="middle">46</text>
+<text class="tiny" x="1287" y="589" text-anchor="middle">47</text>
+<text class="tiny" x="1313" y="589" text-anchor="middle">48</text>
+<text class="tiny" x="1339" y="589" text-anchor="middle">49</text>
+<text class="tiny" x="1365" y="589" text-anchor="middle">50</text>
+<text class="tiny" x="1391" y="589" text-anchor="middle">51</text>
+<text class="tiny" x="1417" y="589" text-anchor="middle">52</text>
+<text class="tiny" x="1443" y="589" text-anchor="middle">53</text>
+<text class="tiny" x="1469" y="589" text-anchor="middle">54</text>
+<text class="tiny" x="1495" y="589" text-anchor="middle">55</text>
+<text class="tiny" x="1521" y="589" text-anchor="middle">56</text>
+<text class="tiny" x="1547" y="589" text-anchor="middle">57</text>
+<text class="tiny" x="1573" y="589" text-anchor="middle">58</text>
+<text class="tiny" x="1599" y="589" text-anchor="middle">59</text>
+<text class="tiny" x="1625" y="589" text-anchor="middle">60</text>
+<text class="tiny" x="1651" y="589" text-anchor="middle">61</text>
+<text class="tiny" x="1677" y="589" text-anchor="middle">62</text>
+<text class="tiny" x="1703" y="589" text-anchor="middle">63</text>
+<text class="tiny" x="1729" y="589" text-anchor="middle">64</text>
+<text class="tiny" x="1755" y="589" text-anchor="middle">65</text>
+</g></g><g id="pico" filter="url(#shadow)" transform="translate(0 55)"
+        clip-path="url(#pico-footprint-clip)"
+        data-obscures-holes="78,250,598,433"
+        data-bounds-x="78" data-bounds-y="195"
+        data-bounds-width="520" data-bounds-height="192"
+        data-footprint-columns="20" data-footprint-row-pitches="6"
+        data-footprint-channel-height="30"
+        data-first-pin-x="91" data-pin-pitch="26" data-pin-count="20"
+        data-top-header-y="201.5" data-bottom-header-y="363.5"
+        aria-label="Canonical Raspberry Pi Pico with all forty pins labelled">
+        <use href="#component-pico" x="78" y="195" width="520" height="192"
+          data-obscures-holes="78,250,598,433"/>
+        <rect id="pico-board" x="78" y="195" width="520" height="175"
+          fill="none" stroke="none"/>
+        <rect id="pico-top-header" x="78" y="195" width="520" height="27"
+          fill="none" stroke="none"/>
+        <rect id="pico-bottom-header" x="78" y="351" width="520" height="27"
+          fill="none" stroke="none"/>
+      </g><text class="card-note" x="65" y="630" text-anchor="start">65 columns · 26 px horizontal pitch · canonical USB-left Pico and rail geometry</text></g><g id="circuit-connections" aria-label="No lesson circuit in the component gallery"></g><g transform="translate(0 310)"><g aria-label="LED component card">
         <rect class="card" x="40" y="370" width="380" height="285" rx="14"/>
         <text class="card-title" x="64" y="405">5 mm red LED</text>
-        <use href="#component-led-5mm-red" x="160" y="450" width="100" height="145"/>
+        <use href="#component-led-5mm-red" x="160" y="450" width="100" height="145" data-obscures-holes="176,766,244,848"/>
         <text class="card-note" x="64" y="635">Transparent dome, flange, internals, long A and short K.</text>
       </g>
 
       <g aria-label="Tactile button component card">
         <rect class="card" x="450" y="370" width="380" height="285" rx="14"/>
         <text class="card-title" x="474" y="405">6 mm tactile button</text>
-        <use href="#component-button-6mm" x="580" y="445" width="130" height="120"/>
+        <use href="#component-button-6mm" x="580" y="445" width="130" height="120" data-obscures-holes="598,779,692,851"/>
         <text class="card-note" x="474" y="610">A and B are permanent vertical pairs.</text>
         <text class="card-note" x="474" y="632">Place both pairs across the breadboard channel.</text>
       </g>
@@ -432,48 +534,48 @@
       <g aria-label="Resistor component card">
         <rect class="card" x="860" y="370" width="380" height="285" rx="14"/>
         <text class="card-title" x="884" y="405">Axial resistors</text>
-        <use href="#component-resistor-220" x="885" y="436" width="104" height="24"/>
+        <use href="#component-resistor-220" x="885" y="436" width="104" height="24" data-obscures-holes="911,749,963,767"/>
         <text class="card-note" x="1005" y="454">220 Ω · 2-pitch body + leads</text>
-        <use href="#component-resistor-1k" x="885" y="486" width="104" height="24"/>
+        <use href="#component-resistor-1k" x="885" y="486" width="104" height="24" data-obscures-holes="911,799,963,817"/>
         <text class="card-note" x="1005" y="504">1 kΩ · 2-pitch body + leads</text>
-        <use href="#component-resistor-2k" x="885" y="536" width="104" height="24"/>
+        <use href="#component-resistor-2k" x="885" y="536" width="104" height="24" data-obscures-holes="911,849,963,867"/>
         <text class="card-note" x="1005" y="554">2 kΩ · 2-pitch body + leads</text>
-        <use href="#component-resistor-10k" x="885" y="586" width="104" height="24"/>
+        <use href="#component-resistor-10k" x="885" y="586" width="104" height="24" data-obscures-holes="911,899,963,917"/>
         <text class="card-note" x="1005" y="604">10 kΩ · 2-pitch body + leads</text>
       </g>
 
       <g aria-label="Potentiometer component card">
         <rect class="card" x="40" y="680" width="380" height="285" rx="14"/>
         <text class="card-title" x="64" y="715">Rotary potentiometer</text>
-        <use href="#component-potentiometer" x="145" y="760" width="170" height="150"/>
+        <use href="#component-potentiometer" x="145" y="760" width="170" height="150" data-obscures-holes="165,1084,295,1187"/>
         <text class="card-note" x="64" y="945">Outer pins: 3.3 V/GND · centre pin: ADC wiper.</text>
       </g>
 
       <g aria-label="RGB module component card">
         <rect class="card" x="450" y="680" width="380" height="285" rx="14"/>
         <text class="card-title" x="474" y="715">Freenove 8-RGB module</text>
-        <use href="#component-rgb8-module" x="535" y="710" width="220" height="220"/>
+        <use href="#component-rgb8-module" x="535" y="710" width="220" height="220" data-obscures-holes="545,1030,745,1230"/>
         <text class="card-note" x="474" y="940">Use the IN end: S signal, V 3.3 V, G ground.</text>
       </g>
 
       <g aria-label="Passive buzzer component card">
         <rect class="card" x="860" y="680" width="380" height="285" rx="14"/>
         <text class="card-title" x="884" y="715">Passive buzzer</text>
-        <use href="#component-passive-buzzer" x="975" y="765" width="150" height="145"/>
+        <use href="#component-passive-buzzer" x="975" y="765" width="150" height="145" data-obscures-holes="994,1087,1106,1193"/>
         <text class="card-note" x="884" y="945">Drive through the S8050 transistor, never directly.</text>
       </g>
 
       <g aria-label="Transistor component card">
         <rect class="card" x="40" y="990" width="380" height="285" rx="14"/>
         <text class="card-title" x="64" y="1025">S8050 NPN transistor</text>
-        <use href="#component-s8050" x="155" y="1060" width="145" height="155"/>
+        <use href="#component-s8050" x="155" y="1060" width="145" height="155" data-obscures-holes="183,1382,273,1473"/>
         <text class="card-note" x="64" y="1250">Verify E/B/C against the actual kit part before wiring.</text>
       </g>
 
       <g aria-label="Ultrasonic sensor component card">
         <rect class="card" x="450" y="990" width="380" height="285" rx="14"/>
         <text class="card-title" x="474" y="1025">HC-SR04 ultrasonic sensor</text>
-        <use href="#component-hcsr04" x="475" y="1055" width="330" height="180"/>
+        <use href="#component-hcsr04" x="475" y="1055" width="330" height="180" data-obscures-holes="487,1377,793,1512"/>
         <text class="card-note" x="474" y="1250">Echo requires the course 1 kΩ / 2 kΩ divider.</text>
       </g>
 
@@ -493,7 +595,7 @@
         Component bodies are reusable artwork. Diagram-specific leads and
         endpoints must still follow the breadboard endpoint rubric.
       </text>
-    </svg>
+    </g></svg>
     <figcaption>
       Open this file in a browser to preview the complete component set.
       Component IDs are documented in

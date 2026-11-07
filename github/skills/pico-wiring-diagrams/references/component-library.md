@@ -23,7 +23,7 @@ gallery because every diagram must remain self-contained.
 | `component-resistor-220` | LED current limiting | red-red-brown-gold |
 | `component-resistor-1k` | buzzer base and Echo divider | brown-black-red-gold |
 | `component-resistor-2k` | Echo divider | red-black-red-gold |
-| `component-resistor-10k` | button pull-up | brown-black-orange-gold |
+| `component-resistor-10k` | active-high button pull-down | brown-black-orange-gold |
 | `component-potentiometer` | ADC and threshold activities | 3V3, wiper, and GND pins |
 | `component-rgb8-module` | Pixel Pet and parking assistant | square black PCB, four mounting holes, eight radial pixels, and separate labelled S/V/G IN and OUT headers |
 | `component-passive-buzzer` | proximity sound | polarity marks and two leads |
@@ -35,6 +35,11 @@ wire colours.
 
 The shared breadboard uses the workshop hardware's orientation: a–j runs
 bottom-to-top, and both power-rail banks have blue (−) above red (+).
+Its four hole fields each contain exactly 65 horizontal columns at 26 px
+pitch, from `x=91` to `x=1755`, within fields `x=78`, width `1690`.
+The gallery previews this complete foundation, not a shortened decorative
+breadboard. Component cards below it are artwork samples, not extra parts
+placed on that foundation.
 
 ## Canonical scale
 

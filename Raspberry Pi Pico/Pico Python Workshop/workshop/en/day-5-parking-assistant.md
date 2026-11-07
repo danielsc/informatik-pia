@@ -4,6 +4,12 @@
 
 Integrate sensing, decisions, light, and sound into one testable product.
 
+**Today's two phases:** about 30 minutes learning requirements, function jobs,
+configuration and tests together, without new wiring. Then work in pairs at
+your own pace: inspect/retest the retained circuit and implement your main
+project, the Parking Assistant, one function at a time. The slides announce
+the end of the together phase and the implementation start.
+
 **Python:** decomposition, dictionaries, state, integration, boundary testing,
 debugging, cleanup<br>
 **Hardware:** HC-SR04, passive buzzer driver, 8-RGB module<br>
@@ -36,13 +42,13 @@ Do not wire everything and immediately run the final endless loop. Build and
 test one layer at a time:
 
 1. Retain the verified sensor-and-buzzer circuit from Day 4. With USB
-   disconnected, compare it with the final diagram; reposition only if needed
-   to make room for the RGB connections. Get an instructor check, then rerun
+   disconnected, compare it with the final diagram; keep the earlier LED,
+   button, knob and RGB connections in their existing positions. Get an instructor check, then rerun
    Day 4's distance test.
 2. Rerun Day 4's buzzer test and then the distance test. The buzzer is already
    built; this checks that existing parts still work, not a new construction.
-3. Stop, disconnect, and add the RGB module's `IN` connections on 3.3 V using
-   three male-to-female leads. Keep sensor and RGB module off the breadboard.
+3. Stop, disconnect, and check the retained RGB module's `IN` connections on
+   3.3 V with its three male-to-female leads. Keep sensor and RGB module off the breadboard.
    Run Day 3's RGB colour test.
 4. Stop and compare the whole build with the final HTML connection table. Get
    one final instructor check of 5 V, 3.3 V, the divider, and common ground.
@@ -77,8 +83,8 @@ Each function has one main responsibility. This makes failures easier to
 isolate.
 
 Start from
-[`code/day-5/parking_assistant_1_starter.py`](../../code/day-5/parking_assistant_1_starter.py).
-Use [`code/day-5/parking_assistant_2_solution.py`](../../code/day-5/parking_assistant_2_solution.py) only
+[`code/day-5/day5_01_parking_assistant_1_starter.py`](../../code/day-5/day5_01_parking_assistant_1_starter.py).
+Use [`code/day-5/day5_01_parking_assistant_2_solution.py`](../../code/day-5/day5_01_parking_assistant_2_solution.py) only
 for comparison, recovery, or teacher demonstration.
 
 The starter deliberately supplies imports, pin setup, cleanup, and function
@@ -140,7 +146,9 @@ Each pair has three minutes:
 ## Exit ticket and reflection
 
 Open the [five-question test](../../slides/exit-ticket.html?day=5&lang=en).
-Choose one answer per question and use the hints to correct mistakes.
+Answer all five questions before submitting. If the attempt is unsuccessful,
+open the linked review slides in a separate tab, then return and start a fresh
+attempt. Answers are blank each time; question variants and answer order change.
 After five correct answers, write down the workshop completion code and show
 your teacher. There is no further day to unlock.
 

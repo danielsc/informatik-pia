@@ -5,10 +5,21 @@
 Messt sicher Entfernungen, behandelt unzuverlässige Daten und baut den
 Prototyp eines Alarms.
 
+**Zwei Phasen heute:** etwa 30 Minuten gemeinsam Messung, `None`, Timeouts,
+Dictionaries und Testregeln lernen, ohne neue Verkabelung. Danach arbeitet ihr
+zu zweit in eurem Tempo: Sensor aufbauen, prüfen und testen, dann den Buzzer,
+danach das Tagesprojekt Näherungsalarm. Die Folien kündigen beide Übergänge an.
+Startet das vollständige Alarmbeispiel erst nach beiden erfolgreichen Bauteiltests.
+
 **Python:** Sensorfunktionen, Rückgabewerte, `None`, Dictionaries, Timeouts,
 Anforderungen, Testfälle<br>
 **Hardware:** HC-SR04, passiver Buzzer und NPN-Treiber<br>
 ## Sicherheitskontrolle
+
+Lasst LED, Taster, Potentiometer und RGB-Modul von Tag 3 stecken.
+Erweitert den Aufbau mit 65 Spalten um den geschützten Sensor, danach um
+den Buzzer-Treiber. Bestehende Bauteile nicht versetzen; 3.3 V und 5 V
+nicht miteinander verbinden.
 
 Der HC-SR04 arbeitet mit 5 V, aber die GPIO-Pins des Pico vertragen nur 3.3 V.
 Ihr müsst den unter
@@ -43,7 +54,7 @@ Buzzer-Treiber. Lasst den Teiler niemals weg.
 
 ## 1. Messt Hin- und Rückweg
 
-Führt [`code/day-4/01_distance_sensor.py`](../../code/day-4/01_distance_sensor.py)
+Führt [`code/day-4/day4_01_distance_sensor.py`](../../code/day-4/day4_01_distance_sensor.py)
 aus. Der Sensor sendet einen Ultraschallimpuls und misst die Zeit bis zu seiner
 Rückkehr:
 
@@ -119,7 +130,7 @@ und die
 [Buzzer-Lektion](https://docs.freenove.com/projects/fnk0063/en/latest/fnk0063/codes/Python/7_Buzzer.html).
 Der lokale Schaltplan ist eine eigene Kursgrafik auf Grundlage dieser Quelle.
 
-Führt [`code/day-4/02_buzzer_test.py`](../../code/day-4/02_buzzer_test.py) aus.
+Führt [`code/day-4/day4_02_buzzer_test.py`](../../code/day-4/day4_02_buzzer_test.py) aus.
 Beginnt mit kurzen Tönen und einem niedrigen PWM-Tastgrad. Eine Teilnahme nur
 mit visuellen Signalen ist immer möglich.
 
@@ -156,7 +167,7 @@ werden müssen.
 ## Tagesprojekt: Prototyp eines Näherungsalarms
 
 Führt
-[`code/day-4/03_proximity_alarm.py`](../../code/day-4/03_proximity_alarm.py)
+[`code/day-4/day4_03_proximity_alarm.py`](../../code/day-4/day4_03_proximity_alarm.py)
 aus. Heute liefern die Shell und die eingebaute LED sichtbare Informationen;
 morgen ersetzt das RGB-Modul sie.
 
@@ -171,8 +182,8 @@ nötig.
 Baut schichtweise:
 
 1. Stoppt die einzelnen Tests und trennt USB.
-2. Lasst den geprüften Sensor-Spannungsteiler an seinem Platz und ergänzt die
-   Buzzer-Schaltung an den Positionen des kombinierten Schaltplans.
+2. Lasst den geprüften Sensor-Spannungsteiler und die getestete Buzzer-Schaltung
+   an ihren Positionen. Ergänzt nichts; der kombinierte Schaltplan zeigt denselben Aufbau.
 3. Vergleicht jede Verbindung mit der HTML-Tabelle.
 4. Lasst 5 V, Spannungsteiler, Transistor `E/B/C` und gemeinsame Masse von
    einer Lehrkraft prüfen.
@@ -211,7 +222,9 @@ erwartetem Ton. Grenzwerte wie genau 25 cm sind besonders wichtig.
 ## Abschlussticket
 
 Öffnet den [Test mit fünf Fragen](../../slides/exit-ticket.html?day=4&lang=de).
-Wählt pro Frage eine Antwort und verbessert Fehler mithilfe der Hinweise.
+Beantwortet alle fünf Fragen vor der Abgabe. Falls der Versuch nicht erfolgreich
+ist, lest die verlinkten Folien in einem neuen Tab und startet danach einen neuen
+Versuch. Es ist nichts vorausgefüllt; Fragevarianten und Antwortreihenfolge ändern sich.
 Notiert nach fünf richtigen Antworten das Passwort für die Präsentation von Tag 5.
 
 Besprecht anschließend:

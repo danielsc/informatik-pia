@@ -14,6 +14,7 @@ function startWorkshopSlides() {
     hash: true,
     history: true,
     controlsTutorial: false,
+    fragments: new URLSearchParams(location.search).get("review") !== "1",
     progress: true,
     slideNumber: "c/t",
     transition: "slide",

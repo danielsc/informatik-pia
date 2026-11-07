@@ -552,16 +552,16 @@
     }
 
     .diagram-slide .diagram-frame {
-      width: 880px;
-      height: 520px;
+      width: 100%;
+      height: 460px;
       margin: 0 auto;
     }
 
     .diagram-slide .diagram-frame img {
-      height: 520px;
+      height: 100%;
       max-height: none;
-      object-fit: cover;
-      object-position: top;
+      object-fit: contain;
+      object-position: center;
     }
 
     .corner-link {
@@ -693,25 +693,29 @@
 
       <section>
         <p class="eyebrow">Today’s route</p>
-        <h2>Four steps to a light signal</h2>
-        <div class="flow equal-flow">
-          <div class="flow-box">Meet Python</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">Read code</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">Control light</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">Build a signal</div>
+        <h2>Learn together, then create your own signal</h2>
+        <p class="activity watch">Watch and discuss · Two clearly separated phases</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>1 · Learn and build together</h3>
+            <p>About 30 minutes of Python and Thonny, then build and test the external LED step by step with the teacher. We stay together until every team's LED works.</p>
+          </div>
+          <div class="card">
+            <h3>2 · In pairs · Your own pace</h3>
+            <p>From slide 27, create your main project: a secret message made of light. Use the checked LED and follow the project slides with your partner.</p>
+          </div>
         </div>
         <div class="callout">
-          <p>
-            During teaching: <strong>predict before Run</strong>. During the lab:
-            <strong>change one thing at a time</strong>.
-          </p>
+          <p>First we reach a working LED together. On slide 27, independent project work begins: your team sets its own pace.</p>
         </div>
         <aside class="notes">
-          Establish the lesson rhythm. Students should not open the project solution
-          during teaching. Pair roles: driver types, navigator predicts and checks.
+          Plan about 30 minutes of whole-class teaching and short Thonny experiments.
+          Allow additional shared time for the first breadboard build. Part 3
+          remains teacher-led: model each placement and connection, wait for the
+          class, check circuits while unplugged, then test together. Part 4 on
+          slide 27 ends shared work only once every team's external LED works.
+          Do not depend on another whole-class lesson afterwards. Keep the solution closed.
+          Pair roles: driver types, navigator predicts and checks.
         </aside>
       </section>
 
@@ -919,8 +923,8 @@ NameError: name 'pritn' is not defined
           <div class="card">
             <h3>Download → open → run</h3>
             <ol>
-              <li>Click <a href="../../code/day-1/00_first_script.py" download="00_first_script.py"><code>00_first_script.py</code></a> to download it to <strong>Downloads</strong>.</li>
-              <li>In Thonny's <strong>Files pane on the left</strong>, open <strong>Downloads</strong>. Double-click <code>00_first_script.py</code>.</li>
+              <li>Click <a href="../../code/day-1/day1_00_first_script.py" download="day1_00_first_script.py"><code>day1_00_first_script.py</code></a> to download it to <strong>Downloads</strong>.</li>
+              <li>In Thonny's <strong>Files pane on the left</strong>, open <strong>Downloads</strong>. Double-click <code>day1_00_first_script.py</code>.</li>
               <li>Keep <strong>Local Python 3</strong> selected. Predict the output, then click the <strong>green play button (Run)</strong>.</li>
             </ol>
           </div>
@@ -940,7 +944,7 @@ NameError: name 'pritn' is not defined
           Demonstrate clicking the filename link, then switch to Thonny.
           If the left Files pane is hidden, choose View → Files.
           In the computer's file list, navigate to Downloads and double-click
-          00_first_script.py. Show its filename on the editor tab.
+          day1_00_first_script.py. Show its filename on the editor tab.
           Match steps 2 and 3 to the numbered boxes in the screenshot: only the
           upper-left computer file list, then the green play button in the toolbar.
           The screenshot locates the controls; its folder and code are not the
@@ -977,7 +981,7 @@ print("One...")
           Python groups ready-made tools in modules. Here, time is the module
           and sleep is the function we want to use. The import makes sleep
           available; it does not pause the program itself. sleep(1) waits one second.
-          Replace the contents of 00_first_script.py with this complete example.
+          Replace the contents of day1_00_first_script.py with this complete example.
           Students predict Three..., Two..., One... and the two pauses, then
           choose File → Save and click the green play button to run it on the computer.
           No machine module or LED is involved. Keep the Picos until the next slide.
@@ -1019,7 +1023,7 @@ print("One...")
         </aside>
       </section>
 
-      <section>
+      <section id="pico-connection">
         <p class="eyebrow">From the computer to the Pico</p>
         <h2>Connect the Pico in Thonny</h2>
         <p class="activity">Try together · Connect USB and switch interpreter</p>
@@ -1053,8 +1057,8 @@ print("One...")
         <div class="grid-2 pico-first-run">
           <div class="card">
             <ol>
-              <li>Click <a href="../../code/day-1/01_hello_pico.py" download="01_hello_pico.py"><code>01_hello_pico.py</code></a> to download it to <strong>Downloads</strong>.</li>
-              <li>In <strong>Files on the left</strong>, open <strong>Downloads on your computer</strong>. Double-click <code>01_hello_pico.py</code>.</li>
+              <li>Click <a href="../../code/day-1/day1_01_hello_pico.py" download="day1_01_hello_pico.py"><code>day1_01_hello_pico.py</code></a> to download it to <strong>Downloads</strong>.</li>
+              <li>In <strong>Files on the left</strong>, open <strong>Downloads on your computer</strong>. Double-click <code>day1_01_hello_pico.py</code>.</li>
               <li>USB connected, <strong>MicroPython (Raspberry Pi Pico)</strong> selected? Click the <strong>green play button (Run)</strong>.</li>
             </ol>
             <p><strong>Keep the safety lines:</strong> <code>try</code> runs the sequence; <code>finally</code> turns the LED off, also on errors or Stop.</p>
@@ -1090,7 +1094,7 @@ finally:
           If the browser asks for a destination, choose Downloads. If Files is
           hidden, choose View → Files. Do not select the Pico's file list or save
           the script as main.py; it stays on the computer and Run sends it to the Pico.
-          Check the editor tab says 01_hello_pico.py, not 00_first_script.py.
+          Check the editor tab says day1_01_hello_pico.py, not day1_00_first_script.py.
           Confirm USB, MicroPython, and automatic port detection.
           The code on the right matches the complete downloaded file.
           Before anyone clicks Run, point to try and finally in the downloaded file:
@@ -1128,7 +1132,7 @@ led.on()
         </code></pre>
         <div class="callout warning">
           <p>
-            These lines are already in <code>01_hello_pico.py</code>; you do not
+            These lines are already in <code>day1_01_hello_pico.py</code>; you do not
             need to learn them by heart. Think about the program you just ran:
             What changed on the screen, and what changed on the Pico?
           </p>
@@ -1145,7 +1149,7 @@ led.on()
         </aside>
       </section>
 
-      <section>
+      <section id="variables">
         <p class="eyebrow">Variables</p>
         <h2>Variables: names for values</h2>
         <p class="activity watch">Discuss · Predict what <code>print(message)</code> displays</p>
@@ -1178,15 +1182,15 @@ print(message)
           Ask what happens if the first line assigns "Team Rocket" instead.
           Expected output: Team Rocket. The name stays the same; its value changes.
           This small example needs no hardware setup or download. The next slide
-          applies the same idea to a pause value in 02_variable_blink.py.
+          applies the same idea to a pause value in day1_02_variable_blink.py.
         </aside>
       </section>
 
-      <section>
+      <section id="variable-reuse">
         <p class="eyebrow">Why names matter</p>
         <h2>One value, three uses</h2>
         <p class="activity">
-          Try in Thonny · Download <a href="../../code/day-1/02_variable_blink.py" download="02_variable_blink.py"><code>02_variable_blink.py</code></a>, open it, then Run
+          Try in Thonny · Download <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a>, open it, then Run
         </p>
         <pre><code class="language-python" data-trim>
 on_time = 0.15
@@ -1226,7 +1230,7 @@ sleep(off_time)
         </div>
         <aside class="notes">
           Students run the unmodified file first. The three cards are consecutive
-          flash blocks from 02_variable_blink.py, shown side by side to make reuse
+          flash blocks from day1_02_variable_blink.py, shown side by side to make reuse
           visible; the file also prints messages between them.
           Read the cards from left to right, not as simultaneous flashes.
           Trace all three sleep(on_time) calls back to the single assignment above.
@@ -1234,14 +1238,14 @@ sleep(off_time)
           All three ON pauses become 1.5 seconds; all three OFF pauses remain
           0.35 seconds because off_time has not changed. Do not edit the sleep calls.
           Point out that 1.5 is a float, not a string. Repetition is deliberate;
-          loops are introduced on Day 3.
+          while loops are introduced on Day 2; for loops and functions follow on Day 3.
         </aside>
       </section>
 
-      <section>
+      <section id="comments">
         <p class="eyebrow">Comments</p>
         <h2>A comment is a note in your code</h2>
-        <p class="activity watch">Discuss · Find this in <a href="../../code/day-1/02_variable_blink.py" download="02_variable_blink.py"><code>02_variable_blink.py</code></a></p>
+        <p class="activity watch">Discuss · Find this in <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a></p>
         <div class="callout">
           <p>Start a comment with <code>#</code>. It continues to the end of that line. Python ignores the comment.</p>
         </div>
@@ -1262,7 +1266,7 @@ led.off()
           </div>
         </div>
         <aside class="notes">
-          Keep the already-open 02_variable_blink.py from the previous activity.
+          Keep the already-open day1_02_variable_blink.py from the previous activity.
           Find the comment just after print("Flash 1"); the excerpt matches that file.
           Point to # and explain that it starts a note which ends at the end of the
           line. Python ignores the note, then runs the three LED instructions below.
@@ -1276,10 +1280,15 @@ led.off()
 
       <section class="section-slide">
         <span class="section-number">03</span>
-        <p class="eyebrow">Part 3 · From code to circuit</p>
-        <h2>Make the physical output safe</h2>
-        <p class="lede">Code can be corrected with Run. Wiring must be checked before power.</p>
+        <p class="eyebrow">Part 3 · We are still working together</p>
+        <h2>Build your first circuit together</h2>
+        <p class="activity build">Build together while unplugged · Follow the teacher step by step</p>
+        <p class="lede">Stop the program and unplug USB. We will place, wire, check and test the external LED together. Wait for the teacher before each next step.</p>
         <aside class="notes">
+          Keep the class synchronized through slides 20–26. Demonstrate each
+          placement and wire, then wait for all pairs. Keep builder/checker roles,
+          but do not let teams move ahead independently. Bring everyone to a
+          working external LED before the project launch on slide 27.
           Stop the program and unplug USB before distributing circuit parts.
         </aside>
       </section>
@@ -1287,7 +1296,7 @@ led.off()
       <section>
         <p class="eyebrow">Inside a breadboard</p>
         <h2>Which holes are already connected?</h2>
-        <p class="activity watch">Watch and discuss · USB stays unplugged</p>
+        <p class="activity watch">Watch and discuss together · USB stays unplugged</p>
         <a href="../../diagrams/breadboard-connectivity.html" aria-label="Open the scalable breadboard connectivity diagram and explanation">
           <img src="../../diagrams/breadboard-connectivity.png" alt="Template breadboard with numbered markings: 1 joins five holes f–j in one column; 2 is a separate a–e group across the centre channel; 3 marks a connected rail row, separate from the other rails" style="display:block;width:100%;height:310px;object-fit:contain;margin:0;">
         </a>
@@ -1297,9 +1306,21 @@ led.off()
       </section>
 
       <section>
+        <p class="eyebrow">Working with a partner</p>
+        <h2>One person builds; the other checks</h2>
+        <p class="activity watch">Watch and discuss · Agree on your roles before wiring</p>
+        <div class="grid-2">
+          <div class="card"><h3>Builder</h3><p>Stop the program and unplug USB. Place components and wires using the complete circuit diagram. One contact per hole.</p></div>
+          <div class="card"><h3>Checker</h3><p>Compare every connection with the diagram and its table. Check pins, resistor values and polarity. Keep USB disconnected during the check.</p></div>
+        </div>
+        <div class="callout warning" style="margin-top:0.7em;"><p>Only after the partner check do you reconnect USB and run the smallest test. Before correcting anything, stop and unplug again. Use these roles for every later circuit extension.</p></div>
+        <aside class="notes">Introduce this procedure before the first external LED. Model builder and checker with a real component and diagram. Both students should be able to explain why power stays disconnected until the check.</aside>
+      </section>
+
+      <section id="led-safety">
         <p class="eyebrow">Safety gate</p>
         <h2>Unplug → build → partner-check → power</h2>
-        <p class="activity build">Get ready to build · Stop the program and unplug USB</p>
+        <p class="activity build">Get ready to build together · Stop the program and unplug USB</p>
         <div class="grid-2">
           <div class="card">
             <h3><span class="pulse-dot"></span>Before touching wires</h3>
@@ -1326,13 +1347,16 @@ led.off()
         <aside class="notes">
           Hold up the 220 ohm resistor and compare its bands with the kit reference.
           Students should point out the LED’s long leg and flat edge on a real part.
+          Introduce the two wiring roles now, before the first external LED build:
+          disconnect, one student builds, the other checks, then reconnect together.
+          Use this same procedure for every later circuit extension.
         </aside>
       </section>
 
       <section class="diagram-slide">
         <div class="diagram-header">
           <div>
-            <p class="eyebrow">Ordinary LED · GP15</p>
+            <p class="eyebrow">Build together while unplugged · GP15</p>
             <h2>Follow the route, not just the colour</h2>
           </div>
           <a class="corner-link" href="../../diagrams/ordinary-led.html">
@@ -1349,13 +1373,17 @@ led.off()
           Trace aloud: GP15, green jumper, 220 ohm resistor, LED long leg, LED short
           leg, black jumper, ground rail, Pico GND. The top rails are visibly unused.
           Open the linked HTML if students need the exact table or a zoomable view.
+          With USB disconnected, model the Pico orientation, LED polarity and
+          resistor placement, then add each jumper one at a time. Wait for every
+          pair at each step. Partners check against the table; inspect each
+          circuit before authorizing USB reconnection. No team starts the project yet.
         </aside>
       </section>
 
       <section>
         <p class="eyebrow">What ON and OFF mean</p>
         <h2>Why the LED lights</h2>
-        <p class="activity watch">Discuss · Trace the complete circuit</p>
+        <p class="activity">Test together · Reconnect only after the circuit check</p>
         <div class="flow">
           <div class="flow-box"><code>led.on()</code><br><span class="tiny">GP15 becomes 3.3 V</span></div>
           <div class="flow-arrow">→</div>
@@ -1372,8 +1400,9 @@ led.off()
         </div>
         <div class="callout success">
           <p>
-            In a copy of <a href="../../code/day-1/02_variable_blink.py" download="02_variable_blink.py"><code>02_variable_blink.py</code></a>, change only
+            In a copy of <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a>, change only
             <code>Pin("LED", Pin.OUT)</code> to <code>Pin(15, Pin.OUT)</code>.
+            After the teacher approves your circuit, reconnect USB and run it together.
           </p>
         </div>
         <aside class="notes">
@@ -1382,7 +1411,10 @@ led.off()
           flows through the resistor and correctly oriented LED. OFF brings GP15
           close to GND, so there is no useful voltage difference. Ask why the
           resistor is still necessary and what a reversed LED would do.
-          Use a copy of 02_variable_blink.py; keep the original for the onboard LED.
+          Use a copy of day1_02_variable_blink.py; keep the original for the onboard LED.
+          Only after the unplugged circuit checks, lead everyone through the
+          pin change, USB reconnection and first run. Check that each external
+          LED flashes and finishes off; keep the class together.
         </aside>
       </section>
 
@@ -1407,8 +1439,8 @@ led.off()
         <div class="callout fragment" style="margin-top: 0.65em;">
           <p>
             <strong>If the external LED stays dark:</strong> first run the known-working
-            <a href="../../code/day-1/01_hello_pico.py" download="01_hello_pico.py">onboard-LED file</a>. If that works, download and run the
-            <a href="../../code/teacher-tests/02_external_led.py" download="02_external_led.py">GP15 ON/OFF test</a>. If
+            <a href="../../code/day-1/day1_01_hello_pico.py" download="day1_01_hello_pico.py">onboard-LED file</a>. If that works, download and run the
+            <a href="../../code/teacher-tests/day1_04_external_led_test.py" download="day1_04_external_led_test.py">GP15 ON/OFF test</a>. If
             GP15 still does not light the LED, stop, unplug USB, and check the circuit
             against the diagram.
           </p>
@@ -1419,17 +1451,23 @@ led.off()
           the circuit. If the known GP15 test fails after the onboard test succeeds,
           stop and unplug before checking LED orientation, resistor placement, GP15,
           and GND. Do not change code and wiring simultaneously.
+          Use this as the shared checkpoint: wait until every pair has a working
+          external LED before advancing to slide 27.
         </aside>
       </section>
 
       <section class="section-slide">
         <span class="section-number">04</span>
-        <p class="eyebrow">Part 4 · Your project</p>
+        <p class="eyebrow">Part 4 · The together phase is over</p>
         <h2>Send a secret message</h2>
-        <p class="lede">The starter file already flashes the LED once. Turn that into your own message using short and long flashes.</p>
+        <p class="activity">Independent work begins · Your main project, at your own pace</p>
+        <p class="lede">Your LED works. Now plan a message with your partner, then follow the next slides to turn the starter's single flash into your own short and long signals.</p>
         <aside class="notes">
-          Transition to the student lesson and starter file. This is the lab portion,
-          analogous to the TEALS Unit 1 project but adapted to a physical output.
+          Announce explicitly that the shared build and test are finished and
+          independent pair work begins now. All pairs have reached the same
+          working-LED checkpoint; from here they no longer need to keep pace.
+          The following slides guide requirements and incremental coding at their
+          own pace. Link the student lesson and starter, not the solution.
         </aside>
       </section>
 
@@ -1450,15 +1488,15 @@ led.off()
         <div class="callout warning" style="margin-top: 0.6em;">
           <p>
             Start with
-            <a href="../../code/day-1/03_secret_signal_1_starter.py" download="03_secret_signal_1_starter.py"><code>03_secret_signal_1_starter.py</code></a>.
+            <a href="../../code/day-1/day1_03_secret_signal_1_starter.py" download="day1_03_secret_signal_1_starter.py"><code>day1_03_secret_signal_1_starter.py</code></a>.
             Do not open the solution until your own signal works.
           </p>
         </div>
         <aside class="notes">
           Keep the reference download at the end of the deck teacher-controlled;
-          students start with this starter, not the solution. Minimum success can use
-          the onboard LED. Strong work moves the same logic to the checked GP15
-          circuit. Day 1 repetition is intentional; loops arrive on Day 3.
+          students start with this starter, not the solution. All teams use the
+          external GP15 LED checked during the shared build. Day 1 repetition is intentional; while loops arrive on Day 2,
+          then for loops and functions on Day 3.
         </aside>
       </section>
 
@@ -1490,16 +1528,16 @@ led.off()
           <div class="card">
             <h3>Five questions about today's ideas</h3>
             <p>Variables, comments, safe LED wiring, and running code on the Pico.</p>
-            <p style="margin-top: 0.7em;">Choose one answer per question. If you miss one, use the hint and try again.</p>
+            <p style="margin-top: 0.7em;">Answer all five, then submit. If needed, review the linked slides and retry with fresh questions.</p>
           </div>
           <div class="card">
             <h3><a href="../exit-ticket.html?day=1&amp;lang=en">Open the five-question test</a></h3>
             <p>Five correct answers reveal the password. Write it down and enter it to open Day 2.</p>
           </div>
         </div>
-        <div class="footer"><span>Day 1 complete</span><span>Stop program · unplug USB · return components</span></div>
+        <div class="footer"><span>Day 1 complete</span><span>Stop program · unplug USB · store circuit intact</span></div>
         <aside class="notes">
-          Have every student complete the quiz, not just one person per pair. Allow retries and ask students to explain corrected answers. The test checks understanding, not memorised hardware setup. The code does not unlock the next presentation automatically; students must enter it. Teacher codes are in the teacher guide. Finish with safe shutdown and a component inventory.
+          Have every student complete the quiz, not just one person per pair. Assess only complete attempts. After submission, the result links to topics to review without identifying correct selections. Review slides open in a separate tab. Each retry starts blank and switches question variants; there is no attempt limit. Ask students to explain what they learned from the review. The test checks understanding, not memorised hardware setup. The code does not unlock the next presentation automatically; students must enter it. Teacher codes are in the teacher guide. Finish with safe shutdown and a component inventory.
         </aside>
       </section>
 
@@ -1509,7 +1547,7 @@ led.off()
         <p class="activity watch">Teacher-led reference · Not the starting file</p>
         <div class="card">
           <h3>Complete solution</h3>
-          <p><a href="../../code/day-1/03_secret_signal_2_solution.py" download="03_secret_signal_2_solution.py"><code>03_secret_signal_2_solution.py</code></a></p>
+          <p><a href="../../code/day-1/day1_03_secret_signal_2_solution.py" download="day1_03_secret_signal_2_solution.py"><code>day1_03_secret_signal_2_solution.py</code></a></p>
           <p>For teacher demonstration, recovery, or comparison after your own signal works. Compare the timing variables and groups of flashes; keep working in your starter.</p>
         </div>
         <div class="callout warning" style="margin-top: 0.7em;"><p>Click the filename to download to Downloads. Open it from Thonny's left Files pane on your computer. Only run with MicroPython and the matching checked circuit.</p></div>
@@ -1517,7 +1555,7 @@ led.off()
           This reference is deliberately after the exit ticket, not the normal student
           launch. Release it only for demonstration, recovery, or a comparison after
           the student's own signal works. The normal workflow uses
-          03_secret_signal_1_starter.py. No repository clone or ZIP is needed.
+          day1_03_secret_signal_1_starter.py. No repository clone or ZIP is needed.
         </aside>
       </section>
 

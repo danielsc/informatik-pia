@@ -5,12 +5,136 @@
 Turn physical input into decisions, then build a reaction-time challenge.
 
 **Python:** Boolean values, comparisons, casting, `if`/`elif`/`else`, `while`,
-lists, indexes, `append`, `len`<br>
+lists, indexes, `append`, `len`, `min`, `randint`, `ticks_ms`, `ticks_diff`<br>
 **Hardware:** button, ADC, potentiometer, PWM LED<br>
-## 1. A button is a Boolean question
+## 1. Learn together before building
 
-Disconnect USB. Gather the tactile button, one 10 kΩ resistor, one 220 Ω
-resistor, one red LED, and jumper wires.
+Begin with about 30 minutes of teacher-led explanations and short Thonny
+experiments. **Do not add any breadboard components yet.** Most examples use
+**Local Python 3** without a Pico. The LED and clock examples use
+**MicroPython (Raspberry Pi Pico)**; reuse the checked GP15 LED and 220 Ω
+resistor from Day 1. Do not use a button or potentiometer before its build.
+
+### Types and casting
+
+Download [day2_01_values_casting.py](../../code/day-2/day2_01_values_casting.py).
+Predict the outputs, run with Local Python 3, then change `raw_value` from
+`32768` to `65535`:
+
+```python
+raw_value = 32768
+fraction = raw_value / 65535
+percent = int(fraction * 100)
+```
+
+An `int` is a whole number; a `float` has a decimal part. Division produces a
+float. Casting with `int(...)` creates a whole number by dropping the decimal
+part. Use `print(type(percent))` to check.
+
+### Boolean conditions and branches
+
+Download [day2_02_boolean_decisions.py](../../code/day-2/day2_02_boolean_decisions.py).
+Use Local Python 3. A comparison produces `True` or `False`, a Boolean value.
+`=` assigns; `==` compares equality; `!=` compares inequality. Predict
+`score < 350` for `score = 347`, then for `score = 350`.
+
+`not` reverses a truth value; `and` needs both conditions; `or` needs at
+least one. The sample's `pressed`, `ready` and `waiting` are invented values,
+not hardware readings. Change one and discuss how the answer changes.
+
+`if` tests a condition, `elif` tests another if needed, and `else` handles
+the remaining case. Only the first matching branch runs:
+
+```python
+percent = 45
+if percent < 20:
+    print("off")
+elif percent <= 70:
+    print("dim")
+else:
+    print("bright")
+```
+
+Test 10, 45 and 92, then exactly 20 and 70. Indentation groups a branch's
+instructions. To apply these branches without new wiring, download
+[day2_03_led_brightness.py](../../code/day-2/day2_03_led_brightness.py),
+switch to MicroPython, and change only `percent`. The checked Day 1 LED shows
+the chosen brightness for three seconds and then turns off.
+
+**PWM (Pulse-Width Modulation)** rapidly switches an output on and off.
+Its duty cycle is the proportion of on-time: more on-time makes the LED
+brighter. `duty_u16(0)` is off, `20000` dim, `65535` fully on. GPIO still
+switches between 0 V and 3.3 V, not a steady intermediate voltage.
+**ADC (Analog-to-Digital Converter)** does the opposite job: it reads an input
+voltage as a number. Later the GP26 knob reading represents roughly 0–3.3 V
+as `0`–`65535`. The knob must never use VBUS/5 V.
+
+### While repeats while a Boolean condition is true
+
+Download [day2_04_while_conditions.py](../../code/day-2/day2_04_while_conditions.py).
+Use Local Python 3. Predict the output, then change 3 to 5:
+
+```python
+remaining = 3
+while remaining > 0:
+    print(remaining)
+    remaining = remaining - 1
+print("Finished")
+```
+
+Like `if`, `while` tests a Boolean condition. Unlike `if`, it checks again
+after repeating its indented block. The changing `remaining` value makes
+the condition false and ends this loop. `while True` never becomes false:
+the later component tests repeat until Stop or `Ctrl+C`.
+
+### Lists store several values in order
+
+Download [day2_05_lists.py](../../code/day-2/day2_05_lists.py).
+Use Local Python 3. Square brackets surround a list, commas separate items,
+and `[]` is an empty list:
+
+```python
+times = [410, 375, 522]
+print(times[0])
+times.append(330)
+print(len(times))
+print(min(times))
+```
+
+An index selects an item: `0` is first; `-1` is last. `times.append(330)`
+adds one item at the end. The built-in function `len(times)` returns the
+count; `min(times)` returns the smallest item, the fastest reaction time.
+Predict the count and minimum, then replace 330 with 390 and try again.
+Do not index an empty list or call `min` before it contains a result.
+
+### Randomness and elapsed milliseconds
+
+Download [day2_06_random_timing.py](../../code/day-2/day2_06_random_timing.py).
+Use MicroPython; no new wiring is needed. `randint(1000, 3000)` chooses a
+whole number including both endpoints. **1000 ms = 1 second**, so the
+random wait lasts 1–3 seconds:
+
+```python
+wait_ms = randint(1000, 3000)
+start_ms = ticks_ms()
+sleep_ms(wait_ms)
+end_ms = ticks_ms()
+elapsed_ms = ticks_diff(end_ms, start_ms)
+```
+
+The file supplies imports and prints the chosen and measured wait. Run twice
+and compare; randomness can still choose the same number. `ticks_ms()` reads
+the clock; `ticks_diff(end, start)` calculates elapsed milliseconds even when
+the clock wraps. This sample measures the wait. In the game, start the clock
+only when the LED lights, **after** the random wait.
+
+## 2. Independent work: add the button
+
+<a id="1-a-button-is-a-boolean-question"></a>
+
+
+Disconnect USB and keep the GP15 LED and its 220 Ω resistor from Day 1.
+Gather the tactile button, one 10 kΩ resistor and jumper wires.
 
 [Open the course's scalable HTML wiring diagram](../../diagrams/button-and-led.html).
 It shows the Pico connections, breadboard orientation, internal button
@@ -22,8 +146,8 @@ Build in this order:
 
 1. Match the Pico's USB-left orientation.
 2. Place the button across the centre channel exactly as shown.
-3. Add the 10 kΩ pull-down and 220 Ω LED resistor.
-4. Add power, ground, GP13, and GP15 wires.
+3. Add the 10 kΩ pull-down; keep the existing 220 Ω LED resistor.
+4. Add the button's power, ground and GP13 wires; leave GP15 unchanged.
 5. Read the HTML connection table aloud while a partner points to each hole.
 
 A four-leg tactile button contains only two electrical terminals. The two blue
@@ -40,7 +164,7 @@ Rotating the button 90 degrees in the same holes can make the input appear
 permanently pressed. If the program always prints `Pressed: 1`, disconnect
 USB and check orientation before changing the code.
 
-Run [`code/day-2/01_button_decisions.py`](../../code/day-2/01_button_decisions.py).
+Run [`code/day-2/day2_07_button_decisions.py`](../../code/day-2/day2_07_button_decisions.py).
 The course circuit is active-high:
 
 ```python
@@ -75,7 +199,31 @@ pressed and score > 0
 pressed or time_is_up
 ```
 
-## 2. From analogue world to numbers
+### Apply the while condition to the checked button
+
+Download a separate copy of the button test. Keep its imports, setup and
+`finally`; replace only the contents of `try` with one loop below, followed
+by `print("Finished waiting")` outside the loop. Test, change the button state,
+then compare the other loop. Keep the original test for debugging.
+
+```python
+while button.value():
+    sleep_ms(10)
+```
+
+This repeats while pressed and stops on release.
+
+```python
+while not button.value():
+    sleep_ms(1)
+```
+
+This repeats while released and stops on a press. Discuss which Boolean
+condition is true before running. Stop or `Ctrl+C` interrupts a wait.
+
+<a id="2-from-analogue-world-to-numbers"></a>
+
+## 3. Keep the button; add the potentiometer
 
 A digital input has two states. A potentiometer can produce many values.
 Disconnect USB, **leave the button and LED circuit in place**, and add only the
@@ -90,7 +238,7 @@ for exact breadboard contacts and the connection table.
 The next program does not use GP13, so the connected button does not affect
 the potentiometer test.
 
-Run [`code/day-2/02_potentiometer_led.py`](../../code/day-2/02_potentiometer_led.py).
+Run [`code/day-2/day2_08_potentiometer_led.py`](../../code/day-2/day2_08_potentiometer_led.py).
 
 The Pico reads a number from 0 to 65535:
 
@@ -148,77 +296,15 @@ Change the program so the LED is:
 
 Use `if`, `elif`, and `else`.
 
-## 3. Lists remember several results
-
-Try this in the Shell:
-
-```python
-times = [410, 375, 522]
-print(times[0])
-times.append(330)
-print(len(times))
-print(min(times))
-```
-
-Indexes start at zero. Predict what `times[-1]` returns.
-
-## 4. A `while` loop repeats while a condition is true
-
-A game must keep checking the button while it waits:
-
-```python
-while not button.value():
-    sleep_ms(1)
-```
-
-Read this as: “while the button is released, wait 1 ms and check again.” The
-loop stops when `button.value()` becomes `1`. Unlike `while True`, this loop
-has a condition that can become false.
-
-The opposite wait checks the pressed state directly:
-
-```python
-while button.value():
-    sleep_ms(10)
-```
-
-Read this as: “while the button is pressed, wait until it is released.” Test
-both loops with print statements before putting them inside the game.
-
-Predict which loop is suitable for each job:
-
-- keep the whole game running;
-- wait until the button is pressed;
-- repeat until five scores have been stored.
-
-The reaction-game file also uses supplied timing tools such as `randint()` and
-`ticks_ms()`. You may call those tools without knowing how they are built.
-
-### Ready check before the game
-
-Everything students must write in the baseline has now been practised:
-
-| Game code | Where it was introduced |
-|---|---|
-| variables and assignment | Day 1 |
-| active-high `button.value()`, `not`, and `and` | Day 2, section 1 |
-| `if`/`else` and comparisons | Day 2, sections 1 and 2 |
-| `scores = []`, `append`, `len`, and `min` | Day 2, section 3 |
-| `while` with a condition | Day 2, section 4 |
-| calling supplied tools such as `sleep_ms()` | examples since Day 1 |
-
-The baseline does **not** require `for`, `range`, `def`, dictionaries, or an
-endless `while True` loop. Those ideas are either taught later or remain inside
-provided scaffolding. `randint()`, `ticks_ms()`, and `ticks_diff()` are supplied
-timing tools; students only use the call patterns listed below.
-
 ## Daily build: Reaction-Time Challenge
 
 Keep the complete circuit connected. The reaction-game program uses the button
 on GP13 and LED on GP15; it simply ignores the potentiometer on GP26. Start from
-[`code/day-2/03_reaction_game_1_starter.py`](../../code/day-2/03_reaction_game_1_starter.py).
-The starter supplies imports, pin setup, an empty `scores` list, and safe LED
-cleanup. **You write the game.**
+[`code/day-2/day2_09_reaction_game_1_starter.py`](../../code/day-2/day2_09_reaction_game_1_starter.py).
+The starter supplies imports, pin setup, an empty `scores` list, safe LED
+cleanup, and a **working one-round measurement**. Run that first, then complete
+the TODOs for storing scores, choosing a message and repeating three rounds.
+The following steps guide your independent work.
 
 ### How the game works
 
@@ -227,9 +313,9 @@ Holding the button down when the random wait ends is a **false start**: that
 attempt earns no score and you try again. Complete three valid rounds and compare your reaction times.
 The first version uses two result categories.
 
-### Step 1: write the plan as comments
+### Step 1: run the round and discuss its plan
 
-Put these ideas in the correct order before writing Python:
+Find these steps in the starter and explain their order to your partner:
 
 - repeat until the score list contains three results;
 - wait until the button is released;
@@ -241,9 +327,9 @@ Put these ideas in the correct order before writing Python:
 - add the result to the list;
 - classify and print the result.
 
-### Step 2: build one working round
+### Step 2: understand the timing and store the result
 
-Use the supplied tools:
+These functions were introduced in the opening session:
 
 - `randint(1000, 3000)` chooses the wait in milliseconds;
 - `sleep_ms(wait_ms)` performs that wait;
@@ -251,7 +337,7 @@ Use the supplied tools:
 - `ticks_ms()` records a clock reading;
 - `ticks_diff(end, start)` calculates elapsed milliseconds.
 
-Write and test one round before adding the outer game loop. The LED must turn
+Test the supplied round before adding the outer game loop. The LED must turn
 off after the press, and the Shell must print a believable reaction time.
 Remember that this active-high button reads `0` when released and `1` when
 pressed; use one `while` loop to wait for release and another to wait for the
@@ -263,8 +349,8 @@ Keep the random wait simple, then check the button before lighting the LED:
 sleep_ms(wait_ms)
 ```
 
-After the wait, check `if button.value():` to report a false start. Put the LED,
-reaction timing, and score code in the `else` branch. This baseline detects a
+After the wait, check `if button.value():` to report a false start. The LED and reaction timing already belong to the `else` branch. Add
+`scores.append(reaction_ms)` there for TODO 1, never in the false-start branch. This baseline detects a
 button held at the start; a press released during the wait is not detected.
 
 ### Step 3: add a decision
@@ -295,7 +381,7 @@ list and the fastest result with `min(scores)`.
 
 The supplied `try`/`finally` wrapper uses the cleanup pattern introduced on
 Day 1. Leave it in place. Use
-[`code/day-2/03_reaction_game_2_solution.py`](../../code/day-2/03_reaction_game_2_solution.py)
+[`code/day-2/day2_09_reaction_game_2_solution.py`](../../code/day-2/day2_09_reaction_game_2_solution.py)
 only for recovery or comparison after your three-round version works.
 
 ### Extensions
@@ -309,7 +395,7 @@ Choose one only after the baseline works:
 - create a two-player version.
 
 The optional
-[`code/day-2/03_reaction_game_3_extension.py`](../../code/day-2/03_reaction_game_3_extension.py)
+[`code/day-2/day2_09_reaction_game_3_extension.py`](../../code/day-2/day2_09_reaction_game_3_extension.py)
 adds five rounds, a third result category, and an average after the baseline
 works. It also monitors the random wait to detect presses released before the
 wait ends; this extra logic is optional.
@@ -326,7 +412,9 @@ wait ends; this extra logic is optional.
 ## Exit ticket
 
 Open the [five-question test](../../slides/exit-ticket.html?day=2&lang=en).
-Choose one answer per question and use the hints to correct mistakes.
+Answer all five questions before submitting. If the attempt is unsuccessful,
+open the linked review slides in a separate tab, then return and start a fresh
+attempt. Answers are blank each time; question variants and answer order change.
 After five correct answers, write down the password for the Day 3 presentation.
 
 Discuss afterwards:

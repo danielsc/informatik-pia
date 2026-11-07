@@ -37,29 +37,15 @@
           <div class="card"><h3>Ergebnisse merken</h3><p>Mit <code>append</code>, <code>len</code> und <code>min</code> mehrere Reaktionszeiten in einer Liste speichern.</p></div>
           <div class="card"><h3>Eine Schleife gezielt beenden</h3><p><code>while</code>-Bedingungen nutzen, die bei einer Zustandsänderung enden.</p></div>
         </div>
-        <aside class="notes">
-          Formulieren Sie die Ziele konkret und verständlich. Die heutige TEALS-Reihenfolge
-          lautet: Typen und Casting, Boolean-Vergleiche, not/active-high, and,
-          if-elif-else, Listen und danach bedingte while-Schleifen mit Abbruchbedingungen.
-        </aside>
+        <aside class="notes">Typen und Casting, Boolean-Ausdrücke, Verzweigungen, bedingte while-Schleifen, Listen, Zufall und Zeitmessung vor dem selbstständigen Aufbau vermitteln. Später werden sie angewendet, nicht neu eingeführt.</aside>
       </section>
 
       <section>
         <p class="eyebrow">Unser Weg heute</p>
-        <h2>Fünf Schritte zum Reaktionsspiel</h2>
-        <div class="flow equal-flow">
-          <div class="flow-box">Werte casten</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Vergleiche prüfen</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Taster lesen</div><div class="flow-arrow">→</div>
-          <div class="flow-box"><span>Mit <code>if</code> wählen</span></div><div class="flow-arrow">→</div>
-          <div class="flow-box">Zeiten speichern</div>
-        </div>
-        <div class="callout warning"><p>Jede Schaltung erscheint direkt bevor ihr sie aufbauen oder testen sollt.</p></div>
-        <aside class="notes">
-          Dieser Weg zeigt die Abhängigkeiten deutlich. Die Klasse soll verstehen, dass
-          das Reaktionsspiel erst folgt, nachdem alle nötigen Ideen in kleinen,
-          sichtbaren Schritten geübt wurden.
-        </aside>
+        <h2>Gemeinsam lernen, dann selbstständig bauen</h2>
+        <p class="activity">Anschauen und besprechen · Zwei klare Phasen</p>
+        <div class="grid-2"><div class="card"><h3>1 · Gemeinsam · etwa 30 Minuten</h3><p>Typen, Boolean-Bedingungen, Verzweigungen, Schleifen, Listen, Zufall und Zeitmessung. Kurze Thonny-Versuche; keine neue Verkabelung.</p></div><div class="card"><h3>2 · Im Team · eigenes Tempo</h3><p>Ergänzt erst den Taster, dann das Potentiometer. Baut mit den folgenden Hilfen euer Tagesprojekt: ein Reaktionsspiel mit drei Runden.</p></div></div><div class="callout warning"><p>Behaltet die GP15-LED-Schaltung von gestern. Die ersten Beispiele benötigen keinen noch nicht aufgebauten Taster oder Drehknopf.</p></div>
+        <aside class="notes">Alle Programmiergrundlagen im gemeinsamen Einstieg vermitteln. Danach arbeiten die Teams selbstständig; keine weitere gemeinsame Einführung neuer Konzepte einplanen. Die meisten Beispiele laufen mit Local Python 3; LED und Zeitmessung mit MicroPython ohne neue Verkabelung.</aside>
       </section>
 
       <section class="section-slide">
@@ -88,6 +74,7 @@ print(type(fraction))
           <div class="card"><h3><code>int</code></h3><p>Eine ganze Zahl wie <code>32768</code>. Nützlich für Anzahlen, Pin-Nummern und viele Sensorwerte.</p></div>
           <div class="card"><h3><code>float</code></h3><p>Eine Zahl mit Dezimalteil, zum Beispiel das Ergebnis einer Division.</p></div>
         </div>
+        <p class="tiny">Download · Local Python 3: <a href="../../code/day-2/day2_01_values_casting.py" download="day2_01_values_casting.py"><code>day2_01_values_casting.py</code></a></p>
         <aside class="notes">
           Verknüpfen Sie raw_value mit dem späteren Potentiometer-Messwert. Führen Sie
           bool hier noch nicht ein; es folgt als Antwort auf eine Frage.
@@ -108,6 +95,7 @@ print(percent)
 print(type(percent))
         </code></pre>
         <div class="callout"><p><strong>Casting</strong> bedeutet, dass Python einen neuen Wert in einer anderen Form erzeugt. Hier entfernt <code>int(...)</code> den Dezimalteil.</p></div>
+        <p class="tiny">Download · Local Python 3: <a href="../../code/day-2/day2_01_values_casting.py" download="day2_01_values_casting.py"><code>day2_01_values_casting.py</code></a></p>
         <aside class="notes">
           Die Klasse soll erklären, dass percent eine ganze Zahl aus dem berechneten
           Dezimalwert ist. Das bereitet die Helligkeitsschwellen ohne Hardware vor.
@@ -126,9 +114,9 @@ print(type(percent))
         </aside>
       </section>
 
-      <section>
+      <section id="comparisons">
         <p class="eyebrow">Boolean-Werte</p>
-        <h2>Ein Vergleich stellt eine Frage mit zwei möglichen Antworten</h2>
+        <h2>Ein Vergleich liefert True oder False</h2>
         <p class="activity">In Thonny ausprobieren · Sagt das Ergebnis vor Run voraus</p>
         <pre><code class="language-python" data-trim>
 score = 347
@@ -142,6 +130,7 @@ print(score == 347)
           <div class="card"><h3><code>False</code></h3><p>Die Aussage stimmt nicht.</p></div>
           <div class="card"><h3>Vergleich</h3><p><code>&lt;</code>, <code>&gt;=</code> und <code>==</code> vergleichen Werte und erzeugen eine Boolean-Antwort.</p></div>
         </div>
+        <p class="tiny">Download · Local Python 3: <a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
         <aside class="notes">
           Fragen Sie jeweils nach einer genauen Ausgabezeile. Gehen Sie erst weiter,
           wenn klar ist: Vergleiche erzeugen Werte, nicht nur Aktionen.
@@ -161,11 +150,8 @@ print(score == 347)
           </tbody>
         </table>
         <div class="callout danger" style="margin-top: 0.7em;"><p>Mit <code>=</code> speichert ihr. Mit <code>==</code> fragt ihr „gleich?“ und mit <code>!=</code> „ungleich?“</p></div>
-        <aside class="notes">
-          Sprechen Sie diese typische TEALS-Verwechslung direkt an: „speichert einen
-          Wert“ im Gegensatz zu „stellt eine Frage“. Verzweigungen folgen erst nach
-          der active-high-Eingabe auf der eigenen if/elif/else-Folie.
-        </aside>
+        <p class="tiny">Download · Local Python 3: <a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
+        <aside class="notes">Eine Zuweisung speichert einen Wert; ein Gleichheitsvergleich stellt eine Frage. Das Beispiel arbeitet mit festen Werten ohne Hardware. Verzweigungen folgen gleich.</aside>
       </section>
 
       <section>
@@ -179,13 +165,155 @@ ready = True
 print(not ready)
         </code></pre>
         <div class="callout"><p><code>not True</code> ist <code>False</code>; <code>not False</code> ist <code>True</code>. Bei digitalen Messwerten wirkt <code>0</code> wie falsch und <code>1</code> wie wahr.</p></div>
+        <p class="tiny">Download · Local Python 3: <a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
         <aside class="notes">not vor Hardware- und Schleifenbeispielen definieren. Erwartet False, True, False. Ein digitaler Pin liefert den Integer 0 oder 1, kein bool-Objekt; not erzeugt einen Boolean-Wert.</aside>
       </section>
 
       <section>
+        <p class="eyebrow">Boolean-Antworten verbinden</p>
+        <h2><code>and</code> braucht beide; <code>or</code> mindestens eine</h2>
+        <p class="activity">In Thonny ausprobieren · Local Python 3 · Einen Wert ändern und vorhersagen</p>
+        <pre><code class="language-python" data-trim>
+waiting = True
+pressed = False
+ready = True
+print(waiting and not pressed)
+print(pressed or ready)
+        </code></pre><div class="callout"><p>Dies sind erfundene Werte, keine Tastermessungen. Ändert <code>pressed</code> zu <code>True</code>: Die erste Antwort wechselt von <code>True</code> zu <code>False</code>.</p></div><p class="tiny"><a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
+        <aside class="notes">Hier werden weder Taster noch GPIO oder eine neue Schaltung verwendet. Beide Ausdrücke im Team erklären und Vorhersagen testen.</aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Einen Zweig wählen</p>
+        <h2><code>if</code>, <code>elif</code>, <code>else</code>: ein Pfad</h2>
+        <p class="activity">In Thonny ausprobieren · Local Python 3 · Testet 10, 45 und 92</p>
+        <pre><code class="language-python" data-trim>
+percent = 45
+if percent &lt; 20:
+    print(&quot;off&quot;)
+elif percent &lt;= 70:
+    print(&quot;dim&quot;)
+else:
+    print(&quot;bright&quot;)
+        </code></pre><div class="callout"><p><code>if</code> prüft zuerst; <code>elif</code> prüft eine weitere Bedingung; <code>else</code> übernimmt den übrigen Fall. Nur der erste passende Zweig läuft. Die Einrückung gruppiert seine Anweisungen.</p></div><p class="tiny"><a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
+        <aside class="notes">Mit Ausgaben beginnen, damit keine Hardware vorausgesetzt wird. Auch genau 20 und 70 testen; dieselben Zweige steuern später die PWM-Helligkeit.</aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Die LED von gestern wiederverwenden</p>
+        <h2>Eine Variable wählt die LED-Helligkeit</h2>
+        <p class="activity">In Thonny ausprobieren · MicroPython · Keine neue Verkabelung</p>
+        <p class="tiny"><a href="../../code/day-2/day2_03_led_brightness.py" download="day2_03_led_brightness.py"><code>day2_03_led_brightness.py</code></a></p>
+        <div class="grid-2">
+          <div><pre><code class="language-python" data-trim>
+percent = 45
+if percent &lt; 20:
+    led.duty_u16(0)
+elif percent &lt;= 70:
+    led.duty_u16(20000)
+else:
+    led.duty_u16(65535)
+          </code></pre></div>
+          <div class="card"><h3>Vorhersagen und testen</h3>
+            <p>Geprüfte GP15-LED und 220-Ω-Widerstand behalten. Nur <code>percent</code> ändern: 10, 45, 92, dann 20 und 70 testen. Jeder Lauf dauert drei Sekunden, dann geht die LED aus.</p>
+            <p><strong>PWM</strong> schaltet schnell ein und aus. Mehr Einschaltzeit heißt heller: 0 ist aus, 20000 schwach, 65535 ganz an. GPIO schaltet weiterhin zwischen 0 V und 3.3 V.</p></div></div>
+        <aside class="notes">Noch kein Taster oder Potentiometer. Das vollständige Beispiel enthält PWM-Einrichtung und finally-Aufräumen. Nur die bereits geprüfte LED-Schaltung nutzen; bei nötigen Korrekturen zuerst stoppen und USB trennen.</aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Den Drehknopf vorbereiten</p>
+        <h2>ADC liest eine Spannung; PWM steuert einen Ausgang</h2>
+        <p class="activity">Anschauen und besprechen · Noch kein Potentiometer aufbauen</p>
+        <div class="grid-2"><div class="card"><h3>ADC · Eingang</h3><p>Ein Analog-Digital-Wandler macht aus einer Spannung eine Zahl. Später liegt der Drehknopf an GP26: <code>read_u16()</code> stellt ungefähr 0–3.3 V als 0–65535 dar.</p></div><div class="card"><h3>PWM · Ausgang</h3><p>Pulse-Width Modulation verändert den Anteil der Einschaltzeit, den Tastgrad. Mehr Einschaltzeit macht die GP15-LED heller. GPIO schaltet weiterhin zwischen 0 V und 3.3 V.</p></div></div><div class="callout warning"><p>Der Drehknopf nutzt 3.3 V und GND, niemals VBUS/5 V. Später wandelt ihr den Messwert in Prozent um und nutzt die bereits geübten Helligkeitszweige.</p></div>
+        <aside class="notes">ADC/PWM-Begriffe vor der selbstständigen Arbeit einführen. Diese Erklärung braucht keine neue Schaltung. Pin.value liefert nur 0/1, nicht die Drehknopfposition. Spätere Aufbaufolien und das vollständige Beispiel enthalten die konkrete Einrichtung.</aside>
+      </section>
+
+      <section id="while-introduction">
+        <p class="eyebrow">Mit einer Bedingung wiederholen</p>
+        <h2><code>while</code> wiederholt, solange die Bedingung wahr ist</h2>
+        <p class="activity">In Thonny ausprobieren · Local Python 3 · Vorhersagen, dann 3 durch 5 ersetzen</p>
+        <pre><code class="language-python" data-trim>
+remaining = 3
+while remaining &gt; 0:
+    print(remaining)
+    remaining = remaining - 1
+print(&quot;Finished&quot;)
+        </code></pre><div class="callout"><p>Wie <code>if</code> prüft <code>while</code> eine Boolean-Bedingung. Anders als <code>if</code> prüft es nach jeder Wiederholung erneut. Hier ändert sich <code>remaining</code>, bis <code>remaining &gt; 0</code> falsch ist. <code>while True</code> wird nie falsch: Stop oder <code>Ctrl+C</code> verwenden.</p></div><p class="tiny"><a href="../../code/day-2/day2_04_while_conditions.py" download="day2_04_while_conditions.py"><code>day2_04_while_conditions.py</code></a></p>
+        <aside class="notes">Im Team den veränderten Wert und die Abbruchbedingung benennen. Die Änderung bleibt in der Schleife eingerückt. Diese Einführung steht vor beiden Hardwareprogrammen mit while True.</aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Listen</p>
+        <h2>Eine Liste speichert mehrere Werte in einer Reihenfolge</h2>
+        <p class="activity">In Thonny ausprobieren · Local Python 3 · Erklärt den Inhalt der Klammern</p>
+        <pre><code class="language-python" data-trim>
+times = [410, 375, 522]
+print(times[0])
+print(times[-1])
+scores = []
+        </code></pre><div class="callout"><p>Eine Liste nutzt eckige Klammern <code>[ ]</code> und Kommas zwischen den Elementen. <code>[]</code> ist leer. Ein <strong>Index</strong> wählt ein Element: <code>0</code> ist das erste, <code>-1</code> das letzte. Ein Spiel kann jede Reaktionszeit als neues Element speichern.</p></div><p class="tiny"><a href="../../code/day-2/day2_05_lists.py" download="day2_05_lists.py"><code>day2_05_lists.py</code></a></p>
+        <aside class="notes">Liste und Index vor der Anwendung auf Reaktionszeiten definieren. Erwartet 410 und 522. Die leere scores-Liste nicht indizieren; sie hat kein erstes Element.</aside>
+      </section>
+
+      <section id="list-results">
+        <p class="eyebrow">Mit einer Liste arbeiten</p>
+        <h2>Ergänzen, zählen und den kleinsten Wert finden</h2>
+        <p class="activity">In Thonny ausprobieren · Anzahl und Bestzeit nach append vorhersagen</p>
+        <pre><code class="language-python" data-trim>
+times = [410, 375, 522]
+times.append(330)
+print(times)
+print(len(times))
+print(min(times))
+        </code></pre><div class="callout"><p><code>times.append(330)</code> ergänzt ein Element am Ende. Die eingebaute Funktion <code>len(times)</code> liefert die Anzahl; <code>min(times)</code> den kleinsten Wert. Eine kleinere Reaktionszeit bedeutet schneller. Nutzt <code>min</code> nur bei einer nicht leeren Liste.</p></div><p class="tiny"><a href="../../code/day-2/day2_05_lists.py" download="day2_05_lists.py"><code>day2_05_lists.py</code></a></p>
+        <aside class="notes">Erwartet [410, 375, 522, 330], Anzahl 4, Minimum 330. Danach 330 durch 390 ersetzen und erneut vorhersagen. min und len sind eingebaute Funktionen; append arbeitet auf dieser Liste.</aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Zufall und Millisekunden</p>
+        <h2>Eine Wartezeit wählen; vergangene Zeit messen</h2>
+        <p class="activity">In Thonny ausprobieren · MicroPython · Zweimal starten; keine neue Verkabelung</p>
+        <pre><code class="language-python" data-trim>
+wait_ms = randint(1000, 3000)
+start_ms = ticks_ms()
+sleep_ms(wait_ms)
+end_ms = ticks_ms()
+elapsed_ms = ticks_diff(end_ms, start_ms)
+        </code></pre><div class="callout"><p><code>randint(1000, 3000)</code> wählt eine ganze Zahl einschließlich beider Grenzen: 1–3 Sekunden Wartezeit. <strong>1000 ms = 1 Sekunde.</strong> <code>ticks_ms()</code> liest die Uhr; <code>ticks_diff(end, start)</code> liefert vergangene Millisekunden auch beim Überlauf der Uhr.</p></div><p class="tiny"><a href="../../code/day-2/day2_06_random_timing.py" download="day2_06_random_timing.py"><code>day2_06_random_timing.py</code></a></p>
+        <aside class="notes">Die Datei enthält Importe und gibt gewählte sowie gemessene Wartezeit aus. Zwei Läufe können denselben Wert wählen; Zufall garantiert keine Änderung. Eine zufällige Wartezeit verhindert einen auswendig gelernten Spielstart. Hier wird die Wartezeit gemessen; im Spiel beginnt die Messung erst beim Einschalten der LED.</aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Die gemeinsame Phase ist beendet · Jetzt arbeitet ihr selbstständig</p>
+        <h2>Arbeitet im Team: ergänzt nur neue Bauteile</h2>
+        <p class="activity">Ohne Strom aufbauen · Folgt den Folien in eurem Tempo</p>
+        <div class="grid-3"><div class="card"><h3>1 · Taster</h3><p>GP15-LED behalten. GP13-Taster und 10-kΩ-Pull-down ergänzen, prüfen, dann den Taster testen.</p></div><div class="card"><h3>2 · Drehknopf</h3><p>Taster und LED behalten. GP26-Potentiometer ergänzen, prüfen, dann PWM-Helligkeitsbereiche testen.</p></div><div class="card"><h3>3 · Tagesprojekt</h3><p>Alle Bauteile behalten. Mit dem vorgegebenen Starter für eine Runde ein Reaktionsspiel mit drei Runden bauen.</p></div></div><div class="callout warning"><p>USB trennen → eine Person baut → die andere prüft jede Verbindung → verbinden → kleinster Test. Vor Korrekturen stoppen und USB trennen.</p></div>
+        <aside class="notes">Alle Programmierkonzepte sind jetzt bekannt. Teams folgen selbstständig den sichtbaren Anweisungen. Den wirklichen active-high-Aufbau mit dem nächsten vollständigen Diagramm erklären, nicht schon vorher.</aside>
+      </section>
+
+      <section class="diagram-slide">
+        <div class="diagram-header">
+          <div>
+            <p class="eyebrow">Ohne Strom aufbauen · Aufgabe 1</p>
+            <h2>LED behalten; Taster ergänzen</h2>
+          </div>
+          <a class="diagram-link" href="../../diagrams/button-and-led.html">Genaues Diagramm + Tabelle</a>
+        </div>
+        <div class="diagram-frame">
+          <img src="../../diagrams/button-and-led.png" alt="Vollständige Taster-und-LED-Schaltung: externer 10-kΩ-Pull-down von GP13 zu GND, Taster von GP13 zu 3.3 V und LED von GP15 über 220 Ω zu GND.">
+        </div>
+        <p class="tiny">USB getrennt. GP15 → 220 Ω → LED → GND behalten. GP13 → Taster → 3.3 V und 10-kΩ-Pull-down zu GND ergänzen. Vor dem Verbinden gemeinsam prüfen. Testdatei: <a href="../../code/day-2/day2_07_button_decisions.py" download="day2_07_button_decisions.py"><code>day2_07_button_decisions.py</code></a></p><aside class="notes">
+          Diese Schaltung gehört zu day2_07_button_decisions.py. Der HTML-Link enthält die
+          genaue Verbindungstabelle und erklärt die Tasterkontakte. Prüfen Sie:
+          Pico-USB links, Taster über der mittleren Rinne, externer 10-kΩ-Pull-down von GP13 zu
+          GND, Taster von GP13 zu 3.3 V und LED-Pfad von GP15 über 220 Ω zu GND.
+        </aside>
+      </section>
+
+      <section id="button-values">
         <p class="eyebrow">Active-high-Taster</p>
         <h2>Gedrückt ist 1; losgelassen ist 0</h2>
-        <p class="activity paper">Auf Papier · Beide fehlenden Antworten und Bedeutungen notieren, dann aufdecken</p>
+        <p class="activity watch">Im Team besprechen · Schaltung lesen, dann beide Zustände vorhersagen</p>
         <table class="compact-table">
           <thead><tr><th>Physischer Zustand</th><th><code>button.value()</code></th><th><code>not button.value()</code></th><th>Bedeutung von <code>not</code></th></tr></thead>
           <tbody>
@@ -194,73 +322,7 @@ print(not ready)
           </tbody>
         </table>
         <div class="callout"><p><strong>Active-high:</strong> Der Druck setzt GP13 auf 3.3 V. Der externe 10-kΩ-Pull-down zu GND sorgt losgelassen für 0. Nutzt <code>button.value() == 1</code> für „gedrückt“.</p></div>
-        <aside class="notes">
-          Erst Antworten notieren, dann Fragmente aufdecken. Losgelassen: not 0 ist True, also nicht gedrückt.
-          Gedrückt: not 1 ist False. Der Taster verbindet GP13 beim Druck mit 3.3 V;
-          der externe 10-kΩ-Widerstand verbindet GP13 mit GND. Die Aufbaufolie zeigt die Schaltung.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Zwei Bedingungen gemeinsam</p>
-        <h2><code>and</code> braucht zwei wahre Antworten</h2>
-        <p class="activity">In Thonny ausprobieren · Vorhersagen, dann einen Wert ändern</p>
-        <pre><code class="language-python" data-trim>
-waiting = True
-pressed = False
-print(waiting and not pressed)
-        </code></pre>
-        <div class="callout"><p>Die Antwort ist nur <code>True</code>, solange wir noch warten <strong>und</strong> der Taster nicht gedrückt ist. Ändert <code>pressed</code> zu <code>True</code>: Die gemeinsame Antwort wird <code>False</code>.</p></div>
-        <aside class="notes">Beide Bedingungen müssen gelten, damit and wahr ist. Mit diesen festen Werten üben. Die Grundversion des Reaktionsspiels wartet mit sleep und prüft danach den Taster, ohne kombinierte Zeitbedingung.</aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Einen Zweig wählen</p>
-        <h2><code>if</code>, <code>elif</code> und <code>else</code> wählen einen Pfad</h2>
-        <p class="activity watch">Anschauen und besprechen · Welcher Zweig läuft bei 10 %, 45 % und 92 %?</p>
-        <pre><code class="language-python" data-trim>
-if percent &lt; 20:
-    led.duty_u16(0)
-elif percent &lt;= 70:
-    led.duty_u16(20000)
-else:
-    led.duty_u16(65535)
-        </code></pre>
-        <div class="callout success"><p>Python prüft von oben nach unten und führt nur den ersten Zweig aus, dessen Bedingung <code>True</code> ist.</p></div>
-        <aside class="notes">
-          Genau diese Struktur nutzt die Klasse nach dem Potentiometer-Aufbau. Fragen
-          Sie nach Zweig und LED-Verhalten, nicht nur nach dem Wort true.
-        </aside>
-      </section>
-
-      <section class="section-slide">
-        <span class="section-number">03</span>
-        <p class="eyebrow">Teil 3 · Baut einen active-high-Eingang</p>
-        <h2>Stellt mit einem Taster eine echte Boolean-Frage</h2>
-        <p class="lede">Jetzt treffen Code und Schaltung aufeinander: GP13 liest die Frage, GP15 zeigt die Antwort.</p>
-        <aside class="notes">
-          Halten Sie hier an und verteilen Sie Taster, einen 10-kΩ-Widerstand, einen
-          220-Ω-Widerstand, eine LED und Jumperkabel.
-        </aside>
-      </section>
-
-      <section class="diagram-slide">
-        <div class="diagram-header">
-          <div>
-            <p class="eyebrow">Ohne Strom aufbauen · Aufgabe 1</p>
-            <h2>Tastereingang und LED-Ausgang</h2>
-          </div>
-          <a class="diagram-link" href="../../diagrams/button-and-led.html">Genaues Diagramm + Tabelle</a>
-        </div>
-        <div class="diagram-frame">
-          <img src="../../diagrams/button-and-led.png" alt="Vollständige Taster-und-LED-Schaltung: externer 10-kΩ-Pull-down von GP13 zu GND, Taster von GP13 zu 3.3 V und LED von GP15 über 220 Ω zu GND.">
-        </div>
-        <aside class="notes">
-          Diese Schaltung gehört zu 01_button_decisions.py. Der HTML-Link enthält die
-          genaue Verbindungstabelle und erklärt die Tasterkontakte. Prüfen Sie:
-          Pico-USB links, Taster über der mittleren Rinne, externer 10-kΩ-Pull-down von GP13 zu
-          GND, Taster von GP13 zu 3.3 V und LED-Pfad von GP15 über 220 Ω zu GND.
-        </aside>
+        <aside class="notes">Der Taster wurde jetzt mit seiner vollständigen Schaltung vorgestellt. Vor dem Test die Wahrheitstabelle besprechen. GP13 liest losgelassen über den 10-kΩ-Pull-down 0; beim Druck verbindet der Taster ihn mit 3.3 V und ergibt 1. not erzeugt daraus True beziehungsweise False.</aside>
       </section>
 
       <section>
@@ -270,7 +332,7 @@ else:
         <div class="grid-2">
           <div class="card">
             <h3>Herunterladen und starten</h3>
-            <p><a href="../../code/day-2/01_button_decisions.py" download="01_button_decisions.py"><code>01_button_decisions.py</code></a></p>
+            <p><a href="../../code/day-2/day2_07_button_decisions.py" download="day2_07_button_decisions.py"><code>day2_07_button_decisions.py</code></a></p>
             <pre><code class="language-python" data-trim>
 pressed = button.value()
 
@@ -303,9 +365,23 @@ else:
         </aside>
       </section>
 
+      <section id="while-conditions">
+        <p class="eyebrow">Die while-Bedingung anwenden</p>
+        <h2>Auf das Loslassen und auf den Druck warten</h2>
+        <p class="activity">In Thonny ausprobieren · Die geprüfte Taster-Testdatei bearbeiten</p>
+        <div class="grid-2"><div class="card"><pre><code class="language-python" data-trim>
+while button.value():
+    sleep_ms(10)
+        </code></pre><p>Wiederholt, solange gedrückt. Endet beim Loslassen.</p></div><div class="card"><pre><code class="language-python" data-trim>
+while not button.value():
+    sleep_ms(1)
+        </code></pre><p>Wiederholt, solange losgelassen. Endet beim Druck.</p></div></div><div class="callout"><p>Ladet den Test erneut als eigenen Versuch herunter. Ersetzt nur den Inhalt von <code>try:</code> durch eine Warteschleife und danach <code>print("Finished waiting")</code>. Importe, Einrichtung und <code>finally</code> behalten. Starten, Tasterzustand ändern und beide Schleifen vergleichen.</p></div><p class="tiny"><a href="../../code/day-2/day2_07_button_decisions.py" download="day2_07_button_decisions.py"><code>day2_07_button_decisions.py</code></a></p>
+        <aside class="notes">Dies wendet die bereits erklärte Boolean-Bedingung von while an; keine neue Schleifeneinführung. print steht nach, nicht in der Schleife. Den funktionierenden Test getrennt für die Fehlersuche behalten. Stop/Ctrl+C bleibt beim Warten möglich.</aside>
+      </section>
+
       <section class="section-slide">
-        <span class="section-number">04</span>
-        <p class="eyebrow">Teil 4 · Wählt mit einer Zahl eine Helligkeit</p>
+        <span class="section-number">02</span>
+        <p class="eyebrow">Selbstständige Aufgabe 2 · Wählt mit einer Zahl eine Helligkeit</p>
         <h2>Ein Drehknopf erzeugt viele mögliche Werte</h2>
         <p class="lede">Ein Potentiometer antwortet nicht nur mit Ja oder Nein. Es liefert einen Zahlenbereich, den ihr einteilen könnt.</p>
         <aside class="notes">
@@ -329,7 +405,7 @@ else:
           Entfernen Sie weder den Taster noch seinen externen 10-kΩ-Pull-down zu GND. Die Klasse ergänzt
           nur die drei Potentiometer-Verbindungen. VBUS darf nicht verwendet werden:
           Die äußeren Pins führen zu 3,3 V und GND, der mittlere Schleifer zu GP26/ADC0.
-          02_potentiometer_led.py ignoriert den weiterhin verbundenen Taster.
+          day2_08_potentiometer_led.py ignoriert den weiterhin verbundenen Taster.
         </aside>
       </section>
 
@@ -340,7 +416,7 @@ else:
         <div class="grid-2">
           <div class="card">
             <h3>Ausführen</h3>
-            <p><a href="../../code/day-2/02_potentiometer_led.py" download="02_potentiometer_led.py"><code>02_potentiometer_led.py</code></a></p>
+            <p><a href="../../code/day-2/day2_08_potentiometer_led.py" download="day2_08_potentiometer_led.py"><code>day2_08_potentiometer_led.py</code></a></p>
             <pre><code class="language-python" data-trim>
 raw_value = knob.read_u16()
 percent = int(raw_value / 65535 * 100)
@@ -358,13 +434,13 @@ percent = int(raw_value / 65535 * 100)
         </aside>
       </section>
 
-      <section>
+      <section id="brightness-zones">
         <p class="eyebrow">Helligkeitsbereiche wählen</p>
         <h2>Schreibt drei Helligkeitsbereiche</h2>
-        <p class="activity">In Thonny ausprobieren · Bearbeitet dieselbe Datei und testet jeden Bereich</p>
+        <p class="activity">In Thonny ausprobieren · Ersetzt led.duty_u16(raw_value) in der Schleife</p>
         <div class="grid-2">
           <div class="card">
-            <h3>Fügt diese Verzweigung hinzu</h3>
+            <h3>Die gleichmäßige PWM-Einstellung ersetzen</h3>
             <pre><code class="language-python" data-trim>
 if percent &lt; 20:
     led.duty_u16(0)
@@ -383,70 +459,9 @@ else:
             </ol>
           </div>
         </div>
-        <aside class="notes">
+        <p class="tiny"><a href="../../code/day-2/day2_08_potentiometer_led.py" download="day2_08_potentiometer_led.py"><code>day2_08_potentiometer_led.py</code></a></p><aside class="notes">
           Diese Änderung schreibt die Klasse selbst. Testen Sie konkret und sichtbar.
           Bei wenig Zeit soll vor jeder Drehknopfposition der Zweig vorausgesagt werden.
-        </aside>
-      </section>
-
-      <section class="section-slide">
-        <span class="section-number">05</span>
-        <p class="eyebrow">Teil 5 · Merken und wiederholen</p>
-        <h2>Nutzt Listen und Abbruchbedingungen für ein Spiel</h2>
-        <p class="lede">Ein Reaktionsspiel braucht mehrere Ergebnisse. Jede Schleife muss wissen, wann sie endet.</p>
-        <aside class="notes">
-          Dieser Abschnitt bereitet den selbst ergänzten Starter vor. Betonen Sie die
-          Wirkung jedes Listenwerkzeugs und jeder while-Bedingung, nicht das Auswendiglernen.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Listen</p>
-        <h2>Eine Liste kann mehrere Reaktionszeiten speichern</h2>
-        <p class="activity">In Thonny ausprobieren · Führt jede Zeile aus und erklärt das Ergebnis</p>
-        <pre><code class="language-python" data-trim>
-times = [410, 375, 522]
-print(times[0])
-times.append(330)
-print(len(times))
-print(min(times))
-print(times[-1])
-        </code></pre>
-        <aside class="notes">Jede Zeile ausführen und Ergebnis vergleichen. Indizes beginnen bei null; -1 bezeichnet das letzte Element. Die nächste Folie benennt die Werkzeuge vor ihrem Einsatz im Spiel.</aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Listenwerkzeuge</p>
-        <h2>Finden, ergänzen, zählen, schnellste Zeit wählen</h2>
-        <p class="activity watch">Anschauen und besprechen · Jedes Werkzeug einer ausgeführten Zeile zuordnen</p>
-        <div class="grid-2">
-          <div class="card"><h3>Index</h3><p><code>times[0]</code> fragt nach dem ersten Element.</p></div>
-          <div class="card"><h3>Append</h3><p><code>append</code> fügt am Ende ein neues Ergebnis hinzu.</p></div>
-          <div class="card"><h3><code>len</code></h3><p><code>len(times)</code> zählt die gespeicherten Ergebnisse.</p></div>
-          <div class="card"><h3><code>min</code></h3><p>Mit diesem eingebauten Werkzeug findet ihr heute das schnellste Ergebnis.</p></div>
-        </div>
-        <aside class="notes">
-          TEALS behandelt Listen, Indizes, append und len. Stellen Sie min als praktische
-          Workshop-Ergänzung vor und nutzen Sie es nach Ende der Spielschleife.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Bedingtes <code>while</code></p>
-        <h2>Jede Schleife braucht eine benennbare Abbruchbedingung</h2>
-        <p class="activity paper">Auf Papier · Zuordnen: A: Druck, B: Loslassen, C: genug Ergebnisse</p>
-        <table class="compact-table">
-          <thead><tr><th>Schleife</th><th>So könnt ihr sie lesen …</th><th>Sie endet, wenn …</th></tr></thead>
-          <tbody>
-            <tr><td><code>while len(scores) &lt; ROUNDS:</code></td><td><span class="fragment">wiederholen, solange Ergebnisse fehlen</span></td><td><span class="fragment">C: Liste enthält <code>ROUNDS</code> Ergebnisse</span></td></tr>
-            <tr><td><code>while not button.value():</code></td><td><span class="fragment">warten, solange der Taster losgelassen ist</span></td><td><span class="fragment">A: Taster wird gedrückt</span></td></tr>
-            <tr><td><code>while button.value():</code></td><td><span class="fragment">warten, solange der Taster gedrückt ist</span></td><td><span class="fragment">B: Taster wird losgelassen</span></td></tr>
-          </tbody>
-        </table>
-        <div class="callout success" style="margin-top: 0.7em;"><p>Diese Schleifen enden, weil sich die Bedingung ändert. Nicht jede Aufgabe braucht eine Endlosschleife.</p></div>
-        <aside class="notes">
-          Antworten verborgen halten, bis Teams C, A, B notiert und jede Schleife erklärt haben. Die beiden Tasterschleifen werden oft vertauscht. Lassen Sie die Klasse auf das
-          physische Ereignis zeigen, das die jeweilige Bedingung von true zu false ändert.
         </aside>
       </section>
 
@@ -456,7 +471,7 @@ print(times[-1])
         <p class="activity check">Vor dem Start prüfen · Kein Neuaufbau</p>
         <div class="grid-2">
           <div class="card">
-            <img src="../../diagrams/potentiometer-and-led.png" alt="Die kombinierte Tag-2-Schaltung, in der Taster, Potentiometer und LED weiterhin verbunden sind." style="display:block; width:100%; height:260px; object-fit:cover; object-position:top;">
+            <img src="../../diagrams/potentiometer-and-led.png" alt="Die kombinierte Tag-2-Schaltung, in der Taster, Potentiometer und LED weiterhin verbunden sind." style="display:block; width:100%; height:260px; object-fit:contain;">
           </div>
           <div class="card">
             <h3>Behaltet dieselbe Verkabelung</h3>
@@ -477,89 +492,68 @@ print(times[-1])
       </section>
 
       <section>
-        <p class="eyebrow">Regeln des Reaktionsspiels</p>
-        <h2>Auf das Licht warten — dann reagieren!</h2>
-        <p class="activity watch">Anschauen und besprechen · Eine faire Runde ohne Code üben</p>
-        <div class="grid-3">
-          <div class="card"><h3>1 · Bereitmachen</h3><p>Taster loslassen. Die LED bleibt eine zufällige Zeit aus. Noch nicht drücken.</p></div>
-          <div class="card"><h3>2 · Los!</h3><p>Sobald die LED leuchtet, so schnell wie möglich drücken. Gemessen wird vom Einschalten bis zum Druck.</p></div>
-          <div class="card"><h3>3 · Fehlstart</h3><p>Ist der Taster am Ende der Wartezeit noch gedrückt: <code>False start!</code> Kein Ergebnis speichern. Loslassen und erneut versuchen.</p></div>
-        </div>
-        <div class="callout success" style="margin-top:0.7em;"><p>Sammelt drei gültige Zeiten. Weniger Millisekunden bedeuten eine schnellere Reaktion. Sagt voraus, was bei einem Druck während der dunklen Wartezeit passiert.</p></div>
-        <aside class="notes">Spiel vor der Umsetzung erklären. Fairen Druck und einen bis zum Ende der Wartezeit gehaltenen frühen Druck zeigen. Die Grundversion prüft einmal vor dem Licht; ein bereits losgelassener Druck während der Wartezeit wird nicht erkannt. Nur gültige Runden zählen zu ROUNDS.</aside>
+        <p class="eyebrow">Euer Tagesprojekt</p>
+        <h2>Baut ein Reaktionsspiel mit drei Runden</h2>
+        <p class="activity">In Thonny ausprobieren · Die nächsten Folien begleiten jeden Schritt</p>
+        <p><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p><div class="grid-2"><div class="card"><h3>Das soll es können</h3><p>Taster loslassen, 1–3 Sekunden warten, dann beim Aufleuchten drücken. Drei gültige Zeiten in Millisekunden sammeln. Jede Zeit und die Bestzeit ausgeben.</p></div><div class="card"><h3>Klein anfangen</h3><p>Der Starter misst bereits eine Runde und schaltet die LED sicher aus. Testet das zuerst. Ergänzt dann Speicherung in einer Liste, Ergebnisentscheidung und drei Runden.</p></div></div><div class="callout"><p>Am Ende der Zufallswartezeit noch gedrückt: Fehlstart, kein Ergebnis. Unter 350 ms: <code>Quick!</code>; sonst: <code>Keep practising!</code>. GP13/GP15 und den unbenutzten GP26-Drehknopf verbunden lassen.</p></div>
+        <aside class="notes">Die folgenden Folien sind Hilfen für selbstständige Arbeit, keine neue Lehrkraft-Einführung. Die Grundversion prüft nach der Wartezeit einmal auf einen gehaltenen Taster; ein zuvor losgelassener Druck wird nicht erkannt. Die Erweiterung prüft laufend.</aside>
       </section>
 
       <section>
-        <p class="eyebrow">Plant zuerst das Spiel</p>
-        <h2>Bringt eine Runde in die richtige Reihenfolge, bevor ihr tippt</h2>
-        <p class="activity paper">Auf Papier · Nummeriert die Schritte vom ersten bis zum letzten</p>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Öffnen</h3>
-            <p><a href="../../code/day-2/03_reaction_game_1_starter.py" download="03_reaction_game_1_starter.py"><code>03_reaction_game_1_starter.py</code></a></p>
-            <p>Importe, Pin-Einrichtung, <code>scores = []</code> und sicheres Ausschalten der LED sind vorgegeben.</p>
-          </div>
-          <div class="card">
-            <h3>Schritte zum Ordnen</h3>
-            <ul>
-              <li>Wartet eine zufällige Zeit.</li>
-              <li>Wartet, bis der Taster losgelassen ist.</li>
-              <li>Danach Taster prüfen: Falls gehalten, <code>False start!</code> ohne Ergebnis melden.</li>
-              <li>Schaltet die LED ein und speichert die Startzeit.</li>
-            </ul>
-          </div>
-        </div>
-        <aside class="notes">
-          Bleiben Sie konkret: Die Klasse ordnet die genauen Schritte aus den Kommentaren
-          des Starters, statt einen vagen Ablauf zu erfinden. Erster Teil: loslassen,
-          einfach warten, Fehlstart-Zweig, LED und Startzeit. Gültigen Zweig auf der
-          nächsten Folie fortsetzen. Das vorgegebene Gerüst bleibt stehen.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Gültiges Ende planen</p>
-        <h2>Was passiert nach dem Einschalten?</h2>
-        <p class="activity paper">Auf Papier · Vier Schritte nach einem gültigen Start ordnen</p>
-        <ul>
-          <li>Gültiges Ergebnis zu <code>scores</code> hinzufügen.</li>
-          <li>Eine Meldung zum Ergebnis ausgeben.</li>
-          <li>Warten, bis der Taster gedrückt wird.</li>
-          <li><code>reaction_ms</code> berechnen und LED ausschalten.</li>
-        </ul>
-        <div class="callout warning"><p>Ein Fehlstart nimmt diesen Weg nicht. Er gibt <code>False start!</code> aus, speichert nichts und wiederholt die Runde.</p></div>
-        <aside class="notes">Erwartet: auf Druck warten, berechnen und ausschalten, speichern, Meldung. Mit dem ersten Planungsteil verbinden. Nur der gültige Zweig speichert eine Reaktionszeit.</aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Timing-API-Rezept</p>
-        <h2>Warten, dann vor dem Licht den Taster prüfen</h2>
-        <p class="activity watch">Anschauen und besprechen · Wartezeit und Startprüfung verfolgen</p>
+        <p class="eyebrow">Projekt · Schritt 1</p>
+        <h2>Die vorgegebene Runde starten und erklären</h2>
+        <p class="activity">In Thonny ausprobieren · Im Team vorhersagen, dann den Starter starten</p>
         <pre><code class="language-python" data-trim>
+while button.value():
+    sleep_ms(10)
 wait_ms = randint(1000, 3000)
 sleep_ms(wait_ms)
-if button.value():
-    print("False start! This round does not count.")
-        </code></pre>
-        <div class="callout"><p>LED und Zeitmessung gehören in den <code>else</code>-Zweig. Ein gehaltener Taster zählt nicht. Mit <code>ticks_ms()</code> und <code>ticks_diff(end_ms, start_ms)</code> einen gültigen Druck messen.</p></div>
-        <aside class="notes">Die Grundversion wartet bewusst die ganze zufällige Zeit und prüft danach einmal vor dem Einschalten der LED. Ein bereits losgelassener Druck wird nicht erkannt; laufendes Prüfen gehört zur optionalen Erweiterung. Die Klasse schreibt den gültigen else-Zweig.</aside>
+        </code></pre><div class="callout"><p>Findet diese Zeilen im Starter. Sie warten auf das Loslassen, wählen eine Zufallswartezeit und pausieren. Das folgende <code>if</code> weist einen gehaltenen Taster ab; <code>else</code> startet die gültige Messung. Testet einen fairen Druck und einen frühen, bis zum Wartezeitende gehaltenen Druck.</p></div><p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p>
+        <aside class="notes">Dieser Schritt bietet einen ausführbaren Einstieg, keinen leeren pass-Block. Teams erklären Boolean-Bedingung und Zufallswartezeit mit den Beispielen vom Tagesanfang.</aside>
       </section>
 
       <section>
-        <p class="eyebrow">Starter ausbauen</p>
-        <h2>Ersetzt <code>pass</code> durch funktionierende Spiellogik</h2>
-        <p class="activity">In Thonny ausprobieren · Erst eine Runde, dann alle drei</p>
-        <ol>
-          <li>Innerhalb von <code>try:</code> <code>pass</code> löschen; <code>finally</code> behalten.</li>
-          <li>Eine Runde mit zufälliger Wartezeit und anschließender Tasterprüfung schreiben.</li>
-          <li>Bei Fehlstart <code>False start!</code> ausgeben; nur gültige Runden verwenden <code>scores.append(reaction_ms)</code>.</li>
-          <li><code>if reaction_ms &lt; 350</code> → <code>Quick!</code>, sonst <code>Keep practising!</code> ergänzen.</li>
-          <li>Runde mit <code>while len(scores) &lt; ROUNDS:</code> umschließen.</li>
-        </ol>
-        <aside class="notes">
-          Dies ist die zentrale selbstständige Programmierfolie. Lassen Sie die Klasse
-          nach einer glaubwürdigen Reaktionszeit und einem abgewiesenen Fehlstart anhalten, bevor die äußere Schleife folgt. Vorgegebenes Aufräumgerüst behalten.
-        </aside>
+        <p class="eyebrow">Projekt · Schritt 2</p>
+        <h2>Millisekunden messen; gültiges Ergebnis ergänzen</h2>
+        <p class="activity">In Thonny ausprobieren · Zeitmessung finden; TODO 1 ergänzen</p>
+        <pre><code class="language-python" data-trim>
+start_ms = ticks_ms()  # just after led.on()
+# The supplied loop waits for a press.
+end_ms = ticks_ms()
+reaction_ms = ticks_diff(end_ms, start_ms)
+led.off()
+scores.append(reaction_ms)
+        </code></pre><div class="callout"><p>Die Zeitmessung ist vorgegeben. Ergänzt <code>scores.append(reaction_ms)</code> im gültigen <code>else</code>-Zweig. So kommt ein Integer in die Liste. Gebt <code>scores</code> aus: Eine faire Runde ergänzt ein Element; ein Fehlstart keines.</p></div>
+        <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p><aside class="notes">Nicht die Zufallswartezeit als Reaktion messen. ticks_diff statt einfacher Subtraktion verwenden. Die Zeitfunktionen wurden vorher eingeführt. Der Ausschnitt erklärt vorhandene Zeilen; keine zweite Messung in den Starter kopieren.</aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Projekt · Schritt 3</p>
+        <h2>Für jede gültige Zeit eine Meldung wählen</h2>
+        <p class="activity">In Thonny ausprobieren · TODO 2 im gültigen Zweig ergänzen</p>
+        <pre><code class="language-python" data-trim>
+if reaction_ms &lt; 350:
+    print(&quot;Quick!&quot;)
+else:
+    print(&quot;Keep practising!&quot;)
+        </code></pre><div class="callout"><p>Nutzt Vergleich und Verzweigung vom Tagesanfang. Besprecht 349, 350 und 351 ms. Testet die Entscheidung mit erfundenen Werten in der Shell und nutzt im Spiel anschließend den gemessenen Wert <code>reaction_ms</code>.</p></div>
+        <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p><aside class="notes">Bei genau 350 läuft der else-Zweig. Die gemessene Zeit im fertigen Spiel nicht durch einen festen Wert ersetzen. Das Boolean-Beispiel mit festen Werten bleibt bei Bedarf verfügbar.</aside>
+      </section>
+
+      <section>
+        <p class="eyebrow">Projekt · Schritt 4</p>
+        <h2>Wiederholen, bis die Liste drei Ergebnisse enthält</h2>
+        <p class="activity">In Thonny ausprobieren · Nach einer funktionierenden Runde TODO 3 und TODO 4 ergänzen</p>
+        <pre><code class="language-python" data-trim>
+try:
+    while len(scores) &lt; ROUNDS:
+        pass
+    print(&quot;Scores:&quot;, scores)
+    print(&quot;Fastest:&quot;, min(scores), &quot;ms&quot;)
+finally:
+    led.off()
+        </code></pre><div class="callout"><p>Dies zeigt die Platzierung, kein fertiges Programm. Ersetzt <code>pass</code> durch eure Runde. <code>scores = []</code> bleibt vor der Schleife. <code>len(scores) &lt; ROUNDS</code> ist eine Boolean-Bedingung: Nur gültige gespeicherte Ergebnisse bringen sie dem Ende näher.</p></div>
+        <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p><aside class="notes">Die vorhandene Runde auswählen und einmal unter der neuen while-Zeile einrücken, ohne try/finally zu verdoppeln. Die Schlussausgabe nach der Schleife innerhalb von try platzieren. min ist dann sicher: ROUNDS ist 3 und nur gültige Ergebnisse beenden die Schleife.</aside>
       </section>
 
       <section>
@@ -580,7 +574,7 @@ if button.value():
             <h3>Nützliche Prüfungen bei Fehlern</h3>
             <ol>
               <li>Geht die LED nie an, gebt <code>wait_ms</code> aus und prüft, ob das Programm noch wartet.</li>
-              <li>Erkennt das Spiel keinen Tastendruck, testet den Taster erneut mit <a href="../../code/day-2/01_button_decisions.py" download="01_button_decisions.py"><code>01_button_decisions.py</code></a>.</li>
+              <li>Erkennt das Spiel keinen Tastendruck, testet den Taster erneut mit <a href="../../code/day-2/day2_07_button_decisions.py" download="day2_07_button_decisions.py"><code>day2_07_button_decisions.py</code></a>.</li>
               <li>Wirkt ein Ergebnis unmöglich, gebt für eine Runde <code>start_ms</code> und <code>reaction_ms</code> aus.</li>
             </ol>
           </div>
@@ -600,16 +594,16 @@ if button.value():
           <div class="card">
             <h3>Fünf Fragen zu den heutigen Themen</h3>
             <p>Vergleiche, Taster, Grenzwerte, Listen und Warteschleifen.</p>
-            <p style="margin-top: 0.7em;">Wählt pro Frage eine Antwort. Liegt ihr daneben, nutzt den Hinweis und versucht es erneut.</p>
+            <p style="margin-top: 0.7em;">Erst alle fünf beantworten und abgeben. Bei Bedarf die verlinkten Folien lesen und mit neuen Fragen starten.</p>
           </div>
           <div class="card">
             <h3><a href="../exit-ticket.html?day=2&amp;lang=de">Test mit fünf Fragen öffnen</a></h3>
             <p>Fünf richtige Antworten zeigen euch das Passwort. Notiert es und gebt es ein, um Tag 3 zu öffnen.</p>
           </div>
         </div>
-        <div class="footer"><span>Tag 2 abgeschlossen</span><span>Programme stoppen · USB trennen · Bauteile sortiert ablegen</span></div>
+        <div class="footer"><span>Tag 2 abgeschlossen</span><span>Programme stoppen · USB trennen · Schaltung aufgebaut aufbewahren</span></div>
         <aside class="notes">
-          Jede Person bearbeitet den Test selbst, nicht nur eine Person pro Team. Erlauben Sie neue Versuche und lassen Sie korrigierte Antworten erklären. Der Test prüft Verständnis, nicht auswendig gelernte Hardware-Einrichtung. Der Code schaltet die nächste Präsentation nicht automatisch frei; die Lernenden geben ihn selbst ein. Lehrkraft-Codes stehen im Leitfaden. Mit sicherem Abschalten und Zählen der Bauteile beenden.
+          Jede Person bearbeitet den Test selbst, nicht nur eine Person pro Team. Nur vollständige Versuche auswerten. Nach der Abgabe verlinkt das Ergebnis Themen zum Nachlesen, ohne richtige Auswahlantworten zu markieren. Die Folien öffnen in einem neuen Tab. Jeder neue Versuch beginnt ohne ausgefüllte Antworten und wechselt die Fragevarianten; die Zahl der Versuche ist unbegrenzt. Lassen Sie erklären, was beim Nachlesen klarer wurde. Der Test prüft Verständnis, nicht auswendig gelernte Hardware-Einrichtung. Der Code schaltet die nächste Präsentation nicht automatisch frei; die Lernenden geben ihn selbst ein. Lehrkraft-Codes stehen im Leitfaden. Mit sicherem Abschalten und Zählen der Bauteile beenden.
         </aside>
       </section>
 
@@ -620,12 +614,12 @@ if button.value():
         <div class="grid-2">
           <div class="card">
             <h3>Lösung · nur als Referenz</h3>
-            <p><a href="../../code/day-2/03_reaction_game_2_solution.py" download="03_reaction_game_2_solution.py"><code>03_reaction_game_2_solution.py</code></a></p>
+            <p><a href="../../code/day-2/day2_09_reaction_game_2_solution.py" download="day2_09_reaction_game_2_solution.py"><code>day2_09_reaction_game_2_solution.py</code></a></p>
             <p>Fertiges Spiel mit drei Runden: für Demonstration, gemeinsamen Neustart oder Vergleich mit eurem funktionierenden Starter.</p>
           </div>
           <div class="card">
             <h3>Optionale Erweiterung</h3>
-            <p><a href="../../code/day-2/03_reaction_game_3_extension.py" download="03_reaction_game_3_extension.py"><code>03_reaction_game_3_extension.py</code></a></p>
+            <p><a href="../../code/day-2/day2_09_reaction_game_3_extension.py" download="day2_09_reaction_game_3_extension.py"><code>day2_09_reaction_game_3_extension.py</code></a></p>
             <p>Fünf Runden, laufende Fehlstartprüfung während der Wartezeit und ein Durchschnitt. Dieselbe geprüfte Schaltung an GP13/GP15 verwenden.</p>
           </div>
         </div>

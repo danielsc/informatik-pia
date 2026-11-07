@@ -4,6 +4,12 @@
 
 Verbindet Sensorik, Entscheidungen, Licht und Ton zu einem testbaren Produkt.
 
+**Zwei Phasen heute:** etwa 30 Minuten gemeinsam Anforderungen, Funktionsaufgaben,
+Konfiguration und Tests lernen, ohne neue Verkabelung. Danach arbeitet ihr
+zu zweit in eurem Tempo: vorhandene Schaltung prüfen und erneut testen, dann
+das Tagesprojekt Parkassistent Funktion für Funktion umsetzen. Die Folien
+kündigen das Ende der gemeinsamen Phase und den Start der Umsetzung an.
+
 **Python:** Zerlegung, Dictionaries, Zustand, Integration, Grenzwerttests,
 Debugging, Aufräumen<br>
 **Hardware:** HC-SR04, Treiberschaltung für passiven Buzzer, 8-RGB-Modul<br>
@@ -39,13 +45,13 @@ Verdrahtet nicht alles auf einmal und startet dann sofort die abschließende
 Endlosschleife. Baut und testet jeweils eine Schicht:
 
 1. Behaltet die geprüfte Sensor-und-Buzzer-Schaltung von Tag 4. Vergleicht sie
-   bei getrenntem USB mit dem Gesamtdiagramm. Versetzt Bauteile nur, falls Platz
-   für die RGB-Verbindungen nötig ist. Lasst den Aufbau prüfen und führt den
+   bei getrenntem USB mit dem Gesamtdiagramm. LED, Taster, Drehknopf und RGB
+   bleiben an ihren bisherigen Positionen. Lasst den Aufbau prüfen und führt den
    Abstandstest von Tag 4 erneut aus.
 2. Führt den Buzzer-Test von Tag 4 und danach den Abstandstest erneut aus.
    Der Buzzer ist schon aufgebaut; ihr prüft bestehende Teile, statt neu zu bauen.
-3. Stoppt das Programm, trennt USB und ergänzt die `IN`-Verbindungen des
-   RGB-Moduls mit 3.3 V und drei Male–Female-Kabeln. Sensor und RGB-Modul
+3. Stoppt das Programm, trennt USB und prüft die beibehaltenen `IN`-Verbindungen
+   des RGB-Moduls mit 3.3 V und drei Male–Female-Kabeln. Sensor und RGB-Modul
    bleiben außerhalb des Breadboards. Führt den RGB-Farbtest von Tag 3 aus.
 4. Stoppt das Programm und vergleicht den gesamten Aufbau mit der
    Verbindungstabelle im abschließenden HTML-Diagramm. Lasst 5 V, 3.3 V, den
@@ -83,8 +89,8 @@ Jede Funktion hat eine Hauptaufgabe. Dadurch lassen sich Fehler leichter
 eingrenzen.
 
 Beginnt mit
-[`code/day-5/parking_assistant_1_starter.py`](../../code/day-5/parking_assistant_1_starter.py).
-Verwendet [`code/day-5/parking_assistant_2_solution.py`](../../code/day-5/parking_assistant_2_solution.py)
+[`code/day-5/day5_01_parking_assistant_1_starter.py`](../../code/day-5/day5_01_parking_assistant_1_starter.py).
+Verwendet [`code/day-5/day5_01_parking_assistant_2_solution.py`](../../code/day-5/day5_01_parking_assistant_2_solution.py)
 nur zum Vergleichen, zur Wiederherstellung oder für eine Demonstration der
 Lehrkraft.
 
@@ -150,7 +156,9 @@ Jedes Paar hat drei Minuten:
 ## Abschlussticket und Reflexion
 
 Öffnet den [Test mit fünf Fragen](../../slides/exit-ticket.html?day=5&lang=de).
-Wählt pro Frage eine Antwort und verbessert Fehler mithilfe der Hinweise.
+Beantwortet alle fünf Fragen vor der Abgabe. Falls der Versuch nicht erfolgreich
+ist, lest die verlinkten Folien in einem neuen Tab und startet danach einen neuen
+Versuch. Es ist nichts vorausgefüllt; Fragevarianten und Antwortreihenfolge ändern sich.
 Notiert nach fünf richtigen Antworten den Workshop-Abschlusscode und zeigt
 ihn eurer Lehrkraft. Es gibt keinen weiteren Tag zum Freischalten.
 

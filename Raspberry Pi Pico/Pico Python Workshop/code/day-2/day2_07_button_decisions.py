@@ -15,10 +15,10 @@ try:
 
         if pressed:
             led.on()
-            print("Pressed: ", pressed)
         else:
             led.off()
 
+        print("Pressed:", pressed)
         sleep_ms(50)
 finally:
     led.off()

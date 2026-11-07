@@ -19,8 +19,10 @@ Not every supplied kit contains these.
 repository clone is required.
 
 **Unlock the next presentation:** Day 1 is open. Finish the five-question exit
-ticket at the end of each day, correct mistakes using its hints, and write down
-the password it reveals. Enter that password to open the next day's
+ticket at the end of each day and submit all five answers together. If needed,
+read the linked review slides, then retry with a blank test and different
+question variants. Write down the password after a fully correct attempt.
+Enter that password to open the next day's
 presentation. Day 5 gives a completion code instead. Labs, downloads, and
 diagrams remain accessible without a password.
 

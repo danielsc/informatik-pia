@@ -27,6 +27,32 @@ Use this rubric for every diagram created by this skill.
 | 9 | Accessibility and portability | Responsive vector output, semantic title/description, printable styling, text alternative, and no image-model or remote-image dependency | 3 |
 | 10 | Source independence and attribution | Original vector artwork, source acknowledged, and no copied pixels, traced artwork, protected logo, or endorsement implication | **4** |
 
+## Typography on the 65-column board
+
+Use the physical board's geometry unchanged; do not shrink it, its Pico, or
+components to make text fit. The wiring template separates dense orientation
+detail from teaching callouts:
+
+- **18 px bold** for breadboard column numbers and row/channel markings;
+- **22 px bold** for relevant GPIO/physical-pin and resistor callouts;
+- **24 px** for supply labels, a split wire legend and stage-specific checks;
+- **28 px bold** for the USB-disconnection/partner-check instruction.
+
+Keep canonical 12 px Pico silkscreen and component artwork labels at their
+original sizes. Repeat essential information in larger external callouts or
+the safety panel rather than enlarging labels into a connector or conductor.
+Shorten value labels only when the protection path remains explicit in the
+stage-specific check and exact HTML table. Do not include checks for parts
+that have not yet been installed.
+
+Inspect the complete native PNG and its whole-image fit in a **1280 × 720**
+presentation frame, using the actual available diagram area. Record projected
+font sizes, not just SVG font declarations. Check title/subtitle, every
+callout, both legend columns and every safety line for clipping, mutual
+collisions and conductor coverage. Enlarging the footer canvas is acceptable;
+cropping the board, off-board modules or prior stages is not. Whole-build
+images still require the scalable HTML for fine silkscreen/contact inspection.
+
 ## Automatic failures
 
 The diagram fails regardless of score if it:

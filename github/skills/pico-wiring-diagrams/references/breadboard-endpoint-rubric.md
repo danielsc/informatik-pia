@@ -122,3 +122,10 @@ The reusable template contains the required `#circuit-connections` layer but
 intentionally has no lesson-specific circuit elements. Its breadboard exposes
 four explicit hole fields so derived diagrams can be checked without treating
 the grid as infinite.
+
+All four fields have exactly 65 horizontal columns: `x=78`, width `1690`,
+hole centres `91 + 26 × column_index` for indices `0` through `64`.
+Every student stage retains the prior stage's component bodies and electrical
+contacts at the same coordinates. The right button pair and the signal end
+of its 10 kΩ pull-down occupy separate holes in the same connected strip;
+there is no extra blue jumper across strips above that resistor.
