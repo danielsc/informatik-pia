@@ -33,7 +33,7 @@ def level_to_colour(percent):
 try:
     for level in [10, 50, 90]:
         colour = level_to_colour(level)
-        print("Level:", level, "Colour:", colour)
+        print("Stufe:", level, "Farbe:", colour)
         show_colour(colour)
         sleep_ms(500)
         chase(colour, 100)

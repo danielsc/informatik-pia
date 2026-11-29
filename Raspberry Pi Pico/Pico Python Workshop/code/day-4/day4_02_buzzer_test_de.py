@@ -16,7 +16,7 @@ def beep(frequency_hz, duration_ms):
     buzzer.duty_u16(0)
 
 
-print("Three brief tones. Stop with Ctrl+C.")
+print("Drei kurze Töne. Stoppt mit Ctrl+C.")
 
 try:
     for frequency in [1200, 1600, 2000]:

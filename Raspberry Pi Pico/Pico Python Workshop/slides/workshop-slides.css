@@ -93,6 +93,7 @@ body {
 }
 
 .reveal pre code {
+  display: block;
   max-height: 500px;
   padding: 0.85em 1em;
   line-height: 1.38;

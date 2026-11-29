@@ -5,9 +5,10 @@ in a combined project. Stop the program and disconnect USB before changing
 the circuit. Build each physical circuit from the linked scalable diagram and
 its exact connection table.
 
-Alle Tests gibt es auch mit deutschen Kommentaren als `*_de.py`; ausführbarer
-Code, Bezeichner und Ausgaben bleiben gleich. Each test also has a German-commented
-`*_de.py` version with identical executable code, identifiers and output.
+Alle Tests gibt es auch mit deutschen Kommentaren und Textausgaben als `*_de.py`;
+Programmlogik, Bezeichner und technische Strings bleiben gleich. Each test also
+has a localized `*_de.py` version with German comments and messages; logic,
+identifiers and technical strings remain unchanged.
 
 | Deutsche Datei | English file |
 |---|---|

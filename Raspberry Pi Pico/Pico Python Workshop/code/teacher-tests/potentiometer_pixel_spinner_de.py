@@ -13,9 +13,9 @@ position = 0
 off = (0, 0, 0)
 colour = (0, 20, 10)
 
-print("Turn the knob left or right.")
-print("Centre = stopped; farther from centre = faster.")
-print("Stop with Ctrl+C.")
+print("Dreht den Einstellknopf nach links oder rechts.")
+print("Mitte = angehalten; weiter von der Mitte = schneller.")
+print("Stoppt mit Ctrl+C.")
 
 try:
     while True:
@@ -23,13 +23,13 @@ try:
 
         if value < 28000:
             direction = -1
-            direction_name = "reverse"
+            direction_name = "rückwärts"
         elif value > 38000:
             direction = 1
-            direction_name = "forward"
+            direction_name = "vorwärts"
         else:
             direction = 0
-            direction_name = "stopped"
+            direction_name = "angehalten"
 
         distance_from_centre = abs(value - 32768)
         delay_ms = 400 - distance_from_centre // 100
@@ -45,18 +45,18 @@ try:
         pixels.write()
 
         print(
-            "Value:",
+            "Wert:",
             value,
-            "Direction:",
+            "Richtung:",
             direction_name,
-            "Delay:",
+            "Pause:",
             delay_ms,
             "ms",
         )
 
         sleep_ms(delay_ms)
 except KeyboardInterrupt:
-    print("Stopped")
+    print("Gestoppt")
 finally:
     pixels.fill(off)
     pixels.write()

@@ -20,6 +20,8 @@ Translate language used to teach, guide, or assess:
   describe the workshop;
 - student-visible labels around code and circuit diagrams.
 - Python comments in the German `*_de.py` files and German code snippets.
+- Natural-language Python strings, including printed messages and display labels.
+  Update the matching lesson output, snippets, quiz answers and speaker notes.
 
 Do not surface the workshop's source-curriculum provenance in either language's
 student-facing lessons, slides, navigation, or handouts. In particular, do not
@@ -28,17 +30,18 @@ teacher-facing guides rather than translating it into student material.
 
 Do not translate material whose exact spelling is part of the technical task:
 
-- executable Python and MicroPython code;
+- Python and MicroPython syntax and program logic;
 - filenames and paths;
 - variable, constant, function, class, module, and API names;
-- strings whose exact value students must type or observe;
+- technical strings such as hardware names, dictionary keys and state identifiers;
 - GPIO names, pin names, component identifiers, electrical units, and part
   numbers;
 - command-line commands, keyboard shortcuts, and URLs.
 
-If a code string is ordinary output rather than required syntax, keep it
-unchanged when the German lesson refers to that exact output. Explain its
-meaning in German around the code instead of creating a different program.
+Translate ordinary output strings in the German file and every reference to
+that output in German material. Keep the English file and English references
+unchanged. Strings used as technical keys or state identifiers stay English
+even when printed; explain their meaning around the code.
 
 ## German style
 
@@ -86,15 +89,16 @@ meaning in German around the code instead of creating a different program.
   the same convention in `code/teacher-tests/`.
 - German materials link German files, and English materials link English files.
   Filenames remain literal in download attributes, labels and instructions.
-- Keep executable code and output strings identical between both files and
-  matching code blocks. Translate only comments, not identifiers or TODO numbers.
+- Keep logic, identifiers, technical strings and TODO numbers identical.
+  Comments and natural-language strings follow the material's language.
+  Match each code block and expected output to its language-specific file.
 - Keep comment line counts aligned when teaching activities cite line numbers.
 - Never translate Python keywords such as `if`, `else`, `while`, `for`,
   `return`, `True`, `False`, or `None`.
 
 ## Shared technical material
 
-- `code/` holds both comment-language versions. `diagrams/` and `slides/assets/`
+- `code/` holds both language versions. `diagrams/` and `slides/assets/`
   remain shared across languages.
 - Diagram HTML and connection tables remain shared while they contain the
   canonical electrical design. Language-specific teaching text explains the

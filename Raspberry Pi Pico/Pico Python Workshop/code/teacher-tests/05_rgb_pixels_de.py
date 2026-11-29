@@ -13,13 +13,13 @@ colours = [
 ]
 off = (0, 0, 0)
 
-print("One pixel should move around the eight-pixel module.")
-print("Its colour changes after each lap. Stop with Ctrl+C.")
+print("Ein Pixel sollte über das Modul mit acht Pixeln wandern.")
+print("Seine Farbe wechselt nach jeder Runde. Stoppt mit Ctrl+C.")
 
 try:
     while True:
         for colour in colours:
-            print("Colour:", colour)
+            print("Farbe:", colour)
 
             for index in range(PIXEL_COUNT):
                 pixels.fill(off)
@@ -28,7 +28,7 @@ try:
                 print("Pixel:", index)
                 sleep_ms(200)
 except KeyboardInterrupt:
-    print("Stopped")
+    print("Gestoppt")
 finally:
     pixels.fill(off)
     pixels.write()

@@ -7,7 +7,7 @@ LED_PIN = 15
 button = Pin(BUTTON_PIN, Pin.IN)
 led = Pin(LED_PIN, Pin.OUT)
 
-print("Press the button. Stop with Ctrl+C.")
+print("Drückt den Taster. Stoppt mit Ctrl+C.")
 
 try:
     while True:
@@ -18,8 +18,8 @@ try:
         else:
             led.off()
 
-        print("Pressed:", pressed)
+        print("Gedrückt:", pressed)
         sleep_ms(50)
 finally:
     led.off()
-    print("Stopped")
+    print("Gestoppt")

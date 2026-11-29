@@ -10,21 +10,21 @@ button = Pin(BUTTON_PIN, Pin.IN)
 led = Pin(LED_PIN, Pin.OUT)
 scores = []
 
-print("Reaction-Time Challenge")
-print("Press only after the LED turns on.")
+print("Reaktionszeit-Challenge")
+print("Drückt erst, wenn die LED aufleuchtet.")
 
 try:
     # Führt zuerst diese vorgegebene Messung einer Runde aus.
-    print("\nRelease the button...")
+    print("\nLasst den Taster los...")
     while button.value():
         sleep_ms(10)
 
     wait_ms = randint(1000, 3000)
-    print("Get ready...")
+    print("Macht euch bereit...")
     sleep_ms(wait_ms)
 
     if button.value():
-        print("False start! This round does not count.")
+        print("Fehlstart! Diese Runde zählt nicht.")
     else:
         led.on()
         start_ms = ticks_ms()
@@ -35,13 +35,13 @@ try:
         end_ms = ticks_ms()
         reaction_ms = ticks_diff(end_ms, start_ms)
         led.off()
-        print("Reaction:", reaction_ms, "ms")
+        print("Reaktionszeit:", reaction_ms, "ms")
 
         # TODO 1: ergänzt reaction_ms in scores in diesem gültigen Zweig.
-        # TODO 2: verwendet if/else: unter 350 ms "Quick!" ausgeben,
-        #         sonst "Keep practising!" ausgeben.
+        # TODO 2: verwendet if/else: unter 350 ms "Schnell!" ausgeben,
+        #         sonst "Übt weiter!" ausgeben.
 
-    # TODO 3: wenn eine Runde funktioniert, den Code ab "Release the button..."
+    # TODO 3: wenn eine Runde funktioniert, den Code ab "Lasst den Taster los..."
     #         bis zum Ende des gültigen Zweigs in while len(scores) < ROUNDS: einrücken.
     # TODO 4: nach dieser Schleife scores und min(scores) ausgeben.
 finally:

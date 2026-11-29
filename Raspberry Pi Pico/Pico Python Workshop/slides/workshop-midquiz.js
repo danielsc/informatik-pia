@@ -22,10 +22,13 @@ const workshopMidquizQuestions = [
   },
   {
     prompt: midquizText("Welche Zeile wird bei 70 ausgegeben?", "Which line is printed at 70?"),
-    code: 'percent = 70\nif percent < 20:\n    print("off")\nelif percent <= 70:\n    print("dim")\nelse:\n    print("bright")',
+    code: midquizText(
+      'percent = 70\nif percent < 20:\n    print("aus")\nelif percent <= 70:\n    print("schwach")\nelse:\n    print("hell")',
+      'percent = 70\nif percent < 20:\n    print("off")\nelif percent <= 70:\n    print("dim")\nelse:\n    print("bright")'
+    ),
     answers: [
-      midquizText("off", "off"), midquizText("dim", "dim"),
-      midquizText("bright", "bright")
+      midquizText("aus", "off"), midquizText("schwach", "dim"),
+      midquizText("hell", "bright")
     ],
     correct: 1,
     explanation: midquizText("70 <= 70 ist True. Nur der elif-Block läuft.", "70 <= 70 is True. Only the elif block runs.")
@@ -130,7 +133,7 @@ function startWorkshopMidquiz(deck) {
     const legend = checkpointElement("legend", "", question.prompt[language]);
     legend.tabIndex = -1;
     const pre = checkpointElement("pre", "");
-    pre.append(checkpointElement("code", "", question.code));
+    pre.append(checkpointElement("code", "", typeof question.code === "string" ? question.code : question.code[language]));
     const choices = checkpointElement("div", "midquiz-answers");
     checkpointShuffle(question.answers.map((label, index) => ({ label, index }))).forEach(({ label, index }) => {
       const option = checkpointElement("label", "checkpoint-answer");

@@ -11,13 +11,13 @@ led.freq(PWM_FREQUENCY_HZ)
 try:
     if percent < 20:
         led.duty_u16(0)
-        print("off")
+        print("aus")
     elif percent <= 70:
         led.duty_u16(20000)
-        print("dim")
+        print("schwach")
     else:
         led.duty_u16(65535)
-        print("bright")
+        print("hell")
 
     sleep(3)
 finally:

@@ -100,12 +100,15 @@ git diff --check
   into English in the same change. Do not draft in English and translate into
   German. Preserve matching section/slide order, activities, safety warnings,
   links, code blocks, and speaker notes.
-- Do not translate Python keywords, filenames, paths, identifiers, exact
-  output strings, GPIO/pin names, electrical units, part numbers, commands,
+- Do not translate Python keywords, filenames, paths, identifiers,
+  technical strings (hardware names, dictionary keys, state identifiers),
+  GPIO/pin names, electrical units, part numbers, commands,
   shortcuts, or URLs. Translate code comments into German in the `*_de.py`
-  versions; keep English comments in the matching English files. Keep executable
-  code identical. Both versions live together in `code/`, not in lesson or slide
-  language directories. Diagrams and technical assets remain shared.
+  versions; also translate natural-language strings such as printed messages.
+  Keep English comments and messages in the matching English files. Keep logic
+  and technical strings identical, and synchronize visible output references,
+  snippets and quiz answers. Both versions live together in `code/`, not in
+  lesson or slide language directories. Diagrams and technical assets remain shared.
 - Keep student-facing material age-appropriate and free of curriculum-source
   provenance such as TEALS. Preserve required source and image attribution in
   `SOURCES_AND_IMAGES.md` and teacher-facing documentation.

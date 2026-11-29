@@ -3,19 +3,19 @@ from time import sleep_ms
 
 led = Pin("LED", Pin.OUT)
 
-print("The onboard LED should blink once per second.")
-print("Stop with Ctrl+C.")
+print("Die eingebaute LED sollte einmal pro Sekunde blinken.")
+print("Stoppt mit Ctrl+C.")
 
 try:
     while True:
         led.on()
-        print("LED on")
+        print("LED an")
         sleep_ms(500)
 
         led.off()
-        print("LED off")
+        print("LED aus")
         sleep_ms(500)
 except KeyboardInterrupt:
-    print("Stopped")
+    print("Gestoppt")
 finally:
     led.off()

@@ -72,7 +72,7 @@ Ultraschallzyklen mit 40 kHz (ungefähr 200 Mikrosekunden). Sein
 high. `time_pulse_us(echo, 1, timeout)` wartet auf high und misst bis low;
 die Wartezeit vor dem high-Pegel wird nicht mitgemessen.
 
-Bei „No echo“ stoppt und trennt USB: VCC muss mit VBUS/5 V verbunden sein,
+Bei „Kein Echo“ stoppt und trennt USB: VCC muss mit VBUS/5 V verbunden sein,
 Trig mit GP19 und Echo **über den Teiler** mit GP18, nicht umgekehrt.
 Verbindet alle Massepunkte. Testet einen flachen Gegenstand in 20–50 cm
 Abstand. Eine rote Schiene führt nicht automatisch 5 V: Verfolgt ihre Versorgung.
@@ -104,7 +104,7 @@ Messung“, nicht die Zahl null.
 distance = measure_distance_cm()
 
 if distance is None:
-    print("No echo")
+    print("Kein Echo")
 else:
     print(distance)
 ```

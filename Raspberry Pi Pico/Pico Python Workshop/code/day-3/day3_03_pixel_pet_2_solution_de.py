@@ -55,7 +55,7 @@ try:
     while True:
         energy = read_energy_percent()
         state = choose_state(energy)
-        print("Energy:", energy, "State:", state)
+        print("Energie:", energy, "Zustand:", state)
 
         if state == "sleepy":
             show_sleepy()

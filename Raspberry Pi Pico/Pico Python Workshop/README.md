@@ -11,12 +11,14 @@ Workshop materials are available in English and German.
 
 Deutsch ist die führende Sprache. Inhalte werden anhand der Nutzeranweisungen
 zuerst auf Deutsch erstellt und dann ins Englische übersetzt. Python-Dateien
-haben deutsche (`*_de.py`) und englische Kommentare; ausführbarer Code und
-Bezeichner sind identisch. Schaltbilder und technische Assets bleiben gemeinsam.
+haben deutsche (`*_de.py`) und englische Kommentare und Textausgaben;
+Programmlogik, Bezeichner und technische Strings sind identisch. Schaltbilder
+und technische Assets bleiben gemeinsam.
 
 German is the leading language: create content in German first, based on the
 user's instructions, then translate it into English. Python files have German
-(`*_de.py`) and English comments, with identical executable code and identifiers.
+(`*_de.py`) and English comments and messages, with matching logic, identifiers
+and technical strings.
 Diagrams and technical assets remain shared. See
 [`TRANSLATION_PRINCIPLES.md`](TRANSLATION_PRINCIPLES.md) for the complete
 maintenance rules.

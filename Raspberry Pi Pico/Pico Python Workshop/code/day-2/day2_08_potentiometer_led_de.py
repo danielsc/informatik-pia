@@ -8,7 +8,7 @@ knob = ADC(POTENTIOMETER_PIN)
 led = PWM(Pin(LED_PIN))
 led.freq(1000)
 
-print("Turn the knob. Stop with Ctrl+C.")
+print("Dreht den Einstellknopf. Stoppt mit Ctrl+C.")
 
 try:
     while True:
@@ -17,9 +17,9 @@ try:
         percent = int(fraction * 100)
 
         led.duty_u16(raw_value)
-        print("Raw:", raw_value, "Brightness:", percent, "%")
+        print("Rohwert:", raw_value, "Helligkeit:", percent, "%")
         sleep_ms(100)
 finally:
     led.duty_u16(0)
     led.deinit()
-    print("Stopped")
+    print("Gestoppt")

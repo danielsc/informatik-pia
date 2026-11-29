@@ -1,5 +1,5 @@
 def cheer():
-    print("Go, Pico!")
+    print("Los, Pico!")
 
 
 cheer()
@@ -9,7 +9,7 @@ GREEN = (0, 30, 0)
 
 
 def show_colour(colour):
-    print("Colour:", colour)
+    print("Farbe:", colour)
 
 
 show_colour(GREEN)
@@ -35,5 +35,5 @@ for index in range(8):
     print(index)
 
 for lap in range(2):
-    for colour in ["red", "green"]:
+    for colour in ["rot", "grün"]:
         print(lap, colour)

@@ -56,7 +56,7 @@ try:
     while True:
         distance = measure_distance_cm()
         zone = classify_distance(distance)
-        print("Distance:", distance, "Zone:", zone)
+        print("Abstand:", distance, "Zustand:", zone)
         show_zone(zone, distance)
         sound_zone(zone)
 finally:

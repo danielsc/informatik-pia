@@ -1,5 +1,5 @@
 ready = True
 if ready:
-    print("Ready!")
-    print("Go!")
-print("Finished")
+    print("Bereit!")
+    print("Los!")
+print("Fertig")

@@ -12,32 +12,32 @@ BLUE = (0, 0, 30)
 AMBER = (20, 10, 0)
 OFF = (0, 0, 0)
 
-print("Showing red, green, blue, amber, and off.")
+print("Zeige Rot, Grün, Blau, Bernstein und Aus.")
 
 try:
     pixels.fill(RED)
     pixels.write()
-    print("Colour:", RED)
+    print("Farbe:", RED)
     sleep(1)
 
     pixels.fill(GREEN)
     pixels.write()
-    print("Colour:", GREEN)
+    print("Farbe:", GREEN)
     sleep(1)
 
     pixels.fill(BLUE)
     pixels.write()
-    print("Colour:", BLUE)
+    print("Farbe:", BLUE)
     sleep(1)
 
     pixels.fill(AMBER)
     pixels.write()
-    print("Colour:", AMBER)
+    print("Farbe:", AMBER)
     sleep(1)
 
     pixels.fill(OFF)
     pixels.write()
-    print("Colour:", OFF)
+    print("Farbe:", OFF)
     sleep(1)
 finally:
     pixels.fill(OFF)

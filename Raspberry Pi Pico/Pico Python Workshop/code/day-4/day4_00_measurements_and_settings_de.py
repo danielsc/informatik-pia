@@ -1,6 +1,6 @@
 for distance in [40, None]:
     if distance is None:
-        print("No echo")
+        print("Kein Echo")
     else:
         print(distance)
 

@@ -24,7 +24,7 @@ def measure_distance_cm():
     return pulse_us * SPEED_OF_SOUND_CM_PER_US / 2
 
 
-print("Distance sensor ready. Stop with Ctrl+C.")
+print("Abstandssensor bereit. Stoppt mit Ctrl+C.")
 sleep_ms(1000)
 
 try:
@@ -32,9 +32,9 @@ try:
         distance = measure_distance_cm()
 
         if distance is None:
-            print("No echo")
+            print("Kein Echo")
         else:
-            print("Distance:", round(distance, 1), "cm")
+            print("Abstand:", round(distance, 1), "cm")
 
         sleep_ms(300)
 finally:

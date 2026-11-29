@@ -113,12 +113,12 @@ def sound_zone(zone):
 
 def print_status(distance_cm, zone):
     if distance_cm is None:
-        print("Distance: invalid | Zone:", zone)
+        print("Abstand: ungültig | Zustand:", zone)
     else:
-        print("Distance:", round(distance_cm, 1), "cm | Zone:", zone)
+        print("Abstand:", round(distance_cm, 1), "cm | Zustand:", zone)
 
 
-print("Parking assistant ready. Stop with Ctrl+C.")
+print("Parkassistent bereit. Stoppt mit Ctrl+C.")
 sleep_ms(1000)
 
 try:

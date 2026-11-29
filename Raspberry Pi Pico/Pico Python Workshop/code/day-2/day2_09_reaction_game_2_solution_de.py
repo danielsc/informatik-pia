@@ -10,21 +10,21 @@ button = Pin(BUTTON_PIN, Pin.IN)
 led = Pin(LED_PIN, Pin.OUT)
 scores = []
 
-print("Reaction-Time Challenge")
-print("Press only after the LED turns on.")
+print("Reaktionszeit-Challenge")
+print("Drückt erst, wenn die LED aufleuchtet.")
 
 try:
     while len(scores) < ROUNDS:
-        print("\nRelease the button...")
+        print("\nLasst den Taster los...")
         while button.value():
             sleep_ms(10)
 
         wait_ms = randint(1000, 3000)
-        print("Get ready...")
+        print("Macht euch bereit...")
         sleep_ms(wait_ms)
 
         if button.value():
-            print("False start! This round does not count.")
+            print("Fehlstart! Diese Runde zählt nicht.")
         else:
             led.on()
             start_ms = ticks_ms()
@@ -37,16 +37,16 @@ try:
             scores.append(reaction_ms)
 
             if reaction_ms < 350:
-                message = "Quick!"
+                message = "Schnell!"
             else:
-                message = "Keep practising!"
+                message = "Übt weiter!"
 
-            print("Reaction:", reaction_ms, "ms -", message)
+            print("Reaktionszeit:", reaction_ms, "ms -", message)
 
         while button.value():
             sleep_ms(10)
 
-    print("\nScores:", scores)
-    print("Fastest:", min(scores), "ms")
+    print("\nErgebnisse:", scores)
+    print("Bestzeit:", min(scores), "ms")
 finally:
     led.off()

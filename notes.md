@@ -4,9 +4,12 @@ Umsetzungsstand auf `workshop-german-first-notes`:
 
 - [x] Deutsch ist die führende Sprache: deutsche Inhalte zuerst erstellen und
   abschließen, danach ins Englische übersetzen; Agent-Anweisungen aktualisieren.
-- [x] Alle Python-Dateien in zwei Versionen anbieten: deutsche Kommentare in
-  `*_de.py`, englische Kommentare in der bisherigen Datei; gleiche Programmlogik,
-  Bezeichner, Ausgaben und Zeilenzahl. Downloads passend zur Unterrichtssprache.
+- [x] Alle Python-Dateien in zwei Versionen anbieten: deutsche Kommentare und
+  natürlichsprachliche Strings in `*_de.py`, englische Texte in der bisherigen
+  Datei; gleiche Programmlogik, Bezeichner, technische Strings und Zeilenzahl.
+  Downloads, erwartete Ausgaben und Quizantworten passend zur Unterrichtssprache.
+- [x] Zwischentest: Code als Block darstellen, damit nicht nur die erste Zeile
+  den linken Innenabstand erhält; echte Python-Einrückungen erhalten.
 - [x] Tag 2: Textänderungen der ursprünglichen Folien 3–18, 21–23 und 30–33;
   neue `if`-/Einrückungsfolie vor der Verzweigung; ADC/PWM und Helligkeitsübung
   tauschen; beide Taster-Warteschleifen mit 10 ms Pause.

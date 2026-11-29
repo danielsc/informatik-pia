@@ -192,15 +192,15 @@ print(pressed or ready)
           <pre><code class="language-python" data-trim>
 ready = True
 if ready:
-    print("Ready!")
-    print("Go!")
-print("Finished")
+    print("Bereit!")
+    print("Los!")
+print("Fertig")
           </code></pre>
           <div class="card"><h3>Bedingung, Doppelpunkt, Einrückung</h3><p><code>if ready:</code> bedeutet: Wenn <code>ready</code> wahr ist, dann führt Python den eingerückten Block aus.</p><p>Die vier Leerzeichen gehören dazu. Ohne Einrückung steht eine Anweisung außerhalb des Blocks. Python braucht kein Wort <code>then</code>.</p></div>
         </div>
         <div class="callout"><p><strong>Aufgabe:</strong> Sagt die Ausgabe voraus und startet die Datei. Ändert <code>ready</code> zu <code>False</code>. Welche Zeile wird trotzdem ausgegeben?</p></div>
         <p class="tiny"><a href="../../code/day-2/day2_02_if_basics_de.py" download="day2_02_if_basics_de.py"><code>day2_02_if_basics_de.py</code></a></p>
-        <aside class="notes">Erst die allgemeine Wenn-dann-Idee erklären, danach elif und else auf der nächsten Folie. True gibt Ready!, Go!, Finished aus; False nur Finished. Beide print-Zeilen im Block gleich weit einrücken. Kein then-Schlüsselwort ergänzen.</aside>
+        <aside class="notes">Erst die allgemeine Wenn-dann-Idee erklären, danach elif und else auf der nächsten Folie. True gibt Bereit!, Los!, Fertig aus; False nur Fertig. Beide print-Zeilen im Block gleich weit einrücken. Kein then-Schlüsselwort ergänzen.</aside>
       </section>
 
       <section>
@@ -210,11 +210,11 @@ print("Finished")
         <pre><code class="language-python" data-trim>
 percent = 45
 if percent &lt; 20:
-    print(&quot;off&quot;)
+    print("aus")
 elif percent &lt;= 70:
-    print(&quot;dim&quot;)
+    print("schwach")
 else:
-    print(&quot;bright&quot;)
+    print("hell")
         </code></pre><div class="callout"><p>Die Bedingung nach <code>if</code> wird zuerst geprüft. Ist diese nicht <code>True</code>, wird <code>elif</code> geprüft. Ist diese auch nicht <code>True</code>, werden die Anweisungen nach <code>else</code> ausgeführt.</p></div><p class="tiny"><a href="../../code/day-2/day2_02_boolean_decisions_de.py" download="day2_02_boolean_decisions_de.py"><code>day2_02_boolean_decisions_de.py</code></a></p>
         <aside class="notes">Mit Ausgaben beginnen, damit keine Hardware vorausgesetzt wird. Auch genau 20 und 70 testen; dieselben Zweige steuern später die PWM-Helligkeit.</aside>
       </section>
@@ -261,7 +261,7 @@ remaining = 3
 while remaining &gt; 0:
     print(remaining)
     remaining = remaining - 1
-print(&quot;Finished&quot;)
+print("Fertig")
         </code></pre></div><div class="card"><p>Wie <code>if</code> prüft <code>while</code> eine Boolean-Bedingung. Anders als <code>if</code> prüft es nach jeder Wiederholung erneut. Hier ändert sich <code>remaining</code>, bis <code>remaining &gt; 0</code> falsch ist.</p><p>Übrigens: <code>while True</code> wird nie falsch (Endlosschleife!). Hier müsst ihr zum Abbrechen des Programms Stop oder <code>Ctrl+C</code> verwenden.</p></div></div>
         <div class="callout"><p><strong>Aufgabe:</strong> Sagt den Ablauf voraus. Lasst das Programm laufen und prüft eure Vorhersage. Ändert 3 in 5. Wie verändert sich die Ausgabe?</p></div>
         <p class="tiny"><a href="../../code/day-2/day2_04_while_conditions_de.py" download="day2_04_while_conditions_de.py"><code>day2_04_while_conditions_de.py</code></a></p>
@@ -380,7 +380,7 @@ else:
             <h3>Das solltet ihr beobachten</h3>
             <ol>
               <li>Taster losgelassen: LED aus.</li>
-              <li>Gedrückt halten: LED an, Shell-Ausgabe <code>Pressed: 1</code>. Losgelassen: <code>Pressed: 0</code>.</li>
+              <li>Gedrückt halten: LED an, Shell-Ausgabe <code>Gedrückt: 1</code>. Losgelassen: <code>Gedrückt: 0</code>.</li>
               <li>Stop oder <code>Ctrl+C</code> drücken: Die LED geht aus.</li>
             </ol>
           </div>
@@ -410,7 +410,7 @@ while button.value():
 while not button.value():
     sleep_ms(10)
         </code></pre><p>Wiederholt, solange losgelassen. Endet beim Druck.</p></div></div>
-        <div class="callout"><p><strong>Aufgaben:</strong> Ladet den Tastertest erneut herunter. Ersetzt nur den Inhalt von <code>try:</code> (Zeilen 13–22) durch die linke Warteschleife und danach <code>print("Finished waiting")</code>.</p><p>Behaltet Importe (1–2), Einrichtung (4–10) und <code>finally</code>. Wiederholt den Versuch mit der rechten Schleife. Wie verhalten sich beide Programme beim Drücken und Loslassen?</p></div>
+        <div class="callout"><p><strong>Aufgaben:</strong> Ladet den Tastertest erneut herunter. Ersetzt nur den Inhalt von <code>try:</code> (Zeilen 13–22) durch die linke Warteschleife und danach <code>print("Warten beendet")</code>.</p><p>Behaltet Importe (1–2), Einrichtung (4–10) und <code>finally</code>. Wiederholt den Versuch mit der rechten Schleife. Wie verhalten sich beide Programme beim Drücken und Loslassen?</p></div>
         <p class="tiny"><a href="../../code/day-2/day2_07_button_decisions_de.py" download="day2_07_button_decisions_de.py"><code>day2_07_button_decisions_de.py</code></a></p>
         <aside class="notes">Dies wendet die bereits erklärte Boolean-Bedingung von while an; keine neue Schleifeneinführung. print steht nach, nicht in der Schleife. Den funktionierenden Test getrennt für die Fehlersuche behalten. Stop/Ctrl+C bleibt beim Warten möglich.</aside>
       </section>
@@ -534,7 +534,7 @@ else:
         <p class="eyebrow">Euer Tagesprojekt</p>
         <h2>Baut ein Reaktionsspiel mit drei Runden</h2>
         <p class="activity">In Thonny ausprobieren · Die nächsten Folien begleiten jeden Schritt</p>
-        <p><a href="../../code/day-2/day2_09_reaction_game_1_starter_de.py" download="day2_09_reaction_game_1_starter_de.py"><code>day2_09_reaction_game_1_starter_de.py</code></a></p><div class="grid-2"><div class="card"><h3>Das soll es können</h3><p>Taster loslassen, 1–3 Sekunden warten, dann beim Aufleuchten drücken. Drei gültige Zeiten in Millisekunden sammeln. Jede Zeit und die Bestzeit ausgeben.</p></div><div class="card"><h3>Klein anfangen</h3><p>Der Starter misst bereits eine Runde und schaltet die LED sicher aus. Testet das zuerst. Ergänzt dann Speicherung in einer Liste, Ergebnisentscheidung und drei Runden.</p></div></div><div class="callout"><p>Am Ende der Zufallswartezeit noch gedrückt: Fehlstart, kein Ergebnis. Unter 350 ms: <code>Quick!</code>; sonst: <code>Keep practising!</code>. GP13/GP15 und den unbenutzten GP26-Drehknopf verbunden lassen.</p></div>
+        <p><a href="../../code/day-2/day2_09_reaction_game_1_starter_de.py" download="day2_09_reaction_game_1_starter_de.py"><code>day2_09_reaction_game_1_starter_de.py</code></a></p><div class="grid-2"><div class="card"><h3>Das soll es können</h3><p>Taster loslassen, 1–3 Sekunden warten, dann beim Aufleuchten drücken. Drei gültige Zeiten in Millisekunden sammeln. Jede Zeit und die Bestzeit ausgeben.</p></div><div class="card"><h3>Klein anfangen</h3><p>Der Starter misst bereits eine Runde und schaltet die LED sicher aus. Testet das zuerst. Ergänzt dann Speicherung in einer Liste, Ergebnisentscheidung und drei Runden.</p></div></div><div class="callout"><p>Am Ende der Zufallswartezeit noch gedrückt: Fehlstart, kein Ergebnis. Unter 350 ms: <code>Schnell!</code>; sonst: <code>Übt weiter!</code>. GP13/GP15 und den unbenutzten GP26-Drehknopf verbunden lassen.</p></div>
         <aside class="notes">Die folgenden Folien sind Hilfen für selbstständige Arbeit, keine neue Lehrkraft-Einführung. Die Grundversion prüft nach der Wartezeit einmal auf einen gehaltenen Taster; ein zuvor losgelassener Druck wird nicht erkannt. Die Erweiterung prüft laufend.</aside>
       </section>
 
@@ -548,7 +548,7 @@ while button.value():
 wait_ms = randint(1000, 3000)
 sleep_ms(wait_ms)
         </code></pre>
-        <div class="callout"><p><strong>Programmablauf:</strong> Haltet den Taster gedrückt und startet das Programm in Thonny. Die Schleife wartet auf das Loslassen. Dann wählt das Programm eine Zufallswartezeit und druckt <code>Get ready...</code>. Nach der Wartezeit geht die LED an; der nächste Druck beendet die Zeitmessung. Die Reaktionszeit wird ausgegeben und die LED ausgeschaltet.</p><p><strong>Aufgabe:</strong> Testet einen korrekten Druck und einen Frühstart. Findet die passenden Zeilen im Starter und kommentiert ihre Aufgaben mit <code>#</code>.</p></div>
+        <div class="callout"><p><strong>Programmablauf:</strong> Haltet den Taster gedrückt und startet das Programm in Thonny. Die Schleife wartet auf das Loslassen. Dann wählt das Programm eine Zufallswartezeit und druckt <code>Macht euch bereit...</code>. Nach der Wartezeit geht die LED an; der nächste Druck beendet die Zeitmessung. Die Reaktionszeit wird ausgegeben und die LED ausgeschaltet.</p><p><strong>Aufgabe:</strong> Testet einen korrekten Druck und einen Frühstart. Findet die passenden Zeilen im Starter und kommentiert ihre Aufgaben mit <code>#</code>.</p></div>
         <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter_de.py" download="day2_09_reaction_game_1_starter_de.py"><code>day2_09_reaction_game_1_starter_de.py</code></a></p>
         <aside class="notes">Dieser Schritt bietet einen ausführbaren Einstieg, keinen leeren pass-Block. Teams erklären Boolean-Bedingung und Zufallswartezeit mit den Beispielen vom Tagesanfang.</aside>
       </section>
@@ -574,9 +574,9 @@ scores.append(reaction_ms)
         <p class="activity">In Thonny ausprobieren · TODO 2 im gültigen Zweig ergänzen</p>
         <pre><code class="language-python" data-trim>
 if reaction_ms &lt; 350:
-    print(&quot;Quick!&quot;)
+    print("Schnell!")
 else:
-    print(&quot;Keep practising!&quot;)
+    print("Übt weiter!")
         </code></pre><div class="callout"><p>Nutzt Vergleich und <code>if</code>/<code>else</code>-Bedingung vom Tagesanfang.</p><p><strong>Aufgaben:</strong> Was geschieht bei 349, 350 und 351 ms? Besprecht die Werte im Team. Fügt die dargestellte Bedingung passend in euer Programm ein und testet den Ablauf. Fühlt sich die Grenze von 350 ms zu schnell oder zu langsam an? Passt sie entsprechend an!</p></div>
         <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter_de.py" download="day2_09_reaction_game_1_starter_de.py"><code>day2_09_reaction_game_1_starter_de.py</code></a></p><aside class="notes">Bei genau 350 läuft der else-Zweig. Die gemessene Zeit im fertigen Spiel nicht durch einen festen Wert ersetzen. Das Boolean-Beispiel mit festen Werten bleibt bei Bedarf verfügbar.</aside>
       </section>
@@ -589,8 +589,8 @@ else:
 try:
     while len(scores) &lt; ROUNDS:
         pass
-    print(&quot;Scores:&quot;, scores)
-    print(&quot;Fastest:&quot;, min(scores), &quot;ms&quot;)
+    print("Ergebnisse:", scores)
+    print("Bestzeit:", min(scores), "ms")
 finally:
     led.off()
         </code></pre></div><div class="callout"><p>Bisher läuft euer Programm über eine Runde. Nun soll es drei gültige Runden messen und die Liste <code>scores</code> sowie die Bestzeit anzeigen.</p><p><strong>Aufgabe:</strong> Fügt die neue <code>while</code>-Zeile und die beiden Schlussausgaben um euren bisherigen Code zwischen <code>try</code> und <code>finally</code> ein. Ersetzt <code>pass</code> durch eure Runde und rückt sie eine Ebene weiter ein. <code>scores = []</code> bleibt vor der Schleife.</p></div></div>
@@ -606,8 +606,8 @@ finally:
             <h3>Euer Programm sollte zeigen</h3>
             <ol>
               <li>Die LED wartet und schaltet sich dann ein.</li>
-              <li>Ein Druck nach dem Licht erzeugt eine ganzzahlige Reaktionszeit. Ein früher Druck gibt <code>False start!</code> aus und speichert kein Ergebnis.</li>
-              <li>Jede Runde gibt <code>Quick!</code> oder <code>Keep practising!</code> aus.</li>
+              <li>Ein Druck nach dem Licht erzeugt eine ganzzahlige Reaktionszeit. Ein früher Druck gibt <code>Fehlstart!</code> aus und speichert kein Ergebnis.</li>
+              <li>Jede Runde gibt <code>Schnell!</code> oder <code>Übt weiter!</code> aus.</li>
               <li>Nach drei Runden gibt die Shell die Liste und mit <code>min(scores)</code> das schnellste Ergebnis aus.</li>
             </ol>
           </div>

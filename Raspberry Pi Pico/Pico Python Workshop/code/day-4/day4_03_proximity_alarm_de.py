@@ -66,7 +66,7 @@ def alert_once(zone):
     sleep_ms(config["pause_ms"])
 
 
-print("Proximity alarm ready. Stop with Ctrl+C.")
+print("Näherungsalarm bereit. Stoppt mit Ctrl+C.")
 sleep_ms(1000)
 
 try:
@@ -75,9 +75,9 @@ try:
         zone = classify_distance(distance)
 
         if distance is None:
-            print("Distance: invalid | Zone:", zone)
+            print("Abstand: ungültig | Zustand:", zone)
         else:
-            print("Distance:", round(distance, 1), "cm | Zone:", zone)
+            print("Abstand:", round(distance, 1), "cm | Zustand:", zone)
 
         alert_once(zone)
 finally:

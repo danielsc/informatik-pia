@@ -24,7 +24,7 @@ Fehlt die Dateiansicht, wählt **Ansicht → Dateien**.
 Gebt in Thonnys Shell jeweils eine Zeile ein:
 
 ```python
-print("Hello, Pico!")
+print("Hallo, Pico!")
 2 + 3
 ```
 
@@ -40,7 +40,7 @@ Nachdem ihr diese Typen besprochen habt, fragt ihr Python mit `type(...)`,
 welchen Typ ein Wert hat:
 
 ```python
-type("hello")
+type("hallo")
 type(42)
 type(0.5)
 ```
@@ -49,8 +49,8 @@ Erzeugt absichtlich drei Fehler. Lest jeweils die letzte Zeile der
 Fehlermeldung:
 
 ```python
-print("missing quote)
-pritn("misspelled name")
+print("fehlendes Anführungszeichen)
+pritn("falsch geschriebener Name")
 10 / 0
 ```
 
@@ -73,10 +73,10 @@ gespeichert sind. Python führt sie von oben nach unten aus. Klickt erneut auf
 den grünen Play-Button, um die ganze Abfolge zu wiederholen:
 
 ```python
-print("Three...")
-print("Two...")
-print("One...")
-print("Hello, physical world!")
+print("Drei...")
+print("Zwei...")
+print("Eins...")
+print("Hallo, physische Welt!")
 ```
 
 Ersetzt nun den Inhalt derselben Datei durch das folgende Beispiel, um Pausen
@@ -86,11 +86,11 @@ einzubauen. Sagt die Reihenfolge der Meldungen und die Pausen voraus, wählt
 ```python
 from time import sleep
 
-print("Three...")
+print("Drei...")
 sleep(1)
-print("Two...")
+print("Zwei...")
 sleep(1)
-print("One...")
+print("Eins...")
 ```
 
 Mit `import` nutzen wir fertige Werkzeuge. Python bündelt diese in **Modulen**.
@@ -130,17 +130,17 @@ from time import sleep
 led = Pin("LED", Pin.OUT)
 
 try:
-    print("Three...")
+    print("Drei...")
     led.on()
     sleep(1)
 
-    print("Two...")
+    print("Zwei...")
     led.off()
     sleep(1)
 
-    print("One...")
+    print("Eins...")
     led.on()
-    print("Hello, physical world!")
+    print("Hallo, physische Welt!")
     sleep(1)
 finally:
     led.off()
@@ -160,11 +160,11 @@ später verwenden, und ihr könnt derselben Variable einen neuen Wert geben.
 Ein kurzes Beispiel weist einen Wert zu und verwendet dann die Variable:
 
 ```python
-message = "Team Comet"
+message = "Team Komet"
 print(message)
 ```
 
-Die Shell zeigt `Team Comet`, nicht das Wort `message`: `print(message)` nutzt
+Die Shell zeigt `Team Komet`, nicht das Wort `message`: `print(message)` nutzt
 den Wert der Variable.
 
 Führt [`code/day-1/day1_02_variable_blink_de.py`](../../code/day-1/day1_02_variable_blink_de.py)
@@ -173,7 +173,7 @@ aus.
 Ändert nur diese Werte:
 
 ```python
-message = "Team Comet"
+message = "Team Komet"
 on_time = 0.15
 off_time = 0.35
 ```

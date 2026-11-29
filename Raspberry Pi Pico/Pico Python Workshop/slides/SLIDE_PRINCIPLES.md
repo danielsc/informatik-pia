@@ -2,8 +2,9 @@
 
 These slide rules apply in every language. See
 [`../TRANSLATION_PRINCIPLES.md`](../TRANSLATION_PRINCIPLES.md) for the
-German-first authoring workflow. Executable code and identifiers match in both
-languages; comments and Python downloads follow the language of the material.
+German-first authoring workflow. Logic, identifiers and technical strings match
+in both languages; comments, natural-language output and Python downloads follow
+the language of the material.
 
 These rules apply to every teacher-presented Reveal.js deck in this folder.
 The slides provide the explicit teaching and guided practice. The daily

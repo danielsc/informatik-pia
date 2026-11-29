@@ -2,19 +2,21 @@
 
 ## Sprachversionen
 
-Deutsche Materialien verlinken Python-Dateien mit deutschen Kommentaren
-(`*_de.py`). Die passenden englischen Dateien stehen im selben Ordner ohne
-diesen Zusatz. Ausführbarer Code, Bezeichner und Ausgaben sind identisch.
+Deutsche Materialien verlinken Python-Dateien mit deutschen Kommentaren und
+Textausgaben (`*_de.py`). Die passenden englischen Dateien stehen im selben Ordner
+ohne diesen Zusatz. Programmlogik, Bezeichner und technische Strings sind identisch;
+natürlichsprachliche Strings werden übersetzt.
 Auch Dateien ohne Kommentare haben beide Download-Versionen, damit die
 Dateiauswahl im Unterricht einheitlich bleibt.
 
 ## Language versions
 
 The [German](../workshop/de/) materials link `*_de.py` files with German
-comments. The matching files without that suffix have English comments and
-are linked from the [English](../workshop/en/) materials. Executable code,
-identifiers and output strings are identical. Files without comments also
-have both download versions for a consistent classroom workflow.
+comments and messages. The matching files without that suffix have English
+comments and messages and are linked from the [English](../workshop/en/)
+materials. Logic, identifiers and technical strings match; natural-language
+strings are translated. Files without comments also have both download versions
+for a consistent classroom workflow.
 
 Filenames start with the day and a zero-padded activity number, for example
 `day2_01_values_casting.py`. All downloads can share the computer's Downloads

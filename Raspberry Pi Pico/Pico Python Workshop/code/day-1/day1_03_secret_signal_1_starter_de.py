@@ -3,12 +3,12 @@ from time import sleep
 
 led = Pin("LED", Pin.OUT)
 
-team_name = "CHANGE ME"
+team_name = "ÄNDERT MICH"
 short_flash = 0.2
 long_flash = 0.6
 group_pause = 0.4
 
-print("Sending signal from", team_name)
+print("Sende Signal von", team_name)
 
 # Erste Gruppe: drei kurze Lichtsignale
 led.on()
@@ -24,4 +24,4 @@ sleep(group_pause)
 # Verwendet long_flash für ein langes Lichtsignal.
 
 led.off()
-print("Signal complete")
+print("Signal beendet")

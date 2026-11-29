@@ -5,19 +5,19 @@ LED_PIN = 15
 
 led = Pin(LED_PIN, Pin.OUT)
 
-print("The external LED on GP15 should blink once per second.")
-print("Stop with Ctrl+C.")
+print("Die externe LED an GP15 sollte einmal pro Sekunde blinken.")
+print("Stoppt mit Ctrl+C.")
 
 try:
     while True:
         led.on()
-        print("LED on")
+        print("LED an")
         sleep_ms(500)
 
         led.off()
-        print("LED off")
+        print("LED aus")
         sleep_ms(500)
 except KeyboardInterrupt:
-    print("Stopped")
+    print("Gestoppt")
 finally:
     led.off()

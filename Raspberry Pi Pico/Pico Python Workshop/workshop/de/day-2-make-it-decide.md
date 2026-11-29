@@ -49,7 +49,7 @@ Ladet vor den Verzweigungen
 die vier Leerzeichen vor jeder Anweisung markieren den bedingten Block;
 Python verwendet kein `then`. Sagt die Ausgabe für `ready = True` voraus,
 testet sie und ändert den Wert zu `False`. Die nicht eingerückte Ausgabe
-`print("Finished")` läuft in beiden Fällen.
+`print("Fertig")` läuft in beiden Fällen.
 
 `if` prüft eine Bedingung, `elif` bei Bedarf eine weitere, und `else` übernimmt
 den übrigen Fall. Nur der erste passende Zweig läuft:
@@ -57,11 +57,11 @@ den übrigen Fall. Nur der erste passende Zweig läuft:
 ```python
 percent = 45
 if percent < 20:
-    print("off")
+    print("aus")
 elif percent <= 70:
-    print("dim")
+    print("schwach")
 else:
-    print("bright")
+    print("hell")
 ```
 
 Testet 10, 45 und 92, dann genau 20 und 70. Einrückung gruppiert die
@@ -88,7 +88,7 @@ remaining = 3
 while remaining > 0:
     print(remaining)
     remaining = remaining - 1
-print("Finished")
+print("Fertig")
 ```
 
 Wie `if` prüft `while` eine Boolean-Bedingung. Anders als `if` prüft es nach
@@ -184,7 +184,7 @@ Durchgangsprüfmodus:
 3. Der A-zu-B-Test sollte nur bei gedrücktem Taster piepen.
 
 Wenn ihr den Taster in denselben Löchern um 90 Grad dreht, kann die Eingabe
-dauerhaft gedrückt wirken. Falls das Programm immer `Pressed: 1` ausgibt,
+dauerhaft gedrückt wirken. Falls das Programm immer `Gedrückt: 1` ausgibt,
 trennt USB und prüft die Ausrichtung, bevor ihr den Code ändert.
 
 Führt
@@ -229,7 +229,7 @@ pressed or time_is_up
 Ladet eine getrennte Kopie des Tastertests herunter. Importe, Einrichtung und
 `finally` behalten; nur den Inhalt von `try` durch eine der folgenden
 Schleifen ersetzen. Danach außerhalb der Schleife
-`print("Finished waiting")` ergänzen. Starten, Tasterzustand ändern und
+`print("Warten beendet")` ergänzen. Starten, Tasterzustand ändern und
 anschließend die andere Schleife vergleichen. Originaltest für Fehlersuche behalten.
 
 ```python
@@ -317,11 +317,11 @@ ersten Zweig aus, dessen Bedingung wahr ist:
 
 ```python
 if points >= 10:
-    print("gold")
+    print("Gold")
 elif points >= 5:
-    print("silver")
+    print("Silber")
 else:
-    print("bronze")
+    print("Bronze")
 ```
 
 ### Schwellenwert-Challenge
@@ -360,7 +360,7 @@ Schritte im vorgegebenen Code, erklärt ihre Reihenfolge und ergänzt mit `#`
 Kommentare zu den Aufgaben der jeweiligen Zeilen:
 
 - warten, bis der Taster losgelassen ist;
-- eine zufällige Wartezeit festlegen, `Get ready...` ausgeben und warten;
+- eine zufällige Wartezeit festlegen, `Macht euch bereit...` ausgeben und warten;
 - danach den Taster prüfen; ist er noch gedrückt, einen Fehlstart ohne Ergebnis melden;
 - die LED einschalten und die Startzeit speichern;
 - warten, solange der Taster losgelassen ist;
@@ -407,8 +407,8 @@ einer korrekten Messung?
 
 Schreibt eure eigene `if`/`else`-Anweisung:
 
-- unter 350 ms wird `Quick!` ausgegeben;
-- ab 350 ms wird `Keep practising!` ausgegeben.
+- unter 350 ms wird `Schnell!` ausgegeben;
+- ab 350 ms wird `Übt weiter!` ausgegeben.
 
 Besprecht zuerst 349, 350 und 351 ms im Team. Fügt die Entscheidung passend
 im gültigen Zweig ein und testet. Fühlt sich 350 ms zu schnell oder zu langsam

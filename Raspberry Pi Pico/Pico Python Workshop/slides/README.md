@@ -142,10 +142,11 @@ Die Lehrkraft-Codes stehen in den oben verlinkten Leitfäden.
 
 ## Program downloads · Programme herunterladen
 
-Deutsche Folien verlinken `*_de.py` mit deutschen Kommentaren; englische Folien
-die passende Datei ohne diesen Zusatz. Ausführbarer Code, Bezeichner und
-Ausgaben bleiben identisch. English decks link English-commented files;
-German decks link the matching `*_de.py` downloads.
+Deutsche Folien verlinken `*_de.py` mit deutschen Kommentaren und Textausgaben;
+englische Folien die passende Datei ohne diesen Zusatz. Programmlogik,
+Bezeichner und technische Strings bleiben identisch. English decks link files
+with English comments and messages; German decks link the matching localized
+`*_de.py` downloads. Snippets, expected output and quiz answers follow the same language.
 
 Every program used in the decks has a direct filename download link at its
 activity, including starters and the component tests reused on Day 5.

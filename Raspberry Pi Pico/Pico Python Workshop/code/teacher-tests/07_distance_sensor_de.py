@@ -25,8 +25,8 @@ def measure_distance_cm():
     return pulse_us * SPEED_OF_SOUND_CM_PER_US / 2
 
 
-print("Move an object in front of the HC-SR04.")
-print("Stop with Ctrl+C.")
+print("Bewegt einen Gegenstand vor dem HC-SR04.")
+print("Stoppt mit Ctrl+C.")
 sleep_ms(1000)
 
 try:
@@ -34,12 +34,12 @@ try:
         distance_cm = measure_distance_cm()
 
         if distance_cm is None:
-            print("No echo")
+            print("Kein Echo")
         else:
-            print("Distance:", round(distance_cm, 1), "cm")
+            print("Abstand:", round(distance_cm, 1), "cm")
 
         sleep_ms(300)
 except KeyboardInterrupt:
-    print("Stopped")
+    print("Gestoppt")
 finally:
     trigger.off()

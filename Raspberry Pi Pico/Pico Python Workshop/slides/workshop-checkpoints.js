@@ -8,20 +8,20 @@ const workshopQuizDays = [
         review: { slide: "variables", topic: checkpointText("Variables and their values", "Variablen und ihre Werte") },
         alternative: {
           prompt: checkpointText("What appears in the Shell after both assignments?", "Was erscheint nach beiden Zuweisungen in der Shell?"),
-          code: 'message = "Team Comet"\nmessage = "Team Rocket"\nprint(message)',
+          code: checkpointText('message = "Team Comet"\nmessage = "Team Rocket"\nprint(message)', 'message = "Team Komet"\nmessage = "Team Rakete"\nprint(message)'),
           answers: [
-            checkpointText("Team Comet", "Team Comet"),
-            checkpointText("Team Rocket", "Team Rocket"),
+            checkpointText("Team Comet", "Team Komet"),
+            checkpointText("Team Rocket", "Team Rakete"),
             checkpointText("message", "message"),
             checkpointText("Both team names", "Beide Teamnamen")
           ],
           correct: 1
         },
         prompt: checkpointText("What appears in the Shell?", "Was erscheint in der Shell?"),
-        code: 'message = "Team Comet"\nprint(message)',
+        code: checkpointText('message = "Team Comet"\nprint(message)', 'message = "Team Komet"\nprint(message)'),
         answers: [
           checkpointText("message", "message"),
-          checkpointText("Team Comet", "Team Comet"),
+          checkpointText("Team Comet", "Team Komet"),
           checkpointText("Nothing: a variable cannot be printed.", "Nichts: Eine Variable kann nicht ausgegeben werden."),
           checkpointText("The LED turns on instead.", "Stattdessen geht die LED an.")
         ],
@@ -52,12 +52,12 @@ const workshopQuizDays = [
         review: { slide: "comments", topic: checkpointText("Comments versus instructions", "Kommentare und Anweisungen") },
         alternative: {
           prompt: checkpointText("Which text does Python print?", "Welchen Text gibt Python aus?"),
-          code: checkpointText('# Say hello to the team\nprint("Ready")', '# Begrüße das Team\nprint("Ready")'),
+          code: checkpointText('# Say hello to the team\nprint("Ready")', '# Begrüße das Team\nprint("Bereit")'),
           answers: [
             checkpointText("Say hello to the team", "Begrüße das Team"),
             checkpointText("Both lines of text", "Den Text beider Zeilen"),
             checkpointText("Nothing: # disables both lines.", "Nichts: # deaktiviert beide Zeilen."),
-            checkpointText("Ready", "Ready")
+            checkpointText("Ready", "Bereit")
           ],
           correct: 3
         },
@@ -166,22 +166,22 @@ const workshopQuizDays = [
         review: { slide: "brightness-zones", topic: checkpointText("Conditional branches and boundaries", "Bedingungszweige und Grenzwerte") },
         alternative: {
           prompt: checkpointText("Which word is printed at 19 percent?", "Welches Wort wird bei 19 Prozent ausgegeben?"),
-          code: 'percent = 19\nif percent < 20:\n    print("off")\nelif percent <= 70:\n    print("dim")\nelse:\n    print("bright")',
+          code: checkpointText('percent = 19\nif percent < 20:\n    print("off")\nelif percent <= 70:\n    print("dim")\nelse:\n    print("bright")', 'percent = 19\nif percent < 20:\n    print("aus")\nelif percent <= 70:\n    print("schwach")\nelse:\n    print("hell")'),
           answers: [
-            checkpointText("off", "off"),
-            checkpointText("bright", "bright"),
-            checkpointText("Both off and dim", "Sowohl off als auch dim"),
-            checkpointText("dim", "dim")
+            checkpointText("off", "aus"),
+            checkpointText("bright", "hell"),
+            checkpointText("Both off and dim", "Sowohl aus als auch schwach"),
+            checkpointText("dim", "schwach")
           ],
           correct: 0
         },
         prompt: checkpointText("Which word is printed at exactly 70 percent?", "Welches Wort wird bei genau 70 Prozent ausgegeben?"),
-        code: 'percent = 70\nif percent < 20:\n    print("off")\nelif percent <= 70:\n    print("dim")\nelse:\n    print("bright")',
+        code: checkpointText('percent = 70\nif percent < 20:\n    print("off")\nelif percent <= 70:\n    print("dim")\nelse:\n    print("bright")', 'percent = 70\nif percent < 20:\n    print("aus")\nelif percent <= 70:\n    print("schwach")\nelse:\n    print("hell")'),
         answers: [
-          checkpointText("off", "off"),
-          checkpointText("bright", "bright"),
-          checkpointText("Both dim and bright", "Sowohl dim als auch bright"),
-          checkpointText("dim", "dim")
+          checkpointText("off", "aus"),
+          checkpointText("bright", "hell"),
+          checkpointText("Both dim and bright", "Sowohl schwach als auch hell"),
+          checkpointText("dim", "schwach")
         ],
         correct: 3,
       },
@@ -328,22 +328,22 @@ const workshopQuizDays = [
       {
         review: { slide: "nested-loops", topic: checkpointText("Tracing nested loops", "Verschachtelte Schleifen verfolgen") },
         alternative: {
-          prompt: checkpointText("What is printed immediately after 1 red?", "Was wird unmittelbar nach 1 red ausgegeben?"),
-          code: 'for lap in range(2):\n    for colour in ["red", "green"]:\n        print(lap, colour)',
+          prompt: checkpointText("What is printed immediately after 1 red?", "Was wird unmittelbar nach 1 rot ausgegeben?"),
+          code: checkpointText('for lap in range(2):\n    for colour in ["red", "green"]:\n        print(lap, colour)', 'for lap in range(2):\n    for colour in ["rot", "grün"]:\n        print(lap, colour)'),
           answers: [
-            checkpointText("0 green", "0 green"),
-            checkpointText("1 red", "1 red"),
-            checkpointText("1 green", "1 green"),
-            checkpointText("2 red", "2 red")
+            checkpointText("0 green", "0 grün"),
+            checkpointText("1 red", "1 rot"),
+            checkpointText("1 green", "1 grün"),
+            checkpointText("2 red", "2 rot")
           ],
           correct: 2
         },
-        prompt: checkpointText("What is printed immediately after 0 green?", "Was wird unmittelbar nach 0 green ausgegeben?"),
-        code: 'for lap in range(2):\n    for colour in ["red", "green"]:\n        print(lap, colour)',
+        prompt: checkpointText("What is printed immediately after 0 green?", "Was wird unmittelbar nach 0 grün ausgegeben?"),
+        code: checkpointText('for lap in range(2):\n    for colour in ["red", "green"]:\n        print(lap, colour)', 'for lap in range(2):\n    for colour in ["rot", "grün"]:\n        print(lap, colour)'),
         answers: [
-          checkpointText("0 red", "0 red"),
-          checkpointText("1 red", "1 red"),
-          checkpointText("1 green", "1 green"),
+          checkpointText("0 red", "0 rot"),
+          checkpointText("1 red", "1 rot"),
+          checkpointText("1 green", "1 grün"),
           checkpointText("Nothing: both loops are finished.", "Nichts: Beide Schleifen sind beendet.")
         ],
         correct: 1,

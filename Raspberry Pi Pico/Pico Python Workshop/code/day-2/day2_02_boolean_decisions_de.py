@@ -15,8 +15,8 @@ print(pressed or ready)
 
 percent = 45
 if percent < 20:
-    print("off")
+    print("aus")
 elif percent <= 70:
-    print("dim")
+    print("schwach")
 else:
-    print("bright")
+    print("hell")
