@@ -169,19 +169,19 @@
           <path d="M68 5 V19" stroke="#d4af37" stroke-width="3"/>
         </symbol>
 
-        <symbol id="component-potentiometer" viewBox="0 0 170 150">
-          <line x1="36" y1="112" x2="36" y2="145" stroke="#94a3b8" stroke-width="5"/>
-          <line x1="85" y1="112" x2="85" y2="145" stroke="#94a3b8" stroke-width="5"/>
-          <line x1="134" y1="112" x2="134" y2="145" stroke="#94a3b8" stroke-width="5"/>
-          <rect x="20" y="52" width="130" height="65" rx="8"
-            fill="#475569" stroke="#0f172a" stroke-width="4"/>
-          <rect x="51" y="14" width="68" height="60" rx="8"
-            fill="#94a3b8" stroke="#475569" stroke-width="4"/>
-          <circle cx="85" cy="45" r="24" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
-          <line x1="85" y1="45" x2="85" y2="25" stroke="#475569" stroke-width="5"/>
-          <text x="36" y="107" text-anchor="middle" class="pin-label" fill="#fff">3V3</text>
-          <text x="85" y="107" text-anchor="middle" class="pin-label" fill="#fff">WIPER</text>
-          <text x="134" y="107" text-anchor="middle" class="pin-label" fill="#fff">GND</text>
+        <symbol id="component-potentiometer" viewBox="0 0 104 108"
+          data-model="3386P" data-resistance="10k" data-pin-layout="staggered">
+          <rect x="3" y="1" width="98" height="54" rx="3"
+            fill="#087bb9" stroke="#075985" stroke-width="2"/>
+          <circle cx="52" cy="27" r="23" fill="#0284c7" stroke="#075985" stroke-width="3"/>
+          <path d="M42 12 L63 40" stroke="#0c4a6e" stroke-width="7" stroke-linecap="round"/>
+          <text x="8" y="16" class="part-note" fill="#fff">103</text>
+          <line x1="26" y1="55" x2="26" y2="81" stroke="#94a3b8" stroke-width="4"/>
+          <polyline points="52,55 65,68 65,108 52,108" fill="none" stroke="#94a3b8" stroke-width="4"/>
+          <line x1="78" y1="55" x2="78" y2="81" stroke="#94a3b8" stroke-width="4"/>
+          <text x="12" y="78" class="pin-label">3</text>
+          <text x="90" y="78" class="pin-label">1</text>
+          <text x="35" y="106" class="pin-label">2</text>
         </symbol>
 
         <symbol id="component-rgb-pixel" viewBox="0 0 34 34">
@@ -546,9 +546,9 @@
 
       <g aria-label="Potentiometer component card">
         <rect class="card" x="40" y="680" width="380" height="285" rx="14"/>
-        <text class="card-title" x="64" y="715">Rotary potentiometer</text>
-        <use href="#component-potentiometer" x="145" y="760" width="170" height="150" data-obscures-holes="165,1084,295,1187"/>
-        <text class="card-note" x="64" y="945">Outer pins: 3.3 V/GND · centre pin: ADC wiper.</text>
+        <text class="card-title" x="64" y="715">3386P trimmer · 10 kΩ</text>
+        <use href="#component-potentiometer" x="175" y="780" width="104" height="108" data-obscures-holes="178,781,276,835"/>
+        <text class="card-note" x="64" y="945">Pin 3: 3.3 V · pin 2: ADC · pin 1: GND.</text>
       </g>
 
       <g aria-label="RGB module component card">

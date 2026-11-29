@@ -44,7 +44,7 @@
         <p class="eyebrow">Today's route</p>
         <h2>Learn together, then build at your own pace</h2>
         <p class="activity">Watch and discuss · Two clearly separated phases</p>
-        <div class="grid-2"><div class="card"><h3>1 · Together · about 30 minutes</h3><p>Types, Boolean conditions, branches, loops, lists, randomness and timing. Short Thonny experiments; no new wiring.</p></div><div class="card"><h3>2 · In pairs · your own pace</h3><p>Add the button, then the potentiometer. Follow the guided stages to build your main project: a three-round reaction game.</p></div></div><div class="callout warning"><p>Keep yesterday’s GP15 LED circuit. The opening examples never require a button or a knob that you have not built yet.</p></div>
+        <div class="grid-2"><div class="card"><h3>1 · Together · about 30 minutes</h3><p>Types, Boolean conditions, branches, loops, lists, randomness and timing. Short Thonny experiments; no new wiring.</p></div><div class="card"><h3>2 · In pairs · your own pace</h3><p>Add the button, then the potentiometer. Follow the guided stages to build your main project: a three-round reaction game.</p></div></div><div class="callout warning"><p>Keep yesterday’s GP15 LED circuit. The opening examples do not need a button or a knob.</p></div>
         <aside class="notes">Teach all programming prerequisites in the opening session. After the transition, pairs work independently; do not plan another whole-class concept lesson today. Most samples run in Local Python 3; the LED and timing samples use MicroPython without new wiring.</aside>
       </section>
 
@@ -52,7 +52,7 @@
         <span class="section-number">01</span>
         <p class="eyebrow">Part 1 · Start with values</p>
         <h2>What kind of value is Python holding?</h2>
-        <p class="lede">Before a program can decide, it needs values in forms Python understands.</p>
+        <p class="lede">Before a program can decide, it needs values in a form Python can understand.</p>
         <aside class="notes">
           Keep this section teacher-led at first. The point is to name types in student
           language before Booleans appear as a separate idea.
@@ -61,7 +61,7 @@
 
       <section>
         <p class="eyebrow">Kinds of values</p>
-        <h2>Whole numbers and decimal numbers do different jobs</h2>
+        <h2><code>int</code> and <code>float</code>: two kinds of numbers</h2>
         <p class="activity watch">Watch and discuss · Say what each line stores</p>
         <pre><code class="language-python" data-trim>
 raw_value = 32768
@@ -71,8 +71,8 @@ print(type(raw_value))
 print(type(fraction))
         </code></pre>
         <div class="grid-2">
-          <div class="card"><h3><code>int</code></h3><p>A whole number such as <code>32768</code>. Useful for counts, pin numbers, and many sensor readings.</p></div>
-          <div class="card"><h3><code>float</code></h3><p>A number with a decimal part, such as the result of dividing one number by another.</p></div>
+          <div class="card"><h3><code>int</code></h3><p>… is a whole number, such as <code>32768</code>. This is especially useful for counts, pin numbers, and many sensor readings.</p></div>
+          <div class="card"><h3><code>float</code></h3><p>… is a number with a decimal part, for example the result of division, such as <code>0.5</code>.</p></div>
         </div>
         <p class="tiny">Download · Local Python 3: <a href="../../code/day-2/day2_01_values_casting.py" download="day2_01_values_casting.py"><code>day2_01_values_casting.py</code></a></p>
         <aside class="notes">
@@ -105,7 +105,7 @@ print(type(percent))
       <section class="section-slide">
         <span class="section-number">02</span>
         <p class="eyebrow">Part 2 · Ask a question</p>
-        <h2>Python can decide only after a question becomes true or false</h2>
+        <h2>Python can decide whether a statement is true or false</h2>
         <p class="lede">Comparisons produce Boolean values, and Boolean values guide later choices in the code.</p>
         <aside class="notes">
           Transition explicitly from number types to questions about values. The next
@@ -171,16 +171,36 @@ print(not ready)
 
       <section>
         <p class="eyebrow">Combine Boolean answers</p>
-        <h2><code>and</code> needs both; <code>or</code> needs at least one</h2>
+        <h2>AND and OR combine statements</h2>
         <p class="activity">Try in Thonny · Local Python 3 · Change one value and predict</p>
-        <pre><code class="language-python" data-trim>
+        <div class="grid-2"><div><pre><code class="language-python" data-trim>
 waiting = True
 pressed = False
 ready = True
 print(waiting and not pressed)
 print(pressed or ready)
-        </code></pre><div class="callout"><p>These are invented values, not button readings. Change <code>pressed</code> to <code>True</code>: the first answer changes from <code>True</code> to <code>False</code>.</p></div><p class="tiny"><a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
+        </code></pre></div><div class="card"><p>An AND statement is only <code>True</code> when both parts are <code>True</code>.</p><p>An OR statement is <code>True</code> when at least one of its two parts is <code>True</code>.</p><p>In Python: <code>and</code> and <code>or</code>.</p></div></div>
+        <div class="callout"><p><strong>Task:</strong> Change <code>pressed</code> to <code>True</code> in the program. How does the output change? Explain it to each other.</p></div><p class="tiny"><a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
         <aside class="notes">No button, GPIO or new circuit is used here. Let pairs explain both expressions and test their predictions.</aside>
+      </section>
+
+      <section id="if-basics">
+        <p class="eyebrow">If a statement is true, then …</p>
+        <h2><code>if</code> runs indented instructions conditionally</h2>
+        <p class="activity">Try in Thonny · Local Python 3 · Test True and False</p>
+        <div class="grid-2">
+          <pre><code class="language-python" data-trim>
+ready = True
+if ready:
+    print("Ready!")
+    print("Go!")
+print("Finished")
+          </code></pre>
+          <div class="card"><h3>Condition, colon, indentation</h3><p><code>if ready:</code> means: if <code>ready</code> is true, Python runs the indented block.</p><p>The four spaces matter. An unindented instruction is outside the block. Python does not need the word <code>then</code>.</p></div>
+        </div>
+        <div class="callout"><p><strong>Task:</strong> Predict the output and run the file. Change <code>ready</code> to <code>False</code>. Which line is still printed?</p></div>
+        <p class="tiny"><a href="../../code/day-2/day2_02_if_basics.py" download="day2_02_if_basics.py"><code>day2_02_if_basics.py</code></a></p>
+        <aside class="notes">Explain the general if-then idea first; introduce elif and else on the next slide. True prints Ready!, Go!, Finished; False prints only Finished. Indent both print lines in the block equally. Do not add a then keyword.</aside>
       </section>
 
       <section>
@@ -195,8 +215,20 @@ elif percent &lt;= 70:
     print(&quot;dim&quot;)
 else:
     print(&quot;bright&quot;)
-        </code></pre><div class="callout"><p><code>if</code> tests first; <code>elif</code> tests another condition; <code>else</code> handles the remaining case. Only the first matching branch runs. Indentation groups its instructions.</p></div><p class="tiny"><a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
+        </code></pre><div class="callout"><p>The condition after <code>if</code> is checked first. If it is not <code>True</code>, <code>elif</code> is checked. If that is not <code>True</code> either, the instructions after <code>else</code> run.</p></div><p class="tiny"><a href="../../code/day-2/day2_02_boolean_decisions.py" download="day2_02_boolean_decisions.py"><code>day2_02_boolean_decisions.py</code></a></p>
         <aside class="notes">Start with printed outputs so no hardware is assumed. Test exactly 20 and 70 too; later the same branches control PWM brightness.</aside>
+      </section>
+
+      <section id="adc-pwm">
+        <p class="eyebrow">Preview the knob</p>
+        <h2>ADC reads a voltage; PWM controls an output</h2>
+        <p class="activity">Watch and discuss · No potentiometer build yet</p>
+        <div class="grid-2">
+          <div class="card"><h3>ADC – input</h3><p>An Analog-to-Digital Converter (ADC) turns a voltage into a whole number (<code>int</code>).</p><p>A knob can set voltages from 0–3.3 V. The command <code>read_u16()</code> represents them as values from 0–65535.</p></div>
+          <div class="card"><h3>PWM – output</h3><p>Pulse-Width Modulation (PWM) changes the proportion of on-time. More on-time means a brighter LED: 0 is off, 20000 dim, 65535 maximum brightness.</p></div>
+        </div>
+        <div class="callout warning"><p>Later, convert the reading to a percentage and use the brightness values you practise on the next slide.</p></div>
+        <aside class="notes">Explain ADC/PWM before the first PWM example. After the slide swap, the brightness activity now follows this explanation. GPIO still switches between 0 V and 3.3 V. Later the knob connects to 3.3 V and GND, never VBUS/5 V; GP26 reads its wiper. No new wiring in the opening session.</aside>
       </section>
 
       <section>
@@ -220,25 +252,19 @@ else:
         <aside class="notes">No button or potentiometer yet. The complete downloadable sample supplies PWM setup and finally cleanup. Reuse only an already-checked LED circuit; if it needs repair, stop and unplug before correcting it.</aside>
       </section>
 
-      <section>
-        <p class="eyebrow">Preview the knob</p>
-        <h2>ADC reads a voltage; PWM controls an output</h2>
-        <p class="activity">Watch and discuss · No potentiometer build yet</p>
-        <div class="grid-2"><div class="card"><h3>ADC · input</h3><p>An Analog-to-Digital Converter turns a voltage into a number. Later the knob connects to GP26: <code>read_u16()</code> represents roughly 0–3.3 V as 0–65535.</p></div><div class="card"><h3>PWM · output</h3><p>Pulse-Width Modulation changes the proportion of on-time, the duty cycle. More on-time makes the GP15 LED brighter. GPIO still switches between 0 V and 3.3 V.</p></div></div><div class="callout warning"><p>The knob will use 3.3 V and GND, never VBUS/5 V. Later, cast the reading to a percent and reuse the brightness branches you have already practised.</p></div>
-        <aside class="notes">Introduce ADC/PWM vocabulary before independent work. No new circuit is required for this explanation. Pin.value would give only 0/1, not the knob position. The later build diagrams and complete sample supply the hardware-specific setup.</aside>
-      </section>
-
       <section id="while-introduction">
         <p class="eyebrow">Repeating with a condition</p>
-        <h2><code>while</code> repeats while its condition is true</h2>
+        <h2><code>while</code>: repeat while the condition is true</h2>
         <p class="activity">Try in Thonny · Local Python 3 · Predict, then change 3 to 5</p>
-        <pre><code class="language-python" data-trim>
+        <div class="grid-2"><div><pre><code class="language-python" data-trim>
 remaining = 3
 while remaining &gt; 0:
     print(remaining)
     remaining = remaining - 1
 print(&quot;Finished&quot;)
-        </code></pre><div class="callout"><p>Like <code>if</code>, <code>while</code> tests a Boolean condition. Unlike <code>if</code>, it tests again after each repetition. Here <code>remaining</code> changes until <code>remaining &gt; 0</code> is false. <code>while True</code> never becomes false: use Stop or <code>Ctrl+C</code>.</p></div><p class="tiny"><a href="../../code/day-2/day2_04_while_conditions.py" download="day2_04_while_conditions.py"><code>day2_04_while_conditions.py</code></a></p>
+        </code></pre></div><div class="card"><p>Like <code>if</code>, <code>while</code> tests a Boolean condition. Unlike <code>if</code>, it tests again after each repetition. Here <code>remaining</code> changes until <code>remaining &gt; 0</code> is false.</p><p>By the way: <code>while True</code> never becomes false (an infinite loop!). Use Stop or <code>Ctrl+C</code> to stop the program.</p></div></div>
+        <div class="callout"><p><strong>Task:</strong> Predict the program's flow. Run it and check your prediction. Change 3 to 5. How does the output change?</p></div>
+        <p class="tiny"><a href="../../code/day-2/day2_04_while_conditions.py" download="day2_04_while_conditions.py"><code>day2_04_while_conditions.py</code></a></p>
         <aside class="notes">Have partners name the changing value and the exit condition. Keep the update indented inside the loop. This precedes both hardware programs, whose while True loops repeatedly read an input.</aside>
       </section>
 
@@ -251,7 +277,7 @@ times = [410, 375, 522]
 print(times[0])
 print(times[-1])
 scores = []
-        </code></pre><div class="callout"><p>A list uses square brackets <code>[ ]</code> and commas between items. <code>[]</code> is empty. An <strong>index</strong> selects an item: <code>0</code> is first, <code>-1</code> last. A game can keep each reaction time as a new item.</p></div><p class="tiny"><a href="../../code/day-2/day2_05_lists.py" download="day2_05_lists.py"><code>day2_05_lists.py</code></a></p>
+        </code></pre><div class="callout"><p>A list uses square brackets <code>[ ]</code> and commas between its items. <code>[]</code> is empty. An <strong>index</strong> identifies an item's position: <code>0</code> is the first item, <code>-1</code> the last.</p><p><strong>Looking ahead:</strong> The reaction game you build at the end of the day uses lists to store reaction times.</p></div><p class="tiny"><a href="../../code/day-2/day2_05_lists.py" download="day2_05_lists.py"><code>day2_05_lists.py</code></a></p>
         <aside class="notes">Define list and index before applying them to reaction times. Predict 410 and 522. Do not index the empty scores list; it has no first item.</aside>
       </section>
 
@@ -265,11 +291,19 @@ times.append(330)
 print(times)
 print(len(times))
 print(min(times))
-        </code></pre><div class="callout"><p><code>times.append(330)</code> adds one item at the end. The built-in function <code>len(times)</code> returns the count; <code>min(times)</code> returns the smallest value. A smaller reaction time means faster. Only call <code>min</code> on a nonempty list.</p></div><p class="tiny"><a href="../../code/day-2/day2_05_lists.py" download="day2_05_lists.py"><code>day2_05_lists.py</code></a></p>
+        </code></pre><div class="callout"><p><code>times.append(330)</code> adds the item 330 at the end of the list <code>times</code>.</p><p>The built-in function <code>len(times)</code> returns the list's length: the number of items.</p><p><code>min(times)</code> returns the smallest value. Only use <code>min(times)</code> when your list contains items.</p></div><p class="tiny"><a href="../../code/day-2/day2_05_lists.py" download="day2_05_lists.py"><code>day2_05_lists.py</code></a></p>
         <aside class="notes">Expected list is [410, 375, 522, 330], count 4, minimum 330. Change 330 to 390 and predict again. Name min and len as built-in functions; append operates on this list.</aside>
       </section>
 
-      <section>
+      <section id="midquiz" data-midquiz>
+        <p class="eyebrow">Mid-lesson quiz · No password needed</p>
+        <h2>What have you learned so far?</h2>
+        <p class="activity">Answer in the browser · Everyone answers all five questions</p>
+        <div class="midquiz-content"></div>
+        <aside class="notes">This quiz precedes the original slide 18. It checks only concepts already taught, not randomness, timing or new hardware. Submitting all five answers unlocks navigation; correct answers are not required. Discuss the feedback in pairs. A cookie remembers completion for 30 days across both languages. Earlier slides remain available; later navigation redirects back until completion. This is a classroom gate, not access control. The existing password gate on opening Day 2 is unchanged.</aside>
+      </section>
+
+      <section id="random-timing">
         <p class="eyebrow">Randomness and milliseconds</p>
         <h2>Choose a wait; measure elapsed time</h2>
         <p class="activity">Try in Thonny · MicroPython · Run twice; no new wiring</p>
@@ -279,7 +313,7 @@ start_ms = ticks_ms()
 sleep_ms(wait_ms)
 end_ms = ticks_ms()
 elapsed_ms = ticks_diff(end_ms, start_ms)
-        </code></pre><div class="callout"><p><code>randint(1000, 3000)</code> chooses a whole number including both ends: a 1–3 second wait. <strong>1000 ms = 1 second.</strong> <code>ticks_ms()</code> reads the clock; <code>ticks_diff(end, start)</code> gives elapsed milliseconds safely when the clock wraps.</p></div><p class="tiny"><a href="../../code/day-2/day2_06_random_timing.py" download="day2_06_random_timing.py"><code>day2_06_random_timing.py</code></a></p>
+        </code></pre><div class="callout"><p><code>randint(1000, 3000)</code> chooses a random whole number from the given range, including both ends.</p><p><code>ticks_ms()</code> reads the internal clock.</p><p><code>ticks_diff(end_ms, start_ms)</code> returns elapsed time in ms between start and end, even when the clock wraps. <strong>1000 ms = 1 second.</strong></p></div><p class="tiny"><a href="../../code/day-2/day2_06_random_timing.py" download="day2_06_random_timing.py"><code>day2_06_random_timing.py</code></a></p>
         <aside class="notes">The file supplies imports and prints chosen and measured waits. Runs can choose the same value; randomness does not guarantee a different result. A random delay prevents memorising the game's start. Here we measure the wait; in the game the clock starts only when the LED turns on.</aside>
       </section>
 
@@ -321,7 +355,7 @@ elapsed_ms = ticks_diff(end_ms, start_ms)
             <tr><td>Pressed</td><td><code>1</code></td><td><span class="fragment"><code>False</code></span></td><td><span class="fragment">not pressed is false</span></td></tr>
           </tbody>
         </table>
-        <div class="callout"><p><strong>Active-high:</strong> the press raises GP13 to 3.3 V. The external 10 kΩ pull-down to GND makes a released button read 0. Use <code>button.value() == 1</code> for “pressed”.</p></div>
+        <div class="callout"><p>Pressing the button sets the GP13 pin to 3.3 V. When the button is released, the external 10 kΩ pull-down to GND makes it read 0.</p><p>Use <code>button.value() == 1</code> to check whether the button is pressed.</p></div>
         <aside class="notes">The button has now been introduced with its full circuit. Discuss the truth table before running the test. GP13 released is 0 through the 10 kΩ pull-down; pressing connects it to 3.3 V and reads 1. not turns these into True and False.</aside>
       </section>
 
@@ -351,7 +385,7 @@ else:
             </ol>
           </div>
         </div>
-        <div class="callout warning" style="margin-top: 0.7em;"><p>If the program behaves as if the button is always pressed, stop, unplug USB and check the button orientation and the external 10 kΩ pull-down to GND before changing code.</p></div>
+        <div class="callout warning" style="margin-top: 0.7em;"><p><strong>Possible fault:</strong> Does the program report a press without you pressing? Stop, unplug USB and check the circuit carefully against the diagram, especially the button and pull-down.</p></div>
         <aside class="notes">
           The outer while loop in this supplied file is already written. Students should
           connect the branch they see on screen to the active-high truth table from the
@@ -372,8 +406,10 @@ while button.value():
     sleep_ms(10)
         </code></pre><p>Repeats while pressed. Stops on release.</p></div><div class="card"><pre><code class="language-python" data-trim>
 while not button.value():
-    sleep_ms(1)
-        </code></pre><p>Repeats while released. Stops on a press.</p></div></div><div class="callout"><p>Download the test again as a separate experiment. Replace only the contents of <code>try:</code> with one wait loop, then <code>print("Finished waiting")</code>. Keep imports, setup and <code>finally</code>. Run, change the button state, and compare the two loops.</p></div><p class="tiny"><a href="../../code/day-2/day2_07_button_decisions.py" download="day2_07_button_decisions.py"><code>day2_07_button_decisions.py</code></a></p>
+    sleep_ms(10)
+        </code></pre><p>Repeats while released. Stops on a press.</p></div></div>
+        <div class="callout"><p><strong>Tasks:</strong> Download the button test again. Replace only the contents of <code>try:</code> (lines 13–22) with the left wait loop, followed by <code>print("Finished waiting")</code>.</p><p>Keep imports (1–2), setup (4–10) and <code>finally</code>. Repeat with the right loop. How do the two programs behave when you press and release the button?</p></div>
+        <p class="tiny"><a href="../../code/day-2/day2_07_button_decisions.py" download="day2_07_button_decisions.py"><code>day2_07_button_decisions.py</code></a></p>
         <aside class="notes">This applies the previously taught Boolean while condition; it is not a new loop lesson. print must come after, not inside, the loop. Keep the known-good test separately for debugging. Stop/Ctrl+C remains available during a wait.</aside>
       </section>
 
@@ -392,17 +428,19 @@ while not button.value():
         <div class="diagram-header">
           <div>
             <p class="eyebrow">Add while unplugged · Task 2</p>
-            <h2>Keep the button; add the potentiometer</h2>
+            <h2>Add the PENGLIN 3386P · 10 kΩ</h2>
           </div>
           <a class="diagram-link" href="../../diagrams/potentiometer-and-led.html">Exact diagram + table</a>
         </div>
         <div class="diagram-frame">
           <img src="../../diagrams/potentiometer-and-led.png" alt="Incremental breadboard diagram that keeps the button on GP13 and LED on GP15, then adds a potentiometer connected to 3.3 volts, GP26 ADC0, and ground.">
         </div>
+        <p class="tiny">Unplug USB; keep LED and button. Insert directly: pin 3 → 3.3 V, pin 2 → GP26, pin 1 → GND; separate terminal strips. Partner-check → reconnect USB → test <a href="../../code/day-2/day2_08_potentiometer_led.py" download="day2_08_potentiometer_led.py"><code>day2_08_potentiometer_led.py</code></a>.</p>
         <aside class="notes">
           Do not remove the button or its external 10 kΩ pull-down to GND. Students add only the
-          potentiometer's three connections. It must never use VBUS: the outer pins
-          go to 3.3 V and GND, while the centre wiper goes to GP26/ADC0. The
+          potentiometer's three connections. It must never use VBUS: pin 3
+          goes to 3.3 V, pin 1 to GND, and pin 2 (wiper) to GP26/ADC0. Check
+          the staggered pins and actual fit while unplugged; do not force the legs. The
           day2_08_potentiometer_led.py program ignores the still-connected button.
         </aside>
       </section>
@@ -417,7 +455,8 @@ while not button.value():
             <p><a href="../../code/day-2/day2_08_potentiometer_led.py" download="day2_08_potentiometer_led.py"><code>day2_08_potentiometer_led.py</code></a></p>
             <pre><code class="language-python" data-trim>
 raw_value = knob.read_u16()
-percent = int(raw_value / 65535 * 100)
+fraction = raw_value / 65535
+percent = int(fraction * 100)
             </code></pre>
           </div>
           <div class="card">
@@ -506,13 +545,15 @@ while button.value():
     sleep_ms(10)
 wait_ms = randint(1000, 3000)
 sleep_ms(wait_ms)
-        </code></pre><div class="callout"><p>Find these lines in the starter. They wait for release, choose a random delay and pause. The next <code>if</code> rejects a held button; its <code>else</code> starts the valid measurement. Try one fair press and one early press held until the wait ends.</p></div><p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p>
+        </code></pre>
+        <div class="callout"><p><strong>Program flow:</strong> Hold the button and start the program in Thonny. The loop waits for release. The program then chooses a random delay and prints <code>Get ready...</code>. After the delay, the LED turns on; the next press ends the measurement. The reaction time is printed and the LED turns off.</p><p><strong>Task:</strong> Test a correct press and a false start. Find the matching lines in the starter and comment on their jobs with <code>#</code>.</p></div>
+        <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p>
         <aside class="notes">This stage is a runnable starting point, not an empty pass block. Ask pairs to explain the Boolean condition and random delay using the opening examples.</aside>
       </section>
 
       <section>
         <p class="eyebrow">Project · Stage 2</p>
-        <h2>Measure milliseconds; append the valid result</h2>
+        <h2>Store valid reaction times</h2>
         <p class="activity">Try in Thonny · Find the timing code; complete TODO 1</p>
         <pre><code class="language-python" data-trim>
 start_ms = ticks_ms()  # just after led.on()
@@ -521,7 +562,7 @@ end_ms = ticks_ms()
 reaction_ms = ticks_diff(end_ms, start_ms)
 led.off()
 scores.append(reaction_ms)
-        </code></pre><div class="callout"><p>The timing is already supplied. Add <code>scores.append(reaction_ms)</code> inside the valid <code>else</code> branch. This adds one integer to the list. Print <code>scores</code> to check: a fair round adds one item; a false start adds none.</p></div>
+        </code></pre><div class="callout"><p>The program already measures time. Now store reaction times in a list.</p><p><strong>Tasks:</strong> Add <code>scores.append(reaction_ms)</code> inside the <code>else</code> branch. Print the list <code>scores</code> with a suitable <code>print()</code> call. Check the flow again: what happens after a false start? What happens after a valid measurement?</p></div>
         <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p><aside class="notes">Do not time the random wait as a reaction. Use ticks_diff instead of raw subtraction. This is the same timing API taught earlier. The snippet explains existing lines; do not paste a second measurement into the starter.</aside>
       </section>
 
@@ -534,15 +575,15 @@ if reaction_ms &lt; 350:
     print(&quot;Quick!&quot;)
 else:
     print(&quot;Keep practising!&quot;)
-        </code></pre><div class="callout"><p>Use the comparison and branches from the opening session. Discuss what happens at 349, 350 and 351 ms. Test the decision with invented values in the Shell, then use the measured <code>reaction_ms</code> in the game.</p></div>
+        </code></pre><div class="callout"><p>Use the comparison and <code>if</code>/<code>else</code> condition from the opening session.</p><p><strong>Tasks:</strong> What happens at 349, 350 and 351 ms? Discuss with your partner. Insert the displayed condition in the right place in your program and test the flow. Does the 350 ms boundary feel too fast or too slow? Adjust it accordingly!</p></div>
         <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p><aside class="notes">At exactly 350 the else branch runs. Do not replace the measured time with a fixed value in the finished game. The fixed-value Boolean sample remains available if a pair needs a reminder.</aside>
       </section>
 
       <section>
         <p class="eyebrow">Project · Stage 4</p>
-        <h2>Repeat until the list contains three scores</h2>
+        <h2>Three valid rounds, then the fastest time</h2>
         <p class="activity">Try in Thonny · Complete TODO 3 and TODO 4 after one round works</p>
-        <pre><code class="language-python" data-trim>
+        <div class="grid-2"><div><pre><code class="language-python" data-trim>
 try:
     while len(scores) &lt; ROUNDS:
         pass
@@ -550,7 +591,7 @@ try:
     print(&quot;Fastest:&quot;, min(scores), &quot;ms&quot;)
 finally:
     led.off()
-        </code></pre><div class="callout"><p>This is a placement guide, not a complete program. Replace <code>pass</code> with your round. Keep <code>scores = []</code> before the loop. <code>len(scores) &lt; ROUNDS</code> is a Boolean condition: only valid appended scores bring it closer to false.</p></div>
+        </code></pre></div><div class="callout"><p>Your program currently runs one round. Now it should measure three valid rounds and show the list <code>scores</code> and the fastest time.</p><p><strong>Task:</strong> Place the new <code>while</code> line and the two summary prints around your existing code between <code>try</code> and <code>finally</code>. Replace <code>pass</code> with your round and indent it one level further. Keep <code>scores = []</code> before the loop.</p></div></div>
         <p class="tiny"><a href="../../code/day-2/day2_09_reaction_game_1_starter.py" download="day2_09_reaction_game_1_starter.py"><code>day2_09_reaction_game_1_starter.py</code></a></p><aside class="notes">Select the supplied round and indent it once under the new while line, without duplicating try/finally. Print the final summary after the loop, inside try. min is then safe because ROUNDS is 3 and only valid scores end the loop.</aside>
       </section>
 
@@ -638,6 +679,7 @@ finally:
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
   <script src="../workshop-checkpoints.js"></script>
+  <script src="../workshop-midquiz.js"></script>
   <script src="../workshop-slides.js"></script>
 </body>
 </html>

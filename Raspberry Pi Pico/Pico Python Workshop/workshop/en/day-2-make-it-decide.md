@@ -42,6 +42,13 @@ Use Local Python 3. A comparison produces `True` or `False`, a Boolean value.
 least one. The sample's `pressed`, `ready` and `waiting` are invented values,
 not hardware readings. Change one and discuss how the answer changes.
 
+Before branching, download
+[day2_02_if_basics.py](../../code/day-2/day2_02_if_basics.py).
+`if ready:` means “if ready is true, then …”. The colon and the four spaces
+before each instruction mark the conditional block; Python has no `then`
+keyword. Predict and test the output for `ready = True`, then change it to
+`False`. The unindented `print("Finished")` runs in both cases.
+
 `if` tests a condition, `elif` tests another if needed, and `else` handles
 the remaining case. Only the first matching branch runs:
 
@@ -108,6 +115,13 @@ Predict the count and minimum, then replace 330 with 390 and try again.
 Do not index an empty list or call `min` before it contains a result.
 
 ### Randomness and elapsed milliseconds
+
+First complete the **mid-lesson quiz on slide 19** of the
+[Day 2 presentation](../../slides/en/day-2.html#/midquiz). Answer all five
+questions and submit them. This quiz needs no password; incorrect answers
+do not prevent you from continuing. Discuss the feedback. A cookie remembers
+completion for 30 days in the same browser, including after switching languages.
+Until completion, navigation to later slides returns to the quiz.
 
 Download [day2_06_random_timing.py](../../code/day-2/day2_06_random_timing.py).
 Use MicroPython; no new wiring is needed. `randint(1000, 3000)` chooses a
@@ -215,7 +229,7 @@ This repeats while pressed and stops on release.
 
 ```python
 while not button.value():
-    sleep_ms(1)
+    sleep_ms(10)
 ```
 
 This repeats while released and stops on a press. Discuss which Boolean
@@ -224,6 +238,13 @@ condition is true before running. Stop or `Ctrl+C` interrupts a wait.
 <a id="2-from-analogue-world-to-numbers"></a>
 
 ## 3. Keep the button; add the potentiometer
+
+Use the **PENGLIN 3386P, 10 kΩ**, mounted directly on the breadboard. Its three
+staggered pins must use separate terminal strips: **pin 3 → 3.3 V,
+pin 2 (wiper) → GP26/ADC0, pin 1 → GND**. Never use VBUS/5 V.
+Follow the [fit and pin checks](WIRING_AND_SAFETY.md#incremental-button-potentiometer-and-pwm-led).
+One partner builds; the other checks the unplugged circuit against the diagram,
+table and pins. Reconnect USB only after this check, then run the smallest test.
 
 A digital input has two states. A potentiometer can produce many values.
 Disconnect USB, **leave the button and LED circuit in place**, and add only the
@@ -315,17 +336,19 @@ The first version uses two result categories.
 
 ### Step 1: run the round and discuss its plan
 
-Find these steps in the starter and explain their order to your partner:
+Hold the button down and start the starter in Thonny. Find these steps in the
+supplied code, explain their order and add `#` comments describing each line's job:
 
-- repeat until the score list contains three results;
 - wait until the button is released;
-- wait a random amount of time;
+- choose a random wait, print `Get ready...`, then wait;
 - then check the button; if still pressed, report a false start without a score;
 - turn on the LED and remember the start time;
 - wait while the button is released;
 - calculate the elapsed time and turn off the LED;
-- add the result to the list;
-- classify and print the result.
+- print the reaction time.
+
+Test a valid measurement and a false start. Add storage, classification and
+three rounds in the next stages.
 
 ### Step 2: understand the timing and store the result
 
@@ -353,6 +376,9 @@ After the wait, check `if button.value():` to report a false start. The LED and 
 `scores.append(reaction_ms)` there for TODO 1, never in the false-start branch. This baseline detects a
 button held at the start; a press released during the wait is not detected.
 
+Print the `scores` list with a suitable `print()` call. Check again: how does
+the list change after a false start and after a valid measurement?
+
 ### Step 3: add a decision
 
 Write your own `if`/`else`:
@@ -360,8 +386,9 @@ Write your own `if`/`else`:
 - below 350 ms prints `Quick!`;
 - 350 ms or more prints `Keep practising!`.
 
-Change the boundary after the first successful test and predict which results
-will be classified differently.
+Discuss 349, 350 and 351 ms with your partner first. Insert the decision into
+the valid branch and test it. Does 350 ms feel too fast or too slow? Adjust
+the boundary and predict which results will change.
 
 ### Step 4: turn one round into three
 

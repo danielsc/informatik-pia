@@ -203,9 +203,16 @@ implementation objectives.
 
 Present the opening of [`slides/day-2.html`](../../slides/en/day-2.html) together
 for about 30 minutes: types/casting, Boolean expressions, branches, conditional
-`while`, lists, randomness and elapsed milliseconds. Use the six downloadable
+`while`, lists, randomness and elapsed milliseconds. Use the seven downloadable
 concept samples, Local Python 3 for hardware-free examples and MicroPython for
 the existing GP15 LED and clock examples. No new wiring belongs in this phase.
+Slide 19 holds the midpoint quiz before randomness and timing. Each student
+answers and submits all five questions; correctness is not required to unlock.
+A cookie remembers completion for 30 days across both languages. Without
+completion, later navigation returns to the quiz; earlier slides remain
+available. If cookies are blocked, a visible warning explains that completion
+lasts only for the current page. This is not secure access control and does
+not replace the day password or exit ticket.
 Then pairs follow the practical slides independently; do not depend on another
 whole-class concept session. The starter supplies a working timed round;
 students add `append`, classification and the bounded three-round loop.

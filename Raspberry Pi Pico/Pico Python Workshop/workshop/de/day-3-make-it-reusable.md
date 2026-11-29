@@ -52,7 +52,7 @@ BLUE = (0, 0, 30)
 Bei `GREEN` ist Rot `0`, Grün `30` und Blau `0`.
 Haltet die Werte niedrig; `255, 255, 255` ist unnötig hell.
 
-Führt [`code/day-3/day3_01_neopixel_colours.py`](../../code/day-3/day3_01_neopixel_colours.py) aus.
+Führt [`code/day-3/day3_01_neopixel_colours_de.py`](../../code/day-3/day3_01_neopixel_colours_de.py) aus.
 
 Erzeugt das Hardwareobjekt, bevor ihr `pixels` verwendet:
 
@@ -133,7 +133,7 @@ sollte ihre Farbe ändern.
 
 Welchen Fehler erwartet ihr bei `pixels[8]`?
 
-Führt [`code/day-3/day3_02_pixel_functions.py`](../../code/day-3/day3_02_pixel_functions.py)
+Führt [`code/day-3/day3_02_pixel_functions_de.py`](../../code/day-3/day3_02_pixel_functions_de.py)
 aus. Findet:
 
 - eine Funktion ohne Parameter;
@@ -191,7 +191,7 @@ die drei vorhandenen Potentiometer-Verbindungen, ohne sie neu aufzubauen.
 Verbindet USB wieder und gebt die ADC-Rohwerte aus, bevor ihr mit dem Pixel Pet beginnt.
 
 Beginnt mit
-[`code/day-3/day3_03_pixel_pet_1_starter.py`](../../code/day-3/day3_03_pixel_pet_1_starter.py).
+[`code/day-3/day3_03_pixel_pet_1_starter_de.py`](../../code/day-3/day3_03_pixel_pet_1_starter_de.py).
 Der Drehknopf steuert die „Energie“ des Tiers:
 
 - 0-32%: sleepy, langsames blaues Pulsieren;

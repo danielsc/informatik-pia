@@ -52,9 +52,9 @@ const workshopQuizDays = [
         review: { slide: "comments", topic: checkpointText("Comments versus instructions", "Kommentare und Anweisungen") },
         alternative: {
           prompt: checkpointText("Which text does Python print?", "Welchen Text gibt Python aus?"),
-          code: '# Say hello to the team\nprint("Ready")',
+          code: checkpointText('# Say hello to the team\nprint("Ready")', '# Begrüße das Team\nprint("Ready")'),
           answers: [
-            checkpointText("Say hello to the team", "Say hello to the team"),
+            checkpointText("Say hello to the team", "Begrüße das Team"),
             checkpointText("Both lines of text", "Den Text beider Zeilen"),
             checkpointText("Nothing: # disables both lines.", "Nichts: # deaktiviert beide Zeilen."),
             checkpointText("Ready", "Ready")
@@ -62,7 +62,7 @@ const workshopQuizDays = [
           correct: 3
         },
         prompt: checkpointText("What does Python do with the line beginning with #?", "Was macht Python mit der Zeile, die mit # beginnt?"),
-        code: "# A short flash starts our signal\nled.on()",
+        code: checkpointText("# A short flash starts our signal\nled.on()", "# Ein kurzer Blitz startet unser Signal\nled.on()"),
         answers: [
           checkpointText("It prints that line in the Shell.", "Es gibt diese Zeile in der Shell aus."),
           checkpointText("It ignores the whole program.", "Es ignoriert das ganze Programm."),
@@ -104,7 +104,7 @@ const workshopQuizDays = [
           ],
           correct: 1
         },
-        prompt: checkpointText("You are about to run day1_01_hello_pico.py on the Pico. Which Thonny setup is correct?", "Ihr wollt day1_01_hello_pico.py auf dem Pico ausführen. Welche Thonny-Einstellung passt?"),
+        prompt: checkpointText("You are about to run day1_01_hello_pico.py on the Pico. Which Thonny setup is correct?", "Ihr wollt day1_01_hello_pico_de.py auf dem Pico ausführen. Welche Thonny-Einstellung passt?"),
         answers: [
           checkpointText("Local Python 3; no USB connection is needed.", "Lokales Python 3; USB ist nicht nötig."),
           checkpointText("MicroPython (Raspberry Pi Pico), Pico connected by USB, automatic port detection.", "MicroPython (Raspberry Pi Pico), Pico per USB verbunden, automatische Port-Erkennung."),
@@ -819,7 +819,7 @@ function startWorkshopQuiz() {
       fieldset.append(legend);
       if (question.code) {
         const pre = checkpointElement("pre", "");
-        pre.append(checkpointElement("code", "", question.code));
+        pre.append(checkpointElement("code", "", typeof question.code === "string" ? question.code : question.code[language]));
         fieldset.append(pre);
       }
       const answers = checkpointElement("div", "checkpoint-answers");

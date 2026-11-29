@@ -24,7 +24,7 @@ gallery because every diagram must remain self-contained.
 | `component-resistor-1k` | buzzer base and Echo divider | brown-black-red-gold |
 | `component-resistor-2k` | Echo divider | red-black-red-gold |
 | `component-resistor-10k` | active-high button pull-down | brown-black-orange-gold |
-| `component-potentiometer` | ADC and threshold activities | 3V3, wiper, and GND pins |
+| `component-potentiometer` | ADC and threshold activities | PENGLIN 3386P, 10 kΩ; staggered pins 3/2/1; pin 2 is the wiper |
 | `component-rgb8-module` | Pixel Pet and parking assistant | square black PCB, four mounting holes, eight radial pixels, and separate labelled S/V/G IN and OUT headers |
 | `component-passive-buzzer` | proximity sound | polarity marks and two leads |
 | `component-s8050` | buzzer driver | flat face, S8050 marking, and E/B/C labels |
@@ -52,6 +52,16 @@ long—two horizontal breadboard pitches. A light-grey metal lead extends
 `26 px`, one pitch, from each side. The lead endpoints are therefore four
 pitches (`104 px`) apart. Every resistor instance must use
 `width="104" height="24"` without a scaling transform.
+
+The breadboard-mounted 3386P trimmer uses `104 × 108 px` artwork, including
+visible leads. Its blue body represents the approximately 9.5 × 5.4 mm
+footprint. Pins 3 and 1 are two horizontal pitches apart; pin 2 is between
+them and offset one row pitch, matching the supplied 2.5 mm staggered layout
+on a nominal 2.54 mm breadboard. Leads are shown extended/bent so all three
+contacts and separate jumper holes stay visible. Use the larger connection
+labels and exact table, not a guessed left-to-right module header.
+Pin 2 is the wiper; the other pins form the fixed 10 kΩ resistance.
+The classroom orientation connects pin 3 to 3.3 V and pin 1 to GND.
 
 ## Placement rules
 

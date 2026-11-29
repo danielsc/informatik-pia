@@ -13,7 +13,8 @@ print("Turn the knob. Stop with Ctrl+C.")
 try:
     while True:
         raw_value = knob.read_u16()
-        percent = int(raw_value / 65535 * 100)
+        fraction = raw_value / 65535
+        percent = int(fraction * 100)
 
         led.duty_u16(raw_value)
         print("Raw:", raw_value, "Brightness:", percent, "%")

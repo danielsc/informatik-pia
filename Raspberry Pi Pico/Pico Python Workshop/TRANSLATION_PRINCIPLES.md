@@ -2,12 +2,10 @@
 
 ## Source of truth
 
-- English (`en`) is the leading language and the source for future content
-  changes.
-- German (`de`) is maintained as a translation of the English teaching
-  material.
-- Change English first. Then update German in the same pull request or commit
-  whenever the change affects translated content.
+- German (`de`) is the leading language. Create and revise content in German
+  first, based on the user's instructions.
+- Translate the finalized German content into English (`en`) in the same
+  change. Do not draft in English and translate into German.
 - Keep both versions structurally parallel: matching days, slide order,
   headings, activities, safety warnings, links, and speaker notes.
 
@@ -21,6 +19,7 @@ Translate language used to teach, guide, or assess:
 - navigation, page descriptions, alternative text, and interface labels that
   describe the workshop;
 - student-visible labels around code and circuit diagrams.
+- Python comments in the German `*_de.py` files and German code snippets.
 
 Do not surface the workshop's source-curriculum provenance in either language's
 student-facing lessons, slides, navigation, or handouts. In particular, do not
@@ -29,11 +28,10 @@ teacher-facing guides rather than translating it into student material.
 
 Do not translate material whose exact spelling is part of the technical task:
 
-- Python and MicroPython code;
+- executable Python and MicroPython code;
 - filenames and paths;
 - variable, constant, function, class, module, and API names;
 - strings whose exact value students must type or observe;
-- code comments;
 - GPIO names, pin names, component identifiers, electrical units, and part
   numbers;
 - command-line commands, keyboard shortcuts, and URLs.
@@ -82,17 +80,22 @@ meaning in German around the code instead of creating a different program.
 ## Code and identifiers
 
 - Variable and function names remain English in every language.
-- Code comments remain English.
-- Code files are shared by all languages and are never duplicated solely for
-  translation.
-- Keep code blocks byte-for-byte equivalent between matching English and
-  German materials unless the English source itself changes.
+- English files keep English comments. German counterparts use German comments
+  and add `_de` before `.py`, for example `day2_07_button_decisions_de.py`.
+  Both versions live in the same `code/day-N/` directory; preparation tests use
+  the same convention in `code/teacher-tests/`.
+- German materials link German files, and English materials link English files.
+  Filenames remain literal in download attributes, labels and instructions.
+- Keep executable code and output strings identical between both files and
+  matching code blocks. Translate only comments, not identifiers or TODO numbers.
+- Keep comment line counts aligned when teaching activities cite line numbers.
 - Never translate Python keywords such as `if`, `else`, `while`, `for`,
   `return`, `True`, `False`, or `None`.
 
 ## Shared technical material
 
-- `code/`, `diagrams/`, and `slides/assets/` are shared across languages.
+- `code/` holds both comment-language versions. `diagrams/` and `slides/assets/`
+  remain shared across languages.
 - Diagram HTML and connection tables remain shared while they contain the
   canonical electrical design. Language-specific teaching text explains the
   diagram around the image.
@@ -118,8 +121,8 @@ meaning in German around the code instead of creating a different program.
 For each matching English/German pair:
 
 1. Confirm the same number and order of slides or lesson sections.
-2. Confirm code blocks, identifiers, filenames, pin names, and values have not
-   been translated.
+2. Confirm executable code, identifiers, pin names, values and output strings
+   match. Check localized comments and the correct downloadable file version.
 3. Confirm all local links resolve from the language subfolder.
 4. Confirm every image retains meaningful alternative text in that language.
 5. Render every translated slide at 1280 × 720. Check not only clipping but

@@ -54,7 +54,7 @@ Buzzer-Treiber. Lasst den Teiler niemals weg.
 
 ## 1. Messt Hin- und Rückweg
 
-Führt [`code/day-4/day4_01_distance_sensor.py`](../../code/day-4/day4_01_distance_sensor.py)
+Führt [`code/day-4/day4_01_distance_sensor_de.py`](../../code/day-4/day4_01_distance_sensor_de.py)
 aus. Der Sensor sendet einen Ultraschallimpuls und misst die Zeit bis zu seiner
 Rückkehr:
 
@@ -130,7 +130,7 @@ und die
 [Buzzer-Lektion](https://docs.freenove.com/projects/fnk0063/en/latest/fnk0063/codes/Python/7_Buzzer.html).
 Der lokale Schaltplan ist eine eigene Kursgrafik auf Grundlage dieser Quelle.
 
-Führt [`code/day-4/day4_02_buzzer_test.py`](../../code/day-4/day4_02_buzzer_test.py) aus.
+Führt [`code/day-4/day4_02_buzzer_test_de.py`](../../code/day-4/day4_02_buzzer_test_de.py) aus.
 Beginnt mit kurzen Tönen und einem niedrigen PWM-Tastgrad. Eine Teilnahme nur
 mit visuellen Signalen ist immer möglich.
 
@@ -167,7 +167,7 @@ werden müssen.
 ## Tagesprojekt: Prototyp eines Näherungsalarms
 
 Führt
-[`code/day-4/day4_03_proximity_alarm.py`](../../code/day-4/day4_03_proximity_alarm.py)
+[`code/day-4/day4_03_proximity_alarm_de.py`](../../code/day-4/day4_03_proximity_alarm_de.py)
 aus. Heute liefern die Shell und die eingebaute LED sichtbare Informationen;
 morgen ersetzt das RGB-Modul sie.
 

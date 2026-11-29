@@ -89,8 +89,8 @@ Jede Funktion hat eine Hauptaufgabe. Dadurch lassen sich Fehler leichter
 eingrenzen.
 
 Beginnt mit
-[`code/day-5/day5_01_parking_assistant_1_starter.py`](../../code/day-5/day5_01_parking_assistant_1_starter.py).
-Verwendet [`code/day-5/day5_01_parking_assistant_2_solution.py`](../../code/day-5/day5_01_parking_assistant_2_solution.py)
+[`code/day-5/day5_01_parking_assistant_1_starter_de.py`](../../code/day-5/day5_01_parking_assistant_1_starter_de.py).
+Verwendet [`code/day-5/day5_01_parking_assistant_2_solution_de.py`](../../code/day-5/day5_01_parking_assistant_2_solution_de.py)
 nur zum Vergleichen, zur Wiederherstellung oder für eine Demonstration der
 Lehrkraft.
 

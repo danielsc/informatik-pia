@@ -5,6 +5,21 @@ in a combined project. Stop the program and disconnect USB before changing
 the circuit. Build each physical circuit from the linked scalable diagram and
 its exact connection table.
 
+Alle Tests gibt es auch mit deutschen Kommentaren als `*_de.py`; ausführbarer
+Code, Bezeichner und Ausgaben bleiben gleich. Each test also has a German-commented
+`*_de.py` version with identical executable code, identifiers and output.
+
+| Deutsche Datei | English file |
+|---|---|
+| [01_onboard_led_de.py](01_onboard_led_de.py) | [01_onboard_led.py](01_onboard_led.py) |
+| [day1_04_external_led_test_de.py](day1_04_external_led_test_de.py) | [day1_04_external_led_test.py](day1_04_external_led_test.py) |
+| [03_button_de.py](03_button_de.py) | [03_button.py](03_button.py) |
+| [04_potentiometer_de.py](04_potentiometer_de.py) | [04_potentiometer.py](04_potentiometer.py) |
+| [05_rgb_pixels_de.py](05_rgb_pixels_de.py) | [05_rgb_pixels.py](05_rgb_pixels.py) |
+| [06_passive_buzzer_de.py](06_passive_buzzer_de.py) | [06_passive_buzzer.py](06_passive_buzzer.py) |
+| [07_distance_sensor_de.py](07_distance_sensor_de.py) | [07_distance_sensor.py](07_distance_sensor.py) |
+| [potentiometer_pixel_spinner_de.py](potentiometer_pixel_spinner_de.py) | [potentiometer_pixel_spinner.py](potentiometer_pixel_spinner.py) |
+
 | Test | Component and expected result | Build diagram |
 |---|---|---|
 | [`01_onboard_led.py`](01_onboard_led.py) | onboard LED blinks | [Pico only; no external wiring](../../diagrams/onboard-led.html) |
@@ -28,6 +43,10 @@ its exact connection table.
 [![Active-high button connected to GP13 with a 10 kΩ pull-down](../../diagrams/button-only.png)](../../diagrams/button-only.html)
 
 ### 04 · Potentiometer
+
+Use the breadboard-mounted PENGLIN 3386P 10 kΩ: pin 3 → 3.3 V,
+pin 2 (wiper) → GP26, pin 1 → GND. Check the actual staggered pin layout and
+fit while unplugged, following the [safety reference](../../workshop/en/WIRING_AND_SAFETY.md#incremental-button-potentiometer-and-pwm-led).
 
 [![Potentiometer connected to GP26 ADC0](../../diagrams/potentiometer-only.png)](../../diagrams/potentiometer-only.html)
 
@@ -62,6 +81,6 @@ buzzer supply, or protect the Echo input.
 
 The separate combined potentiometer/pixel demonstration remains in
 [`potentiometer_pixel_spinner.py`](potentiometer_pixel_spinner.py); build it
-by combining the [potentiometer-only](../../diagrams/potentiometer-only.html)
-and [RGB-module](../../diagrams/rgb8-module.html) connection tables. GP26 and
-GP16 do not conflict.
+from the complete [RGB-and-potentiometer diagram](../../diagrams/neopixel-and-potentiometer.html)
+and its connection table. The retained LED and button are not used by this
+program. GP26 and GP16 do not conflict.

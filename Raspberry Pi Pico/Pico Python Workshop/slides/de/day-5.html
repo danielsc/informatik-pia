@@ -181,10 +181,10 @@ sound_zone(zone)
         <h2>Zuerst feste Werte verwenden</h2>
         <p class="activity watch">Besprechen · Tests vorhersagen; später mit eurer fertigen Funktion ausführen</p>
         <pre><code class="language-python" data-trim>
-print(classify_distance(100))   # safe
-print(classify_distance(40))    # caution
-print(classify_distance(15))    # stop
-print(classify_distance(None))  # invalid
+print(classify_distance(100))   # sicher
+print(classify_distance(40))    # Vorsicht
+print(classify_distance(15))    # stoppen
+print(classify_distance(None))  # ungültig
         </code></pre>
         <div class="callout"><p>Wenn dieser Test fehlschlägt, liegt das Problem in der Klassifizierungslogik — nicht in der Sensorverkabelung.</p></div>
         <aside class="notes">
@@ -212,7 +212,7 @@ colour = ZONE_COLOURS["caution"]
 print(colour)
         </code></pre>
         <div class="callout success"><p>Das Ergebnis ist <code>(25, 8, 0)</code>: wenig Rot und etwas Grün erzeugen Bernsteinfarben.</p></div>
-        <p class="tiny"><a href="../../code/day-5/day5_00_zone_colours.py" download="day5_00_zone_colours.py"><code>day5_00_zone_colours.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-5/day5_00_zone_colours_de.py" download="day5_00_zone_colours_de.py"><code>day5_00_zone_colours_de.py</code></a></p>
         <aside class="notes">
           Das vollständige Beispiel ohne Hardware starten. Den Zugriffsschlüssel zu stop oder invalid ändern und das ausgegebene Tupel vorhersagen; kein Pixel-Controller wird erzeugt.
 
@@ -262,7 +262,7 @@ while True:
           <img src="../../diagrams/parking-assistant.png" alt="Vollständiger Parkassistent: beibehaltener geschützter HC-SR04 an GP18/GP19 und Transistor-Buzzer an GP14, ergänzt durch 8-RGB-Modul neben dem Board an GP16, mit 5 V, 3.3 V und gemeinsamer Masse.">
         </div>
         <aside class="notes">
-          Dieses Diagramm gehört zu day5_01_parking_assistant_1_starter.py. Identifizieren
+          Dieses Diagramm gehört zu day5_01_parking_assistant_1_starter_de.py. Identifizieren
           Sie alle drei Teilsysteme: beibehaltener Sensor an GP18/GP19,
           beibehaltene Buzzer-Steuerung an GP14, beibehaltene RGB-Daten an GP16. Tag-4-Basis
           nicht neu aufbauen und frühere Bauteile nicht versetzen. Beide Module bleiben
@@ -293,7 +293,7 @@ while True:
         <ol>
           <li>Behaltet HC-SR04 und Echo-Spannungsteiler von Tag 4; nicht neu aufbauen.</li>
           <li>Prüft VBUS, GND, GP19 Trigger und das geschützte GP18 Echo.</li>
-          <li>Verbindet USB wieder, wählt <strong>MicroPython (Raspberry Pi Pico)</strong> und führt <a href="../../code/day-4/day4_01_distance_sensor.py" download="day4_01_distance_sensor.py"><code>day4_01_distance_sensor.py</code></a> aus.</li>
+          <li>Verbindet USB wieder, wählt <strong>MicroPython (Raspberry Pi Pico)</strong> und führt <a href="../../code/day-4/day4_01_distance_sensor_de.py" download="day4_01_distance_sensor_de.py"><code>day4_01_distance_sensor_de.py</code></a> aus.</li>
           <li>Prüft, ob ein flaches Ziel plausible Abstände und ein fehlendes Echo <code>None</code> erzeugt.</li>
         </ol>
         <aside class="notes">
@@ -313,7 +313,7 @@ while True:
         <ol>
           <li>Stoppt den Sensortest und trennt USB.</li>
           <li>Behaltet passiven Buzzer, S8050 und 1-kΩ-Basiswiderstand an GP14. E/B/C prüfen; nichts ergänzen.</li>
-          <li>Verbindet USB wieder und führt <a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py"><code>day4_02_buzzer_test.py</code></a> aus.</li>
+          <li>Verbindet USB wieder und führt <a href="../../code/day-4/day4_02_buzzer_test_de.py" download="day4_02_buzzer_test_de.py"><code>day4_02_buzzer_test_de.py</code></a> aus.</li>
           <li>Führt den Abstandstest erneut aus, um zu beweisen, dass der Sensor noch funktioniert.</li>
         </ol>
         <aside class="notes">
@@ -330,7 +330,7 @@ while True:
         <ol>
           <li>Stoppt und trennt USB. RGB-Modul neben dem Board lassen; Male–Female-Jumper nutzen, <code>IN S</code> an GP16.</li>
           <li>Prüft <code>IN V</code> an 3.3 V und <code>IN G</code> an gemeinsamer Masse GND; nichts ergänzen.</li>
-          <li>Team- und Lehrkraftprüfung ohne USB; danach verbinden und <a href="../../code/day-3/day3_01_neopixel_colours.py" download="day3_01_neopixel_colours.py"><code>day3_01_neopixel_colours.py</code></a> ausführen.</li>
+          <li>Team- und Lehrkraftprüfung ohne USB; danach verbinden und <a href="../../code/day-3/day3_01_neopixel_colours_de.py" download="day3_01_neopixel_colours_de.py"><code>day3_01_neopixel_colours_de.py</code></a> ausführen.</li>
           <li>Führt Sensor- und Buzzer-Test noch einmal aus.</li>
         </ol>
         <aside class="notes">
@@ -362,7 +362,7 @@ while True:
         <h2>Stellt jeweils eine Funktion fertig</h2>
         <p class="activity">Zu zweit arbeiten · Folgt den Projektschritten in eurem Tempo</p>
         <p class="lede">Nach allen Schaltungsprüfungen den Starter öffnen. Zuerst die Klassifizierung ergänzen und mit festen Werten testen. Die nächsten Folien begleiten Ausgaben, Messung und Integration.</p>
-        <p class="tiny"><a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py"><code>day5_01_parking_assistant_1_starter.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-5/day5_01_parking_assistant_1_starter_de.py" download="day5_01_parking_assistant_1_starter_de.py"><code>day5_01_parking_assistant_1_starter_de.py</code></a></p>
         <aside class="notes">
           Ausdrücklicher Start der Projektumsetzung nach den selbstständigen Bauteilprüfungen. Teams nutzen den Starter und folgen sichtbaren Schritten ohne weitere gemeinsame Einführung.
 
@@ -374,7 +374,7 @@ while True:
       <section>
         <p class="eyebrow">Starterdatei</p>
         <h2>Unterscheidet Vorgaben und eigene Aufgaben</h2>
-        <p class="activity">In Thonny ausprobieren · Öffnet <a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py"><code>day5_01_parking_assistant_1_starter.py</code></a></p>
+        <p class="activity">In Thonny ausprobieren · Öffnet <a href="../../code/day-5/day5_01_parking_assistant_1_starter_de.py" download="day5_01_parking_assistant_1_starter_de.py"><code>day5_01_parking_assistant_1_starter_de.py</code></a></p>
         <div class="grid-2">
           <div class="card">
             <h3>Bereits vorgegeben</h3>
@@ -386,7 +386,7 @@ while True:
           </div>
         </div>
         <aside class="notes">
-          Verwenden Sie die vollständige day5_01_parking_assistant_2_solution.py nur zur Demonstration,
+          Verwenden Sie die vollständige day5_01_parking_assistant_2_solution_de.py nur zur Demonstration,
           Wiederherstellung oder zum abschließenden Vergleich.
         </aside>
       </section>
@@ -491,7 +491,7 @@ while True:
         <p class="activity watch">Referenz mit der Lehrkraft · Demonstration, Neustart oder Vergleich</p>
         <div class="card">
           <h3>Vollständige Lösung</h3>
-          <p><a href="../../code/day-5/day5_01_parking_assistant_2_solution.py" download="day5_01_parking_assistant_2_solution.py"><code>day5_01_parking_assistant_2_solution.py</code></a></p>
+          <p><a href="../../code/day-5/day5_01_parking_assistant_2_solution_de.py" download="day5_01_parking_assistant_2_solution_de.py"><code>day5_01_parking_assistant_2_solution_de.py</code></a></p>
           <p>Vergleicht Messung, Klassifikation, RGB-Ausgabe und Ton mit euren geprüften Funktionen. Ersetzt euren Starter nicht als normalen Arbeitsweg durch diese Datei.</p>
           <p>Benötigt die vollständige Schaltung aus Sensor, Buzzer mit Transistortreiber und RGB-Modul.</p>
         </div>
@@ -499,7 +499,7 @@ while True:
         <aside class="notes">
           Diese Referenz folgt der Abschlussreflexion und ist nicht der Projekteinstieg.
           Nur für Demonstration, gemeinsamen Neustart oder Vergleich nach eigener
-          Umsetzung und Prüfung von day5_01_parking_assistant_1_starter.py verwenden.
+          Umsetzung und Prüfung von day5_01_parking_assistant_1_starter_de.py verwenden.
           Starter und Referenz laufen eigenständig; frühere Farb-, Abstands- und
           Buzzer-Programme sind separate Bauteiltests, keine importierten Hilfsdateien.
         </aside>

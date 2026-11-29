@@ -58,12 +58,12 @@ Fehler liefern Informationen. Sie bedeuten nicht, dass ihr gescheitert seid.
 
 ### Ein Skript auf dem Computer ausführen
 
-1. Klickt auf <a href="../../code/day-1/day1_00_first_script.py" download="day1_00_first_script.py"><code>day1_00_first_script.py</code></a>,
+1. Klickt auf <a href="../../code/day-1/day1_00_first_script_de.py" download="day1_00_first_script_de.py"><code>day1_00_first_script_de.py</code></a>,
    um die Datei nach **Downloads** herunterzuladen. Fragt der Browser nach
    dem Speicherort, wählt **Downloads** und behaltet den Dateinamen mit `.py` bei.
 2. Öffnet in Thonny **links unter Dateien** den Ordner **Downloads** auf eurem
    Computer. Fehlt die Dateiansicht, wählt **Ansicht → Dateien**; bei englischer
-   Oberfläche **View → Files**. Öffnet **`day1_00_first_script.py`** mit einem
+   Oberfläche **View → Files**. Öffnet **`day1_00_first_script_de.py`** mit einem
    Doppelklick im Editor.
 3. Lasst **Lokales Python 3** ausgewählt. Sagt die Ausgabe voraus und klickt
    dann auf den **grünen Play-Button (Run)**. Die Ausgabe erscheint in der Shell.
@@ -110,13 +110,13 @@ zu **MicroPython (Raspberry Pi Pico)**. Lasst den Port **automatisch erkennen**.
 Prüft, ob `>>>` in der Shell erscheint; Code läuft jetzt auf dem Pico, nicht
 mehr auf eurem Computer. Die eingebaute LED braucht keine externe Verkabelung.
 
-1. Klickt auf <a href="../../code/day-1/day1_01_hello_pico.py" download="day1_01_hello_pico.py"><code>day1_01_hello_pico.py</code></a>,
+1. Klickt auf <a href="../../code/day-1/day1_01_hello_pico_de.py" download="day1_01_hello_pico_de.py"><code>day1_01_hello_pico_de.py</code></a>,
    um die Datei nach **Downloads** herunterzuladen. Fragt der Browser nach
    dem Speicherort, wählt **Downloads**.
 2. Öffnet in Thonny **links unter Dateien** den Ordner **Downloads auf eurem
-   Computer** und klickt **`day1_01_hello_pico.py`** doppelt an. Lasst die Datei auf
+   Computer** und klickt **`day1_01_hello_pico_de.py`** doppelt an. Lasst die Datei auf
    dem Computer, nicht auf dem Pico. Prüft den Namen im Editor-Tab: Dies ist
-   eine andere Datei als `day1_00_first_script.py`.
+   eine andere Datei als `day1_00_first_script_de.py`.
 3. Prüft vor dem Ausführen, ob **MicroPython (Raspberry Pi Pico)** ausgewählt
    ist. Der vorgegebene `try`-Block führt die Abfolge aus; `finally` schaltet
    die LED am Ende, bei einem Fehler oder bei Stop aus. Lasst beide Blöcke stehen.
@@ -167,7 +167,7 @@ print(message)
 Die Shell zeigt `Team Comet`, nicht das Wort `message`: `print(message)` nutzt
 den Wert der Variable.
 
-Führt [`code/day-1/day1_02_variable_blink.py`](../../code/day-1/day1_02_variable_blink.py)
+Führt [`code/day-1/day1_02_variable_blink_de.py`](../../code/day-1/day1_02_variable_blink_de.py)
 aus.
 
 Ändert nur diese Werte:
@@ -199,10 +199,10 @@ Ein **Kommentar** ist eine Notiz im Code für die Menschen, die ihn lesen.
 Beginnt ihn mit `#`; er reicht bis zum Ende dieser Zeile.
 Python ignoriert den Kommentar.
 
-Findet diese Stelle in der gerade ausgeführten Datei `day1_02_variable_blink.py`:
+Findet diese Stelle in der gerade ausgeführten Datei `day1_02_variable_blink_de.py`:
 
 ```python
-# A short flash starts our signal
+# Ein kurzes Lichtsignal beginnt unser Signal
 led.on()
 sleep(on_time)
 led.off()
@@ -268,7 +268,7 @@ geprüft haben:
 - das lange und das kurze Bein der LED sind richtig ausgerichtet;
 - GND und GP15 sind nicht direkt verbunden.
 
-Erstellt eine Kopie von `code/day-1/day1_02_variable_blink.py`. Ersetzt in der Kopie
+Erstellt eine Kopie von `code/day-1/day1_02_variable_blink_de.py`. Ersetzt in der Kopie
 `Pin("LED", Pin.OUT)` durch `Pin(15, Pin.OUT)`. Führt dann zuerst den kleinsten
 Test für die externe LED aus, bevor ihr das Muster ändert.
 
@@ -321,7 +321,7 @@ Erfindet ein Signal mit:
 - einem sauberen abschließenden `off`-Zustand.
 
 Beginnt mit
-[`code/day-1/day1_03_secret_signal_1_starter.py`](../../code/day-1/day1_03_secret_signal_1_starter.py).
+[`code/day-1/day1_03_secret_signal_1_starter_de.py`](../../code/day-1/day1_03_secret_signal_1_starter_de.py).
 Öffnet die Lösung erst, wenn eure eigene Nachricht funktioniert.
 
 Mögliche Themen: Weltraumbake, Robotergruß, Leuchtturm, Torjubel oder

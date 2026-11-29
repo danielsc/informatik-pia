@@ -2,8 +2,8 @@
 
 These slide rules apply in every language. See
 [`../TRANSLATION_PRINCIPLES.md`](../TRANSLATION_PRINCIPLES.md) for the
-English-first translation workflow and the rule that code, identifiers, and
-code comments remain English.
+German-first authoring workflow. Executable code and identifiers match in both
+languages; comments and Python downloads follow the language of the material.
 
 These rules apply to every teacher-presented Reveal.js deck in this folder.
 The slides provide the explicit teaching and guided practice. The daily
@@ -39,13 +39,25 @@ The same slide numbers apply to English and German:
 | Day | Two-phase overview | Independent work begins | Main project begins |
 |---|---|---|---|
 | 1 | 3 | 27: after the guided external-LED build/check/test (slides 20–26) | 27: Secret Signal |
-| 2 | 3 | 19: add/test button, then potentiometer | 29: three-round reaction game |
+| 2 | 3 | 21: add/test button, then potentiometer | 31: three-round reaction game |
 | 3 | 3 | 16: add/test the RGB module | 21: Pixel Pet |
 | 4 | 3 | 15: build/test protected sensor, then buzzer | 23: Proximity Alarm |
 | 5 | 3 | 14: inspect/retest the retained circuit | 21: Parking Assistant implementation |
 
 Keep this map current when changing slide order, along with semantic quiz
 review targets. Audit visible directions and presenter notes, not just headings.
+
+Day 2 adds `if` and indentation at slide 12, before the branching example
+(13). ADC/PWM (14) now precedes the LED-brightness activity (15). The
+completion-only mid-lesson quiz (19) comes immediately before randomness and
+timing (20), the original slide 18. It checks only slides 1–18. All five answers
+must be submitted, but correctness is not an unlock condition. Completion is
+stored for 30 days in a workshop-scoped cookie shared by both languages.
+Without completion, normal Reveal.js navigation past slide 19 redirects back;
+earlier slides remain available. No slides are detached or reassembled.
+This is a classroom reminder, not secure access control. The existing day-entry
+password and day-end exit ticket remain separate. If cookies are blocked, a
+visible warning explains that completion lasts only for the current page.
 
 ## 1. Write for students in the room
 

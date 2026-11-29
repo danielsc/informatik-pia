@@ -17,10 +17,10 @@ the workshop materials or deployment workflow change.
 
 | Language | Slides | Workshop Markdown |
 |---|---|---|
-| English (source) | [`en/`](en/) | [`../workshop/en/`](../workshop/en/) |
-| Deutsch (Übersetzung) | [`de/`](de/) | [`../workshop/de/`](../workshop/de/) |
+| Deutsch (führende Sprache) | [`de/`](de/) | [`../workshop/de/`](../workshop/de/) |
+| English (translation) | [`en/`](en/) | [`../workshop/en/`](../workshop/en/) |
 
-English is the leading language. Follow
+German is the leading language: write German first, then translate into English. Follow
 [`../TRANSLATION_PRINCIPLES.md`](../TRANSLATION_PRINCIPLES.md) when changing
 or translating workshop content.
 
@@ -142,6 +142,11 @@ Die Lehrkraft-Codes stehen in den oben verlinkten Leitfäden.
 
 ## Program downloads · Programme herunterladen
 
+Deutsche Folien verlinken `*_de.py` mit deutschen Kommentaren; englische Folien
+die passende Datei ohne diesen Zusatz. Ausführbarer Code, Bezeichner und
+Ausgaben bleiben identisch. English decks link English-commented files;
+German decks link the matching `*_de.py` downloads.
+
 Every program used in the decks has a direct filename download link at its
 activity, including starters and the component tests reused on Day 5.
 Click the filename, save the `.py` file to **Downloads**, then open it from
@@ -176,6 +181,26 @@ optional nach dem funktionierenden Spiel mit drei Runden. Tag 4 verwendet ein
 vollständiges Alarmbeispiel statt eines Starter-/Lösungspaars. Die Programme
 sind eigenständig und importieren eingebaute MicroPython-Module; es müssen
 keine zusätzlichen Hilfsdateien auf den Pico kopiert werden.
+
+## Day 2 mid-lesson quiz · Zwischentest an Tag 2
+
+Vor Zufall und Zeitmessung steht auf Folie 19 ein kurzer Test zum bisherigen
+Stoff. Alle fünf Fragen beantworten und abgeben genügt; ein Passwort oder
+fünf richtige Antworten sind nicht erforderlich. Nach der Abgabe erscheint
+Feedback. Ein Cookie merkt den Abschluss für 30 Tage in beiden Sprachen.
+Frühere Folien bleiben zugänglich; die Navigation zu späteren Folien führt
+vor dem Abschluss zum Test zurück. Es werden keine Folien aus dem Deck entfernt.
+Bei gesperrten Cookies gilt die Freigabe nur für die aktuelle Seite, mit
+sichtbarer Warnung. Tagespasswort und Abschlussticket bleiben unverändert.
+
+Slide 19, before randomness and timing, checks only concepts already taught.
+Submitting all five answers is enough; no password or perfect score is needed.
+Feedback follows submission, and a cookie remembers completion for 30 days in
+both languages. Earlier slides remain accessible; navigation past the quiz
+redirects back until completion. No slides are detached or reassembled.
+If cookies are blocked, a visible warning explains that the unlock lasts only
+for the current page. Day-entry passwords and exit tickets are unchanged.
+Like the existing checkpoints, this is not secure access control.
 
 ## Teaching sources
 

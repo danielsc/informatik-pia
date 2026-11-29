@@ -18,7 +18,7 @@ mit **Local Python 3** ohne Pico. LED und Uhr nutzen
 
 ### Typen und Casting
 
-Ladet [day2_01_values_casting.py](../../code/day-2/day2_01_values_casting.py)
+Ladet [day2_01_values_casting_de.py](../../code/day-2/day2_01_values_casting_de.py)
 herunter. Sagt die Ausgaben voraus, startet mit Local Python 3 und ersetzt
 `raw_value = 32768` durch `raw_value = 65535`:
 
@@ -34,7 +34,7 @@ der Dezimalteil wegfällt. Prüft dies mit `print(type(percent))`.
 
 ### Boolean-Bedingungen und Verzweigungen
 
-Ladet [day2_02_boolean_decisions.py](../../code/day-2/day2_02_boolean_decisions.py)
+Ladet [day2_02_boolean_decisions_de.py](../../code/day-2/day2_02_boolean_decisions_de.py)
 herunter und nutzt Local Python 3. Ein Vergleich erzeugt `True` oder `False`,
 einen Boolean-Wert. `=` weist zu; `==` prüft Gleichheit; `!=` prüft Ungleichheit.
 Sagt `score < 350` erst für `score = 347`, dann für `score = 350` voraus.
@@ -42,6 +42,14 @@ Sagt `score < 350` erst für `score = 347`, dann für `score = 350` voraus.
 `not` kehrt einen Wahrheitswert um; `and` braucht beide Bedingungen; `or`
 mindestens eine. `pressed`, `ready` und `waiting` sind hier erfundene Werte,
 keine Hardwaremessungen. Ändert einen Wert und besprecht die neue Antwort.
+
+Ladet vor den Verzweigungen
+[day2_02_if_basics_de.py](../../code/day-2/day2_02_if_basics_de.py) herunter.
+`if ready:` bedeutet „wenn ready wahr ist, dann …“. Der Doppelpunkt und
+die vier Leerzeichen vor jeder Anweisung markieren den bedingten Block;
+Python verwendet kein `then`. Sagt die Ausgabe für `ready = True` voraus,
+testet sie und ändert den Wert zu `False`. Die nicht eingerückte Ausgabe
+`print("Finished")` läuft in beiden Fällen.
 
 `if` prüft eine Bedingung, `elif` bei Bedarf eine weitere, und `else` übernimmt
 den übrigen Fall. Nur der erste passende Zweig läuft:
@@ -58,7 +66,7 @@ else:
 
 Testet 10, 45 und 92, dann genau 20 und 70. Einrückung gruppiert die
 Anweisungen eines Zweigs. Für dieselben Verzweigungen ohne neue Verkabelung
-ladet [day2_03_led_brightness.py](../../code/day-2/day2_03_led_brightness.py)
+ladet [day2_03_led_brightness_de.py](../../code/day-2/day2_03_led_brightness_de.py)
 herunter, wechselt zu MicroPython und ändert nur `percent`. Die geprüfte LED
 von Tag 1 zeigt die Helligkeit drei Sekunden lang und schaltet danach aus.
 
@@ -72,7 +80,7 @@ ungefähr 0–3.3 V als `0`–`65535` dar. Niemals VBUS/5 V am Drehknopf verwend
 
 ### While wiederholt, solange eine Boolean-Bedingung wahr ist
 
-Ladet [day2_04_while_conditions.py](../../code/day-2/day2_04_while_conditions.py)
+Ladet [day2_04_while_conditions_de.py](../../code/day-2/day2_04_while_conditions_de.py)
 herunter. Nutzt Local Python 3, sagt die Ausgabe voraus und ersetzt 3 durch 5:
 
 ```python
@@ -91,7 +99,7 @@ oder `Ctrl+C`.
 
 ### Listen speichern mehrere Werte in einer Reihenfolge
 
-Ladet [day2_05_lists.py](../../code/day-2/day2_05_lists.py) herunter.
+Ladet [day2_05_lists_de.py](../../code/day-2/day2_05_lists_de.py) herunter.
 Nutzt Local Python 3. Eckige Klammern umgeben eine Liste, Kommas trennen die
 Elemente, und `[]` ist eine leere Liste:
 
@@ -112,7 +120,14 @@ aufrufen, wenn ein Ergebnis enthalten ist.
 
 ### Zufall und vergangene Millisekunden
 
-Ladet [day2_06_random_timing.py](../../code/day-2/day2_06_random_timing.py)
+Bearbeitet zuerst den **Zwischentest auf Folie 19** der
+[Tag-2-Präsentation](../../slides/de/day-2.html#/midquiz). Beantwortet alle fünf
+Fragen und gebt sie ab. Ein Passwort ist für diesen Test nicht nötig; auch
+falsche Antworten verhindern das Weitergehen nicht. Besprecht das Feedback.
+Ein Cookie merkt den Abschluss für 30 Tage im selben Browser, auch bei einem
+Sprachwechsel. Ohne Abschluss führt spätere Foliennavigation zurück zum Test.
+
+Ladet [day2_06_random_timing_de.py](../../code/day-2/day2_06_random_timing_de.py)
 herunter und nutzt MicroPython ohne neue Verkabelung.
 `randint(1000, 3000)` wählt eine ganze Zahl einschließlich beider Grenzen.
 **1000 ms = 1 Sekunde**; die zufällige Wartezeit beträgt also 1–3 Sekunden:
@@ -173,7 +188,7 @@ dauerhaft gedrückt wirken. Falls das Programm immer `Pressed: 1` ausgibt,
 trennt USB und prüft die Ausrichtung, bevor ihr den Code ändert.
 
 Führt
-[`code/day-2/day2_07_button_decisions.py`](../../code/day-2/day2_07_button_decisions.py)
+[`code/day-2/day2_07_button_decisions_de.py`](../../code/day-2/day2_07_button_decisions_de.py)
 aus. Die Kursschaltung ist active-high:
 
 ```python
@@ -226,7 +241,7 @@ Dies wiederholt, solange gedrückt, und endet beim Loslassen.
 
 ```python
 while not button.value():
-    sleep_ms(1)
+    sleep_ms(10)
 ```
 
 Dies wiederholt, solange losgelassen, und endet beim Druck. Vor dem Start
@@ -239,7 +254,10 @@ einen Wartevorgang.
 
 Ein digitaler Eingang hat zwei Zustände. Ein Potentiometer kann viele Werte
 liefern. Trennt USB, **lasst die Taster-und-LED-Schaltung unverändert** und
-ergänzt nur die drei unten gezeigten Potentiometer-Verbindungen.
+ergänzt den **PENGLIN 3386P, 10 kΩ**, direkt auf dem Breadboard. Die drei
+versetzten Pins müssen in getrennte Kontaktstreifen: **Pin 3 → 3.3 V,
+Pin 2 (Schleifer) → GP26/ADC0, Pin 1 → GND**. Niemals VBUS/5 V verwenden.
+Beachtet die [Passform- und Pinprüfung](WIRING_AND_SAFETY.md#schrittweise-schaltung-mit-taster-potentiometer-und-pwm-led).
 
 Öffnet das
 [skalierbare, barrierearme Diagramm für Potentiometer und LED](../../diagrams/potentiometer-and-led.html),
@@ -247,11 +265,13 @@ um die genauen Breadboard-Kontakte und die Verbindungstabelle zu sehen.
 
 ![Schrittweise erweiterte Tag-2-Schaltung mit beibehaltenem Taster und Potentiometer an ADC0](../../diagrams/potentiometer-and-led.png)
 
+Eine Person baut, die andere prüft stromlos Diagramm, Tabelle und Pins.
+Erst danach USB wieder anschließen und den kleinsten Test starten.
 Das nächste Programm verwendet GP13 nicht. Der angeschlossene Taster
 beeinflusst den Potentiometer-Test daher nicht.
 
 Führt
-[`code/day-2/day2_08_potentiometer_led.py`](../../code/day-2/day2_08_potentiometer_led.py)
+[`code/day-2/day2_08_potentiometer_led_de.py`](../../code/day-2/day2_08_potentiometer_led_de.py)
 aus.
 
 Der Pico liest eine Zahl von 0 bis 65535:
@@ -287,9 +307,9 @@ Werte nahe 0 %, 25 %, 50 %, 75 % und 100 %. Echte Messwerte sind nicht exakt.
 Die PWM-Helligkeit verwendet einen Wert von 0 bis 65535:
 
 ```python
-led.duty_u16(0)      # off
-led.duty_u16(20000)  # dim
-led.duty_u16(65535)  # full brightness
+led.duty_u16(0)      # aus
+led.duty_u16(20000)  # schwach leuchtend
+led.duty_u16(65535)  # maximale Helligkeit
 ```
 
 Ein `elif` fügt einen weiteren möglichen Pfad hinzu. Python führt nur den
@@ -319,7 +339,7 @@ Verwendet `if`, `elif` und `else`.
 Lasst die vollständige Schaltung verbunden. Das Reaktionsspiel nutzt den
 Taster an GP13 und die LED an GP15; das Potentiometer an GP26 wird einfach
 ignoriert. Beginnt mit
-[`code/day-2/day2_09_reaction_game_1_starter.py`](../../code/day-2/day2_09_reaction_game_1_starter.py).
+[`code/day-2/day2_09_reaction_game_1_starter_de.py`](../../code/day-2/day2_09_reaction_game_1_starter_de.py).
 Der Starter enthält Importe, Pin-Einrichtung, eine leere `scores`-Liste,
 sicheres Ausschalten und eine **funktionierende Zeitmessung für eine Runde**.
 Testet das zuerst. Ergänzt dann die TODOs für Speicherung, Ergebnisentscheidung
@@ -335,17 +355,20 @@ Ergebniskategorien.
 
 ### Schritt 1: Runde starten und Plan besprechen
 
-Findet diese Schritte im Starter und erklärt eurem Partner ihre Reihenfolge:
+Haltet den Taster gedrückt und startet den Starter in Thonny. Findet diese
+Schritte im vorgegebenen Code, erklärt ihre Reihenfolge und ergänzt mit `#`
+Kommentare zu den Aufgaben der jeweiligen Zeilen:
 
-- wiederholen, bis die Ergebnisliste drei Werte enthält;
 - warten, bis der Taster losgelassen ist;
-- eine zufällige Zeit lang warten;
+- eine zufällige Wartezeit festlegen, `Get ready...` ausgeben und warten;
 - danach den Taster prüfen; ist er noch gedrückt, einen Fehlstart ohne Ergebnis melden;
 - die LED einschalten und die Startzeit speichern;
 - warten, solange der Taster losgelassen ist;
 - die vergangene Zeit berechnen und die LED ausschalten;
-- das Ergebnis zur Liste hinzufügen;
-- das Ergebnis einordnen und ausgeben.
+- die Reaktionszeit ausgeben.
+
+Testet eine korrekte Messung und einen Frühstart. Speicherung, Einordnung
+und drei Runden ergänzt ihr in den nächsten Schritten.
 
 ### Schritt 2: Zeitmessung verstehen und Ergebnis speichern
 
@@ -376,6 +399,10 @@ TODO 1 `scores.append(reaction_ms)`, niemals im Fehlstart-Zweig. Diese Grundvers
 beim Start gehaltenen Taster, aber keinen während der Wartezeit bereits
 losgelassenen Druck.
 
+Gebt die Liste `scores` mit einem passenden `print()`-Befehl aus.
+Prüft erneut: Wie verändert sich die Liste bei einem Fehlstart und bei
+einer korrekten Messung?
+
 ### Schritt 3: Fügt eine Entscheidung hinzu
 
 Schreibt eure eigene `if`/`else`-Anweisung:
@@ -383,8 +410,9 @@ Schreibt eure eigene `if`/`else`-Anweisung:
 - unter 350 ms wird `Quick!` ausgegeben;
 - ab 350 ms wird `Keep practising!` ausgegeben.
 
-Ändert nach dem ersten erfolgreichen Test den Grenzwert und sagt voraus, welche
-Ergebnisse danach anders eingeordnet werden.
+Besprecht zuerst 349, 350 und 351 ms im Team. Fügt die Entscheidung passend
+im gültigen Zweig ein und testet. Fühlt sich 350 ms zu schnell oder zu langsam
+an? Passt den Grenzwert an und sagt voraus, welche Ergebnisse sich ändern.
 
 ### Schritt 4: Macht aus einer Runde drei
 
@@ -392,7 +420,7 @@ Umschließt die funktionierende Runde mit:
 
 ```python
 while len(scores) < ROUNDS:
-    # your tested one-round code goes here
+    # hier steht euer getesteter Code für eine Runde
 ```
 
 Dies ist eine begrenzte, keine endlose Schleife. Sie endet, sobald die Liste
@@ -405,7 +433,7 @@ Ergebnis aus.
 
 Das vorgegebene `try`/`finally`-Gerüst nutzt das Aufräummuster von Tag 1.
 Lasst es stehen. Verwendet
-[`code/day-2/day2_09_reaction_game_2_solution.py`](../../code/day-2/day2_09_reaction_game_2_solution.py)
+[`code/day-2/day2_09_reaction_game_2_solution_de.py`](../../code/day-2/day2_09_reaction_game_2_solution_de.py)
 nur zur Wiederherstellung oder zum Vergleich, nachdem eure Version mit drei
 Runden funktioniert.
 
@@ -420,7 +448,7 @@ Wählt erst eine Erweiterung, wenn die Grundversion funktioniert:
 - erstellt eine Version für zwei Personen.
 
 Die optionale Datei
-[`code/day-2/day2_09_reaction_game_3_extension.py`](../../code/day-2/day2_09_reaction_game_3_extension.py)
+[`code/day-2/day2_09_reaction_game_3_extension_de.py`](../../code/day-2/day2_09_reaction_game_3_extension_de.py)
 ergänzt nach der funktionierenden Grundversion fünf Runden, eine dritte
 Ergebniskategorie und einen Durchschnitt. Sie prüft außerdem während der
 Wartezeit auf Tastendrücke, auch wenn diese vor ihrem Ende losgelassen werden.

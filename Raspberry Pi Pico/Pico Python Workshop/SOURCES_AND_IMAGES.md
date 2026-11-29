@@ -34,6 +34,15 @@ not copy the original TEALS slides, and their Pico labs replace the TEALS labs.
 
 ## Hardware source
 
+- PENGLIN 3386P 10 kΩ trimmer: [user-supplied product listing](https://www.amazon.de/dp/B0D4L6PPV9),
+  photographs and mechanical drawing. The listing was unavailable during
+  implementation; specifications were supplied by the user: three staggered
+  pins, approximately 9.5 × 9.5 × 5.4 mm body, 300° ± 10° travel,
+  ±10% resistance tolerance, 0.5 W rating. The blue trimmer artwork is original,
+  not copied product imagery. Pin 2 is the wiper; the diagram shows extended/bent
+  leads for visible hole contacts. Real fit and pin identification require an
+  unplugged hardware check before classroom use.
+
 - [Freenove FNK0063 documentation][freenove-docs]
 - [Freenove FNK0063 source repository and licence][freenove-repo]
 - Local reference PDF: [`../Python_Tutorial.pdf`](../Python_Tutorial.pdf)

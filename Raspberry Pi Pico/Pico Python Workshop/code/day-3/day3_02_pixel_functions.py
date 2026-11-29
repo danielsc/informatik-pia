@@ -43,4 +43,3 @@ try:
             chase(colour, 60)
 finally:
     show_colour(OFF)
-

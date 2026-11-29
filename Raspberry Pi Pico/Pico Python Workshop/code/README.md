@@ -1,12 +1,26 @@
 # Workshop Code
 
-These code files are shared by the
-[English](../workshop/en/) and [German](../workshop/de/) workshop materials.
-Python identifiers and comments remain in English in both versions.
+## Sprachversionen
+
+Deutsche Materialien verlinken Python-Dateien mit deutschen Kommentaren
+(`*_de.py`). Die passenden englischen Dateien stehen im selben Ordner ohne
+diesen Zusatz. Ausführbarer Code, Bezeichner und Ausgaben sind identisch.
+Auch Dateien ohne Kommentare haben beide Download-Versionen, damit die
+Dateiauswahl im Unterricht einheitlich bleibt.
+
+## Language versions
+
+The [German](../workshop/de/) materials link `*_de.py` files with German
+comments. The matching files without that suffix have English comments and
+are linked from the [English](../workshop/en/) materials. Executable code,
+identifiers and output strings are identical. Files without comments also
+have both download versions for a consistent classroom workflow.
 
 Filenames start with the day and a zero-padded activity number, for example
 `day2_01_values_casting.py`. All downloads can share the computer's Downloads
-folder without confusing files from different days. For each project, filenames
+folder without confusing files from different days. German files such as
+`day2_01_values_casting_de.py` also stay distinct. English filenames are listed
+below. For each project, filenames
 sort in teaching order: `1_starter`, then
 `2_solution`, then an optional `3_extension`. Open the starter first; solutions
 are teacher/recovery references, not the normal student workflow.
@@ -47,6 +61,7 @@ These come before any new wiring. Download from their matching slides.
 |---|---|---|
 | [`day2_01_values_casting.py`](day-2/day2_01_values_casting.py) | Local Python 3 | change `raw_value`; compare the types and percent |
 | [`day2_02_boolean_decisions.py`](day-2/day2_02_boolean_decisions.py) | Local Python 3 | change fixed values; predict comparisons and branches |
+| [`day2_02_if_basics.py`](day-2/day2_02_if_basics.py) | Local Python 3 | change `ready`; distinguish indented and unindented instructions |
 | [`day2_03_led_brightness.py`](day-2/day2_03_led_brightness.py) | MicroPython | reuse Day 1's GP15 LED; change only `percent` |
 | [`day2_04_while_conditions.py`](day-2/day2_04_while_conditions.py) | Local Python 3 | change the countdown; name its exit condition |
 | [`day2_05_lists.py`](day-2/day2_05_lists.py) | Local Python 3 | change the appended result; predict count and minimum |

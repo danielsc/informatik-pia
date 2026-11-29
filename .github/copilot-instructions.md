@@ -12,7 +12,7 @@
 - Each day spans several coupled surfaces:
   - `workshop/en/` and `workshop/de/`: detailed student labs and teacher guides;
   - `slides/en/` and `slides/de/`: Reveal.js teacher presentations;
-  - `code/day-N/`: shared MicroPython starters, solutions, and examples;
+  - `code/day-N/`: English Python files and German-commented `*_de.py` counterparts;
   - `diagrams/`: canonical standalone HTML/inline-SVG circuits and sibling PNGs.
   Treat the lesson, deck, program, wiring reference, and diagram as one system.
 - `code/teacher-tests/` contains hardware-preparation checks, not a host-side
@@ -100,10 +100,12 @@ git diff --check
   into English in the same change. Do not draft in English and translate into
   German. Preserve matching section/slide order, activities, safety warnings,
   links, code blocks, and speaker notes.
-- Do not translate Python, filenames, paths, identifiers, code comments, exact
+- Do not translate Python keywords, filenames, paths, identifiers, exact
   output strings, GPIO/pin names, electrical units, part numbers, commands,
-  shortcuts, or URLs. Shared code, diagrams, and technical assets must not be
-  duplicated into language directories.
+  shortcuts, or URLs. Translate code comments into German in the `*_de.py`
+  versions; keep English comments in the matching English files. Keep executable
+  code identical. Both versions live together in `code/`, not in lesson or slide
+  language directories. Diagrams and technical assets remain shared.
 - Keep student-facing material age-appropriate and free of curriculum-source
   provenance such as TEALS. Preserve required source and image attribution in
   `SOURCES_AND_IMAGES.md` and teacher-facing documentation.
@@ -122,7 +124,8 @@ git diff --check
   driver, and HC-SR04 Echo reaches GP18 through the 1 kΩ/2 kΩ divider. Keep
   voltages, resistor values, thresholds, and pin assignments identical across
   code, lessons, slides, diagrams, and both languages.
-- MicroPython examples use English names/comments, named uppercase hardware
+- MicroPython examples use English identifiers and language-specific comments,
+  named uppercase hardware
   constants, timeout-safe sensor reads, and `try`/`finally` cleanup for PWM,
   pixels, and outputs. Preserve starter/solution scaffolding and do not expose
   solution files as the normal student workflow.
@@ -216,7 +219,10 @@ git diff --check
 - Student files share one Downloads directory. Prefix Python filenames with
   the day and a zero-padded sequence, for example
   `day2_01_values_casting.py`, so files from different days remain distinct
-  and sort in teaching order. When applying this convention, update actual
+  and sort in teaching order. German-commented versions add `_de` before `.py`;
+  German materials link those files, English materials the English counterparts.
+  Keep both files synchronized, including comment line counts when activities
+  refer to line numbers. When applying this convention, update actual
   filenames, download attributes, visible labels, code dependencies, and all
   lesson/deck/documentation references together in both languages.
 - Build the hardware incrementally across days: students should normally leave

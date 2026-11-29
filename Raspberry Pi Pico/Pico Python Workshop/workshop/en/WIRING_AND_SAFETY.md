@@ -163,12 +163,21 @@ For the isolated teacher ADC test, use the
 
 | Part | Connection |
 |---|---|
-| potentiometer `3V3` outer pin | 3.3 V |
-| potentiometer centre `WIPER` | GP26 / ADC0 |
-| potentiometer `GND` outer pin | GND |
+| PENGLIN 3386P 10 kΩ, pin 3 | 3.3 V |
+| pin 2, `WIPER` | GP26 / ADC0 |
+| pin 1 | GND |
 | button signal | GP13 with 10 kΩ pull-down to GND |
 | button other terminal | 3.3 V |
 | LED | GP15 through 220 Ω to LED, then GND |
+
+Insert the 3386P directly into the breadboard. Its three staggered pins must
+occupy **three separate terminal strips**: pin 3 at column 37, row g; pin 2 at
+column 38, row f; pin 1 at column 39, row g. Each jumper uses a different hole
+in the same strip. The drawing shows extended/bent leads to keep every contact
+visible; check the actual fit without forcing the legs into place. Before use,
+the teacher identifies the wiper with power disconnected: the two end pins
+remain about 10 kΩ apart, while resistance between pin 2 and an end pin changes
+as the adjuster turns. Its travel is about 300°; do not turn it endlessly.
 
 Use only 3.3 V across the potentiometer. Turning the shaft moves the centre
 wiper between 0 V and 3.3 V.

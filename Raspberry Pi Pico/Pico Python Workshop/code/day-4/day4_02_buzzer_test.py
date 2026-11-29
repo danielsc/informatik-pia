@@ -26,4 +26,3 @@ try:
 finally:
     buzzer.duty_u16(0)
     buzzer.deinit()
-
