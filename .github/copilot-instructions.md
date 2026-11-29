@@ -95,9 +95,11 @@ git diff --check
 
 ## Project conventions
 
-- English is the source language. Change English first, then update the matching
-  German lesson or deck in the same change. Preserve matching section/slide
-  order, activities, safety warnings, links, code blocks, and speaker notes.
+- German is the source language. Create and revise content in German first,
+  based on the user's instructions, then translate the finalized German content
+  into English in the same change. Do not draft in English and translate into
+  German. Preserve matching section/slide order, activities, safety warnings,
+  links, code blocks, and speaker notes.
 - Do not translate Python, filenames, paths, identifiers, code comments, exact
   output strings, GPIO/pin names, electrical units, part numbers, commands,
   shortcuts, or URLs. Shared code, diagrams, and technical assets must not be
