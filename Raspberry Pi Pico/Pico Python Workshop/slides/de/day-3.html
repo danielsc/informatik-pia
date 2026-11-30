@@ -130,9 +130,9 @@
         <p class="activity watch">Anschauen und besprechen · Benennt Funktion und Argument</p>
         <div class="grid-2">
           <pre><code class="language-python" data-trim>
-print("Ready")
+print("Bereit")
 sleep_ms(500)
-print("Go!")
+print("Los!")
           </code></pre>
           <div>
             <div class="card">
@@ -141,7 +141,7 @@ print("Go!")
             </div>
             <div class="card" style="margin-top: 0.6em;">
               <h3>Argument</h3>
-              <p>Der Wert in den Klammern, zum Beispiel <code>"Ready"</code> oder <code>500</code>.</p>
+              <p>Der Wert in den Klammern, zum Beispiel <code>"Bereit"</code> oder <code>500</code>.</p>
             </div>
           </div>
         </div>
@@ -158,7 +158,7 @@ print("Go!")
         <div class="grid-2">
           <pre><code class="language-python" data-trim>
 def cheer():
-    print("Go, Pico!")
+    print("Los, Pico!")
 
 cheer()
 cheer()
@@ -169,7 +169,7 @@ cheer()
           </div>
         </div>
         <div class="callout success"><p>Ein Name kann viele wiederholte Zeilen ersetzen.</p></div>
-        <p class="tiny"><a href="../../code/day-3/day3_00_functions_and_loops.py" download="day3_00_functions_and_loops.py"><code>day3_00_functions_and_loops.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-3/day3_00_functions_and_loops_de.py" download="day3_00_functions_and_loops_de.py"><code>day3_00_functions_and_loops_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block finden, vorhersagen und starten; kein RGB-Aufbau oder MicroPython nötig.
 
@@ -189,7 +189,7 @@ cheer()
             <text x="180" y="155" text-anchor="middle" fill="white" font-family="sans-serif" font-size="18">IN: S V G</text>
             <text x="180" y="278" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="17">Bauteilskizze — kein Schaltplan</text>
           </svg>
-          <div class="card"><h3>Einzeln steuerbare RGB-Pixel</h3><p>Jede der <strong>8 LEDs</strong> mischt Rot, Grün und Blau. Wählt eine Farbe für alle acht — oder eine andere Farbe an jeder Position.</p><p>Ein Datensignal an GP16 steuert alle acht. Niedrige Helligkeitswerte nutzen. Das Modul bleibt neben dem Breadboard; am IN-Anschluss Male–Female-Jumper verwenden.</p></div>
+          <div class="card"><h3>Einzeln steuerbare RGB-Pixel</h3><p>Jede der <strong>8 LEDs</strong> mischt Rot, Grün und Blau. Wählt eine Farbe für alle acht — oder eine andere Farbe an jeder Position.</p><p>Ein Datensignal an GP16 steuert alle acht LEDs. Nutzt niedrige Helligkeitswerte. Das Modul bleibt neben dem Breadboard und wird nicht aufgesteckt. Am IN-Anschluss Stecker-Buchse-Kabel verwenden.</p></div>
         </div>
         <aside class="notes">Echtes quadratisches Modul zeigen und acht LEDs sowie IN-Anschluss finden. Die eigene Skizze erklärt Fähigkeiten, keine Verdrahtung. Noch nichts verbinden oder aufrufen: Der vollständige Schaltplan bleibt unmittelbar vor dem Aufbau.</aside>
       </section>
@@ -203,23 +203,20 @@ cheer()
 GREEN = (0, 30, 0)
 
 def show_colour(colour):
-    print("Colour:", colour)
+    print("Farbe:", colour)
 
 show_colour(GREEN)
           </code></pre>
           <div>
             <div class="card">
               <h3>Ein neuer Typ: Tupel</h3>
-              <p>Ein Tupel bündelt Werte in fester Reihenfolge: <code>(red, green, blue)</code>.</p>
-            </div>
-            <div class="card" style="margin-top: 0.6em;">
-              <h3>Parameter und Argument</h3>
-              <p><code>colour</code> ist der Parameter. <code>GREEN</code> ist das beim Aufruf übergebene Argument.</p>
+              <p>Ein Tupel bündelt Werte in fester Reihenfolge: <code>(red, green, blue)</code>. Ihr kennt Tupel aus der Mathematik, z. B. Koordinaten von Punkten.</p>
+              <p><strong>Beim Aufruf:</strong> <code>colour</code> ist der Parameter. <code>GREEN</code> ist das übergebene Argument.</p>
             </div>
           </div>
         </div>
         <div class="callout warning"><p>Haltet RGB-Werte niedrig, zum Beispiel <code>30</code>. So sind die Pixel sichtbar, ohne zu blenden.</p></div>
-        <p class="tiny"><a href="../../code/day-3/day3_00_functions_and_loops.py" download="day3_00_functions_and_loops.py"><code>day3_00_functions_and_loops.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-3/day3_00_functions_and_loops_de.py" download="day3_00_functions_and_loops_de.py"><code>day3_00_functions_and_loops_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block finden, vorhersagen und starten; kein RGB-Aufbau oder MicroPython nötig.
 
@@ -231,7 +228,7 @@ show_colour(GREEN)
 
       <section id="return-values">
         <p class="eyebrow">Rückgabe oder Ausgabe</p>
-        <h2><code>print</code> zeigt einen Wert; <code>return</code> gibt ihn zurück</h2>
+        <h2><code>print</code> zeigt; <code>return</code> gibt zurück</h2>
         <p class="activity watch">Anschauen und besprechen · Mit welcher Zeile kann späterer Code entscheiden?</p>
         <div class="grid-2">
           <pre><code class="language-python" data-trim>
@@ -242,11 +239,11 @@ print(doubled(4))
 answer = doubled(4)
           </code></pre>
           <div>
-            <div class="card"><h3><code>print(...)</code></h3><p>Zeigt jetzt einen Wert an.</p></div>
+            <div class="card"><h3><code>print(...)</code></h3><p>Zeigt jetzt einen Wert in der Kommandozeile (Thonny-Shell) an.</p></div>
             <div class="card" style="margin-top: 0.6em;"><h3><code>return ...</code></h3><p>Gibt einen Wert zurück, damit anderer Code ihn speichern, vergleichen oder weitergeben kann.</p></div>
           </div>
         </div>
-        <div class="callout danger"><p>Gibt eine Funktion eine Farbe nur aus, kann keine andere Funktion damit eine Animation wählen.</p></div>
+        <div class="callout danger"><p>Gibt eine Funktion eine Farbe nur aus, kann keine andere Funktion damit eine Animation wählen: <code>print</code> zeigt sie nur an, statt sie als Wert zurückzugeben.</p></div>
         <aside class="notes">
           Vergleicht wie in TEALS 3.03 return und print. answer = doubled(4) funktioniert nur wegen des Rückgabewerts.
         </aside>
@@ -303,7 +300,7 @@ for index in range(8):
           </div>
         </div>
         <div class="callout"><p>Ein <strong>Index</strong> ist eine Positionsnummer. Unsere acht Pixel haben die Indizes 0 bis 7.</p></div>
-        <p class="tiny"><a href="../../code/day-3/day3_00_functions_and_loops.py" download="day3_00_functions_and_loops.py"><code>day3_00_functions_and_loops.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-3/day3_00_functions_and_loops_de.py" download="day3_00_functions_and_loops_de.py"><code>day3_00_functions_and_loops_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block finden, vorhersagen und starten; kein RGB-Aufbau oder MicroPython nötig.
 
@@ -360,21 +357,21 @@ pixels.write()
         <div class="grid-2">
           <pre><code class="language-python" data-trim>
 for lap in range(2):
-    for colour in ["red", "green"]:
+    for colour in ["rot", "grün"]:
         print(lap, colour)
           </code></pre>
           <table class="compact-table">
             <thead><tr><th>Schritt</th><th><code>lap</code></th><th><code>colour</code></th></tr></thead>
             <tbody>
-              <tr><td>1</td><td>0</td><td>red</td></tr>
-              <tr><td>2</td><td>0</td><td>green</td></tr>
-              <tr><td>3</td><td>1</td><td>red</td></tr>
-              <tr><td>4</td><td>1</td><td>green</td></tr>
+              <tr><td>1</td><td>0</td><td>rot</td></tr>
+              <tr><td>2</td><td>0</td><td>grün</td></tr>
+              <tr><td>3</td><td>1</td><td>rot</td></tr>
+              <tr><td>4</td><td>1</td><td>grün</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="callout"><p>Dasselbe Muster seht ihr am Ende von <a href="../../code/day-3/day3_02_pixel_functions.py" download="day3_02_pixel_functions.py"><code>day3_02_pixel_functions.py</code></a>, hier nur als kürzeres Beispiel.</p></div>
-        <p class="tiny"><a href="../../code/day-3/day3_00_functions_and_loops.py" download="day3_00_functions_and_loops.py"><code>day3_00_functions_and_loops.py</code></a></p>
+        <div class="callout"><p>Dasselbe Muster seht ihr am Ende von <a href="../../code/day-3/day3_02_pixel_functions_de.py" download="day3_02_pixel_functions_de.py"><code>day3_02_pixel_functions_de.py</code></a>, hier nur als kürzeres Beispiel.</p></div>
+        <p class="tiny"><a href="../../code/day-3/day3_00_functions_and_loops_de.py" download="day3_00_functions_and_loops_de.py"><code>day3_00_functions_and_loops_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block finden, vorhersagen und starten; kein RGB-Aufbau oder MicroPython nötig.
 
@@ -407,7 +404,7 @@ for lap in range(2):
           <img src="../../diagrams/rgb8-module.png" alt="Vollständige Schaltung: quadratisches 8-RGB-Modul neben dem Breadboard, mit Male–Female-Jumpern von IN S V G zu GP16, 3.3 V und GND.">
         </div>
         <aside class="notes">
-          Die Folie führt die Schaltung für day3_01_neopixel_colours.py ein. USB bleibt getrennt: IN S an GP16, IN V an 3.3 V, IN G an GND. Kontrolle zu zweit mit der HTML-Tabelle. Modul neben dem Board lassen: Female-Enden an IN S/V/G, Male-Enden ins Breadboard. Modul nicht direkt einstecken.
+          Die Folie führt die Schaltung für day3_01_neopixel_colours_de.py ein. USB bleibt getrennt: IN S an GP16, IN V an 3.3 V, IN G an GND. Kontrolle zu zweit mit der HTML-Tabelle. Modul neben dem Board lassen: Female-Enden an IN S/V/G, Male-Enden ins Breadboard. Modul nicht direkt einstecken.
         </aside>
       </section>
 
@@ -419,7 +416,7 @@ for lap in range(2):
           <div>
             <div class="card">
               <h3>Herunterladen und starten</h3>
-              <p><a href="../../code/day-3/day3_01_neopixel_colours.py" download="day3_01_neopixel_colours.py"><code>day3_01_neopixel_colours.py</code></a></p>
+              <p><a href="../../code/day-3/day3_01_neopixel_colours_de.py" download="day3_01_neopixel_colours_de.py"><code>day3_01_neopixel_colours_de.py</code></a></p>
               <ol class="tight">
                 <li>Verbindet USB erst nach der Kontrolle zu zweit.</li>
                 <li>Achtet auf Rot, Grün, Blau, Amber und danach Aus.</li>
@@ -449,7 +446,7 @@ AMBER = (20, 10, 0)
       <section>
         <p class="eyebrow">Wiederverwendung im fertigen Code</p>
         <h2>Drei Funktionen, drei Aufgaben</h2>
-        <p class="activity">In Thonny ausprobieren · <a href="../../code/day-3/day3_02_pixel_functions.py" download="day3_02_pixel_functions.py"><code>day3_02_pixel_functions.py</code></a> ausführen, Funktionen finden</p>
+        <p class="activity">In Thonny ausprobieren · <a href="../../code/day-3/day3_02_pixel_functions_de.py" download="day3_02_pixel_functions_de.py"><code>day3_02_pixel_functions_de.py</code></a> ausführen, Funktionen finden</p>
           <pre><code class="language-python" data-trim>
 def show_colour(colour):
     pixels.fill(colour)
@@ -462,13 +459,13 @@ def chase(colour, delay_ms):
 def level_to_colour(percent):
     ...
           </code></pre>
-        <aside class="notes">Drei benannte Aufgaben in day3_02_pixel_functions.py zeigen. Nur ein Ausschnitt; Importe und Pixeleinrichtung bleiben in der Datei. Unverändertes Beispiel an der geprüften RGB-Schaltung ausführen, dann mit den Lesefragen fortsetzen.</aside>
+        <aside class="notes">Drei benannte Aufgaben in day3_02_pixel_functions_de.py zeigen. Nur ein Ausschnitt; Importe und Pixeleinrichtung bleiben in der Datei. Unverändertes Beispiel an der geprüften RGB-Schaltung ausführen, dann mit den Lesefragen fortsetzen.</aside>
       </section>
 
       <section>
         <p class="eyebrow">Wiederverwendbare Aufgaben lesen</p>
         <h2>Was geht hinein — und was kommt zurück?</h2>
-        <p class="activity">In Thonny ausprobieren · <a href="../../code/day-3/day3_02_pixel_functions.py" download="day3_02_pixel_functions.py"><code>day3_02_pixel_functions.py</code></a> offen lassen</p>
+        <p class="activity">In Thonny ausprobieren · <a href="../../code/day-3/day3_02_pixel_functions_de.py" download="day3_02_pixel_functions_de.py"><code>day3_02_pixel_functions_de.py</code></a> offen lassen</p>
         <div class="grid-2">
             <div class="card">
               <h3>Findet und erklärt</h3>
@@ -484,7 +481,7 @@ def level_to_colour(percent):
               <p>Eine zurückgegebene Farbe ist besser wiederverwendbar, weil späterer Code den Wert nutzen kann.</p>
           </div>
         </div>
-        <div class="callout"><p>Öffnet <a href="../../code/day-3/day3_02_pixel_functions.py" download="day3_02_pixel_functions.py"><code>day3_02_pixel_functions.py</code></a> und ordnet jedem Funktionsnamen seine Aufgabe zu.</p></div>
+        <div class="callout"><p>Öffnet <a href="../../code/day-3/day3_02_pixel_functions_de.py" download="day3_02_pixel_functions_de.py"><code>day3_02_pixel_functions_de.py</code></a> und ordnet jedem Funktionsnamen seine Aufgabe zu.</p></div>
         <aside class="notes">
           Die Klasse liest ein fertiges Beispiel als Vorbereitung auf den Starter und verändert diese Datei nicht zu einem neuen Projekt.
         </aside>
@@ -496,7 +493,7 @@ def level_to_colour(percent):
         <h2>Baut euer eigenes Pixel Pet</h2>
         <p class="activity">Zu zweit arbeiten · Die nächsten Folien begleiten euer Projekt</p>
         <p class="lede">RGB und den Drehknopf von Tag 2 verbunden lassen. Folgt den nächsten Folien: Schaltung prüfen, Starter öffnen, dann drei Zustandsanimationen bauen.</p>
-        <p class="tiny"><a href="../../code/day-3/day3_03_pixel_pet_1_starter.py" download="day3_03_pixel_pet_1_starter.py"><code>day3_03_pixel_pet_1_starter.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-3/day3_03_pixel_pet_1_starter_de.py" download="day3_03_pixel_pet_1_starter_de.py"><code>day3_03_pixel_pet_1_starter_de.py</code></a></p>
         <aside class="notes">
           Projektstart, keine weitere gemeinsame Einführung. Teams arbeiten im eigenen Tempo: Eingang und Zustand prüfen, danach jeweils eine Animation testen.
 
@@ -512,7 +509,7 @@ def level_to_colour(percent):
         <div class="diagram-frame contain">
           <img src="../../diagrams/neopixel-and-potentiometer.png" alt="Vollständige Pixel-Pet-Schaltung: 8-RGB-Modul neben dem Board, Male–Female-IN-Jumper zu GP16, 3.3 V und GND; Potentiometer außen an 3.3 V und GND, Schleifer an GP26 ADC0.">
         </div>
-        <aside class="notes">Die vollständige Schaltung für day3_03_pixel_pet_1_starter.py. RGB-Test stoppen, USB trennen. Getestetes Modul neben dem Board sowie LED, Taster und Potentiometer von Tag 2 angeschlossen lassen. Für das Pixel Pet keine neuen Teile oder Umplatzierung nötig. Skalierbare HTML-Tabelle öffnen.</aside>
+        <aside class="notes">Die vollständige Schaltung für day3_03_pixel_pet_1_starter_de.py. RGB-Test stoppen, USB trennen. Getestetes Modul neben dem Board sowie LED, Taster und Potentiometer von Tag 2 angeschlossen lassen. Für das Pixel Pet keine neuen Teile oder Umplatzierung nötig. Skalierbare HTML-Tabelle öffnen.</aside>
       </section>
 
       <section>
@@ -522,9 +519,9 @@ def level_to_colour(percent):
             <table class="compact-table">
               <thead><tr><th>Potentiometer-Pin</th><th>Verbindung</th></tr></thead>
               <tbody>
-                <tr><td><code>3V3</code> äußerer Pin</td><td>dieselbe versorgte 3.3-V-Schiene wie RGB <code>IN V</code></td></tr>
-                <tr><td>mittlerer <code>WIPER</code></td><td>GP26 / ADC0</td></tr>
-                <tr><td><code>GND</code> äußerer Pin</td><td>dieselbe gemeinsame GND-Schiene wie RGB <code>IN G</code></td></tr>
+                <tr><td>3386P Pin 3</td><td>dieselbe versorgte 3.3-V-Schiene wie RGB <code>IN V</code></td></tr>
+                <tr><td>Pin 2 · <code>WIPER</code></td><td>GP26 / ADC0</td></tr>
+                <tr><td>Pin 1</td><td>dieselbe gemeinsame GND-Schiene wie RGB <code>IN G</code></td></tr>
               </tbody>
             </table>
             <div class="callout warning" style="margin-top: 0.7em;">
@@ -538,7 +535,7 @@ def level_to_colour(percent):
       <section>
         <p class="eyebrow">Starter öffnen</p>
         <h2>Lest zuerst den Drehknopf und wählt einen Zustand</h2>
-        <p class="activity">Schaltung testen · Öffnet <a href="../../code/day-3/day3_03_pixel_pet_1_starter.py" download="day3_03_pixel_pet_1_starter.py"><code>day3_03_pixel_pet_1_starter.py</code></a></p>
+        <p class="activity">Schaltung testen · Öffnet <a href="../../code/day-3/day3_03_pixel_pet_1_starter_de.py" download="day3_03_pixel_pet_1_starter_de.py"><code>day3_03_pixel_pet_1_starter_de.py</code></a></p>
         <div class="grid-2">
           <div class="card">
             <h3>Bereits vorgegeben</h3>
@@ -586,7 +583,7 @@ def level_to_colour(percent):
           <li>Führt das ganze Programm aus und dreht den Knopf durch alle Bereiche.</li>
         </ol>
         <aside class="notes">
-          Haltet jede Funktion klein und beobachtbar. Bei korrekter Zustandswahl eine Anzeigefunktion direkt aufrufen. In day3_03_pixel_pet_1_starter.py bleiben Energie und Zustand als Debug-Hilfe erhalten. Gelernte for-Schleifen, Listen, if und Funktionen verwenden; kein Modulo und kein range mit drei Argumenten. Jede Funktion vor der Integration direkt testen.
+          Haltet jede Funktion klein und beobachtbar. Bei korrekter Zustandswahl eine Anzeigefunktion direkt aufrufen. In day3_03_pixel_pet_1_starter_de.py bleiben Energie und Zustand als Debug-Hilfe erhalten. Gelernte for-Schleifen, Listen, if und Funktionen verwenden; kein Modulo und kein range mit drei Argumenten. Jede Funktion vor der Integration direkt testen.
         </aside>
       </section>
 
@@ -630,14 +627,14 @@ def level_to_colour(percent):
         <p class="activity watch">Referenz mit der Lehrkraft · Eigenen Starter behalten</p>
         <div class="card">
           <h3>Vollständige Lösung</h3>
-          <p><a href="../../code/day-3/day3_03_pixel_pet_2_solution.py" download="day3_03_pixel_pet_2_solution.py"><code>day3_03_pixel_pet_2_solution.py</code></a></p>
+          <p><a href="../../code/day-3/day3_03_pixel_pet_2_solution_de.py" download="day3_03_pixel_pet_2_solution_de.py"><code>day3_03_pixel_pet_2_solution_de.py</code></a></p>
           <p>Für Demonstration, gemeinsamen Neustart oder Vergleich nach eigener funktionierender Zustandswahl und Animation. Eine Funktion vergleichen, nicht die ganze Datei auf einmal.</p>
           <p>Benötigt die vollständige RGB- und Potentiometer-Schaltung, nicht nur den RGB-Testaufbau.</p>
         </div>
         <div class="callout warning" style="margin-top: 0.7em;"><p>Nach Downloads herunterladen und in Thonny links in der Dateiansicht des Computers öffnen. Nur an der geprüften Gesamtschaltung mit MicroPython ausführen. Aufräumen der Pixel beibehalten.</p></div>
         <aside class="notes">
           Diese Referenz folgt der Abschlussfrage und ist nicht der normale Einstieg.
-          Die Klasse arbeitet in day3_03_pixel_pet_1_starter.py. Lösung nur für
+          Die Klasse arbeitet in day3_03_pixel_pet_1_starter_de.py. Lösung nur für
           Demonstration, gemeinsamen Neustart oder gezielten Vergleich nach eigener
           Arbeit freigeben. Die vollständige Datei läuft eigenständig und importiert
           keine früheren Beispiele.

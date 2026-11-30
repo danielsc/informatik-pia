@@ -93,6 +93,7 @@ body {
 }
 
 .reveal pre code {
+  display: block;
   max-height: 500px;
   padding: 0.85em 1em;
   line-height: 1.38;
@@ -240,6 +241,49 @@ body {
 .callout p {
   margin: 0;
   font-size: 0.8em;
+}
+
+.callout p + p {
+  margin-top: 0.4em;
+}
+
+.midquiz-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.midquiz-form legend {
+  margin-bottom: 0.4em;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.midquiz-answers {
+  display: grid;
+  gap: 0.4em;
+  align-content: start;
+  font-size: 0.7em;
+}
+
+.midquiz-actions {
+  display: flex;
+  gap: 0.5em;
+}
+
+.midquiz-content .checkpoint-button {
+  margin-top: 0;
+  font-size: 0.65em;
+}
+
+.midquiz-content > p,
+.midquiz-result p {
+  font-size: 0.7em;
+}
+
+.midquiz-result p {
+  margin: 0.35em 0;
 }
 
 .activity {

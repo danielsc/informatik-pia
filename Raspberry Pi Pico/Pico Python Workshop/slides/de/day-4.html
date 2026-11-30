@@ -92,12 +92,12 @@ distance_cm = pulse_us * 0.0343 / 2
         <pre><code class="language-python" data-trim>
 for distance in [40, None]:
     if distance is None:
-        print("No echo")
+        print("Kein Echo")
     else:
         print(distance)
         </code></pre>
         <div class="callout danger"><p>Wenn bei einem Fehler <code>0</code> verwendet wird, bedeutet das fälschlich: „Der Gegenstand berührt den Sensor.“</p></div>
-        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings_de.py" download="day4_00_measurements_and_settings_de.py"><code>day4_00_measurements_and_settings_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
           TEALS führt None mit Funktionsrückgaben ein. Vergleicht „kein Wert“ mit der gültigen Zahl null und lasst beide Zweige zeigen.</aside>
@@ -157,7 +157,7 @@ print(zone["pause_ms"])
           <div class="card"><h3>Schlüssel</h3><p><code>"colour"</code> ist die Bezeichnung, mit der ein Wert gefunden wird.</p></div>
           <div class="card"><h3>Wert</h3><p><code>"amber"</code> ist die unter diesem Schlüssel gespeicherte Einstellung.</p></div>
         </div>
-        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings_de.py" download="day4_00_measurements_and_settings_de.py"><code>day4_00_measurements_and_settings_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
 
@@ -175,7 +175,7 @@ zone["pause_ms"] = 400
 print(zone)
         </code></pre>
         <div class="callout"><p>Der Schlüssel bleibt <code>"pause_ms"</code>; sein Wert ändert sich von <code>600</code> zu <code>400</code>.</p></div>
-        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings_de.py" download="day4_00_measurements_and_settings_de.py"><code>day4_00_measurements_and_settings_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
 
@@ -197,7 +197,7 @@ ZONE_CONFIG = {
 pause = ZONE_CONFIG["caution"]["pause_ms"]
         </code></pre>
         <div class="callout success"><p>Wählt zuerst <code>"caution"</code> und lest dann <code>"pause_ms"</code> aus: <code>520</code>.</p></div>
-        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings_de.py" download="day4_00_measurements_and_settings_de.py"><code>day4_00_measurements_and_settings_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
 
@@ -280,7 +280,7 @@ alert_once(zone)
           <img src="../../diagrams/distance-sensor.png" alt="Sichere HC-SR04-Schaltung mit VBUS, Trigger an GP19 und einem Echo-Spannungsteiler aus 1 kΩ und 2 kΩ zum Schutz von GP18.">
         </div>
         <aside class="notes">
-          Dieser Schaltplan gehört zu day4_01_distance_sensor.py. Verfolgt VBUS zu VCC, GP19 zu Trigger, Echo über 1 kΩ zum GP18-Knotenpunkt, von dort 2 kΩ zu GND und Sensor-GND zu gemeinsamer Masse. HC-SR04 neben dem Breadboard lassen: Female-Jumperenden an das Modul, Male-Enden ins Board. Prüfung durch Lehrkraft vor USB.
+          Dieser Schaltplan gehört zu day4_01_distance_sensor_de.py. Verfolgt VBUS zu VCC, GP19 zu Trigger, Echo über 1 kΩ zum GP18-Knotenpunkt, von dort 2 kΩ zu GND und Sensor-GND zu gemeinsamer Masse. HC-SR04 neben dem Breadboard lassen: Female-Jumperenden an das Modul, Male-Enden ins Board. Prüfung durch Lehrkraft vor USB.
         </aside>
       </section>
 
@@ -309,7 +309,7 @@ alert_once(zone)
         <h2>Messt, bevor ihr vertraut</h2>
         <p class="activity">Schaltung testen · Erst Lehrkraftprüfung, dann USB + MicroPython (Raspberry Pi Pico)</p>
         <div class="grid-2">
-          <div class="card"><h3>Herunterladen und starten</h3><p><a href="../../code/day-4/day4_01_distance_sensor.py" download="day4_01_distance_sensor.py"><code>day4_01_distance_sensor.py</code></a></p><p>Messt einen flachen Gegenstand bei 10, 20, 40, 60 und 100 cm.</p></div>
+          <div class="card"><h3>Herunterladen und starten</h3><p><a href="../../code/day-4/day4_01_distance_sensor_de.py" download="day4_01_distance_sensor_de.py"><code>day4_01_distance_sensor_de.py</code></a></p><p>Messt einen flachen Gegenstand bei 10, 20, 40, 60 und 100 cm.</p></div>
           <div class="card"><h3>Vergleichen</h3><p>Nehmt an jeder Position drei Messwerte auf. Notiert die Abweichung vom Abstand am Lineal.</p></div>
         </div>
         <div class="callout warning" style="margin-top:0.7em;"><p>Probiert danach einen weichen und einen schrägen Gegenstand. Beschreibt die Änderungen; „repariert“ den Code noch nicht.</p></div>
@@ -335,7 +335,7 @@ alert_once(zone)
           <img src="../../diagrams/passive-buzzer.png" alt="Passiver Buzzer an VBUS, geschaltet durch einen S8050-Transistor; dessen Basis ist über 1 kΩ mit GP14 verbunden.">
         </div>
         <aside class="notes">
-          Dieser Schaltplan gehört zu day4_02_buzzer_test.py. Lasst Plusmarkierung und flache Transistorseite finden. E, B und C immer mit dem Kursschaltplan prüfen.
+          Dieser Schaltplan gehört zu day4_02_buzzer_test_de.py. Lasst Plusmarkierung und flache Transistorseite finden. E, B und C immer mit dem Kursschaltplan prüfen.
         </aside>
       </section>
 
@@ -364,7 +364,7 @@ alert_once(zone)
         <h2>Beginnt kurz und leise</h2>
         <p class="activity">Schaltung testen · E/B/C zu zweit prüfen, dann USB verbinden</p>
         <div class="grid-2">
-          <div class="card"><h3>Ausführen</h3><p><a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py"><code>day4_02_buzzer_test.py</code></a></p></div>
+          <div class="card"><h3>Ausführen</h3><p><a href="../../code/day-4/day4_02_buzzer_test_de.py" download="day4_02_buzzer_test_de.py"><code>day4_02_buzzer_test_de.py</code></a></p></div>
           <div class="card"><h3>Beobachten</h3><p>Drei kurze Töne: 1200 Hz, 1600 Hz und 2000 Hz.</p></div>
         </div>
         <div class="callout warning" style="margin-top: 0.7em;"><p>Haltet den Buzzer von Ohren fern. Eine Teilnahme nur mit visuellen Signalen ist immer möglich.</p></div>
@@ -379,7 +379,7 @@ alert_once(zone)
         <h2>Baut euren Näherungsalarm</h2>
         <p class="activity">Zu zweit arbeiten · Folgt den nächsten Schritten in eurem Tempo</p>
         <p class="lede">Beide getesteten Schaltungen behalten. Mit den nächsten Folien prüfen und erneut testen, dann das vollständige Alarmbeispiel starten. Regeln und Einstellungen verfolgen.</p>
-        <p class="tiny"><a href="../../code/day-4/day4_03_proximity_alarm.py" download="day4_03_proximity_alarm.py"><code>day4_03_proximity_alarm.py</code></a></p>
+        <p class="tiny"><a href="../../code/day-4/day4_03_proximity_alarm_de.py" download="day4_03_proximity_alarm_de.py"><code>day4_03_proximity_alarm_de.py</code></a></p>
         <aside class="notes">
           Das Tagesprojekt nutzt das vollständige Beispiel, keinen Starter. Teams verfolgen, testen und verändern es selbstständig; beide Bauteiltests müssen zuvor bestehen.
 
@@ -396,7 +396,7 @@ alert_once(zone)
           <img src="../../diagrams/proximity-alarm.png" alt="Kombinierter Näherungsalarm mit HC-SR04 neben dem Board an GP18 und GP19, geschütztem Echo-Spannungsteiler sowie transistorbetriebenem passivem Buzzer an GP14.">
         </div>
         <aside class="notes">
-          Dieser Schaltplan gehört zu day4_03_proximity_alarm.py. Geprüfter Spannungsteiler und getesteter Buzzer-Treiber bleiben an denselben Positionen; keine neuen Teile nötig. Die eingebaute LED liefert die sichtbare Ausgabe. Ungenutzte gewöhnliche LED und frühere Bauteile bleiben angeschlossen.
+          Dieser Schaltplan gehört zu day4_03_proximity_alarm_de.py. Geprüfter Spannungsteiler und getesteter Buzzer-Treiber bleiben an denselben Positionen; keine neuen Teile nötig. Die eingebaute LED liefert die sichtbare Ausgabe. Ungenutzte gewöhnliche LED und frühere Bauteile bleiben angeschlossen.
         </aside>
       </section>
 
@@ -408,9 +408,9 @@ alert_once(zone)
           <li>Lasst den geprüften Sensor und Echo-Spannungsteiler liegen.</li>
           <li>Lasst getesteten Buzzer, Transistor und 1-kΩ-Basiswiderstand liegen; ergänzt nichts.</li>
           <li>Prüft 5 V, gemeinsame Masse, Spannungsteiler-Knotenpunkt und Transistor <code>E/B/C</code>.</li>
-          <li>Verbindet USB wieder und führt den <a href="../../code/day-4/day4_01_distance_sensor.py" download="day4_01_distance_sensor.py">Entfernungstest</a> erneut aus.</li>
-          <li>Führt den <a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py">Buzzer-Test</a> erneut aus.</li>
-          <li>Ladet erst danach das vollständige Beispiel <a href="../../code/day-4/day4_03_proximity_alarm.py" download="day4_03_proximity_alarm.py"><code>day4_03_proximity_alarm.py</code></a> herunter und öffnet es.</li>
+          <li>Verbindet USB wieder und führt den <a href="../../code/day-4/day4_01_distance_sensor_de.py" download="day4_01_distance_sensor_de.py">Entfernungstest</a> erneut aus.</li>
+          <li>Führt den <a href="../../code/day-4/day4_02_buzzer_test_de.py" download="day4_02_buzzer_test_de.py">Buzzer-Test</a> erneut aus.</li>
+          <li>Ladet erst danach das vollständige Beispiel <a href="../../code/day-4/day4_03_proximity_alarm_de.py" download="day4_03_proximity_alarm_de.py"><code>day4_03_proximity_alarm_de.py</code></a> herunter und öffnet es.</li>
         </ol>
         <aside class="notes">
           Fällt ein Komponententest aus, stoppt und repariert diese Schicht. Das kombinierte Programm dient nicht zur Diagnose zweier ungeprüfter Schaltungen.

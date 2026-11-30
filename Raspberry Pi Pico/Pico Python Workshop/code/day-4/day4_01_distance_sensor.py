@@ -39,4 +39,3 @@ try:
         sleep_ms(300)
 finally:
     trigger.off()
-

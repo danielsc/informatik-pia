@@ -54,7 +54,7 @@ Buzzer-Treiber. Lasst den Teiler niemals weg.
 
 ## 1. Messt Hin- und Rückweg
 
-Führt [`code/day-4/day4_01_distance_sensor.py`](../../code/day-4/day4_01_distance_sensor.py)
+Führt [`code/day-4/day4_01_distance_sensor_de.py`](../../code/day-4/day4_01_distance_sensor_de.py)
 aus. Der Sensor sendet einen Ultraschallimpuls und misst die Zeit bis zu seiner
 Rückkehr:
 
@@ -72,7 +72,7 @@ Ultraschallzyklen mit 40 kHz (ungefähr 200 Mikrosekunden). Sein
 high. `time_pulse_us(echo, 1, timeout)` wartet auf high und misst bis low;
 die Wartezeit vor dem high-Pegel wird nicht mitgemessen.
 
-Bei „No echo“ stoppt und trennt USB: VCC muss mit VBUS/5 V verbunden sein,
+Bei „Kein Echo“ stoppt und trennt USB: VCC muss mit VBUS/5 V verbunden sein,
 Trig mit GP19 und Echo **über den Teiler** mit GP18, nicht umgekehrt.
 Verbindet alle Massepunkte. Testet einen flachen Gegenstand in 20–50 cm
 Abstand. Eine rote Schiene führt nicht automatisch 5 V: Verfolgt ihre Versorgung.
@@ -104,7 +104,7 @@ Messung“, nicht die Zahl null.
 distance = measure_distance_cm()
 
 if distance is None:
-    print("No echo")
+    print("Kein Echo")
 else:
     print(distance)
 ```
@@ -130,7 +130,7 @@ und die
 [Buzzer-Lektion](https://docs.freenove.com/projects/fnk0063/en/latest/fnk0063/codes/Python/7_Buzzer.html).
 Der lokale Schaltplan ist eine eigene Kursgrafik auf Grundlage dieser Quelle.
 
-Führt [`code/day-4/day4_02_buzzer_test.py`](../../code/day-4/day4_02_buzzer_test.py) aus.
+Führt [`code/day-4/day4_02_buzzer_test_de.py`](../../code/day-4/day4_02_buzzer_test_de.py) aus.
 Beginnt mit kurzen Tönen und einem niedrigen PWM-Tastgrad. Eine Teilnahme nur
 mit visuellen Signalen ist immer möglich.
 
@@ -167,7 +167,7 @@ werden müssen.
 ## Tagesprojekt: Prototyp eines Näherungsalarms
 
 Führt
-[`code/day-4/day4_03_proximity_alarm.py`](../../code/day-4/day4_03_proximity_alarm.py)
+[`code/day-4/day4_03_proximity_alarm_de.py`](../../code/day-4/day4_03_proximity_alarm_de.py)
 aus. Heute liefern die Shell und die eingebaute LED sichtbare Informationen;
 morgen ersetzt das RGB-Modul sie.
 

@@ -1,6 +1,22 @@
 # Wiring Diagram Quality Rubric
 
-## Current audit: 65-column incremental workshop build
+## Current audit: breadboard-mounted PENGLIN 3386P
+
+The eight diagrams containing a potentiometer now use the original canonical
+3386P 10 kΩ symbol (`104 × 108 px`) at `(1001,202.5)`. Every later stage retains
+this placement. Pin 3 reaches 3.3 V, pin 2 reaches GP26/ADC0, and pin 1 reaches
+GND, each through its own strip and separate jumper hole. The 65-column board,
+all GPIO assignments and all other component placements remain unchanged.
+
+Structure, endpoints, routing and rail stripes are checked for these eight
+diagrams; the canonical component gallery is checked and rendered too. All
+affected HTML files have updated native PNGs. Extended/bent leads expose the
+staggered contacts; physical fit and pin identification still require an
+unplugged check with the actual part. Required electrical/safety categories
+remain 4; physical-reference resemblance and buildability are 3 because the
+visible lead extension is illustrative, not a manufacturer lead-length claim.
+
+## Previous audit: 65-column incremental workshop build
 
 This audit supersedes the earlier shortened-board and isolated student-circuit
 audits. The typography revision renders all 13 standalone diagrams and the
@@ -73,7 +89,7 @@ Coordinates below are native SVG coordinates, independent of preview height.
 |---|---|
 | Day 1 LED | LED `(872,250)`; 220 Ω resistor `(819,433.5)`; resistor contacts `819/923` on lower row `y=445.5`; cathode strip `x=975`; GP15 pin 20 |
 | Day 2 button | Button `(661,277)`; left A pair `x=689` on 3.3 V; right B pair `x=767` on GP13 pin 17; 10 kΩ resistor `(663,217.5)` with GND left / signal right |
-| Day 2 knob | Potentiometer `(240,-20)` above the Pico; left lead directly to top 3.3 V rail `(273,148.5)`; wiper `(325,202.5)` in the GP26/ADC0 pin-31 strip; right lead to top GND `(377,121.5)` |
+| Day 2 knob | 3386P `(1001,202.5)` on the board; pin 3 `(1027,283.5)` / column 37 g; pin 2 `(1053,310.5)` / column 38 f; pin 1 `(1079,283.5)` / column 39 g; separate holes connect to 3.3 V, GP26 strip `(325,229.5)` and GND |
 | Day 3 RGB | Off-board module `(779,-190)`; IN S cable to upper strip `x=871`, then GP16 pin 21; IN V/G cables directly to top 3.3 V/GND rails |
 | Day 4 sensor | Off-board HC-SR04 `(1005,-150)`; VCC/Trig/Echo strips `1131/1157/1183`; 1 kΩ `(1183,217.5)` and 2 kΩ `(1287,244.5)`; GP18 junction `x=1287`; Trig GP19 pin 25 / Echo GP18 pin 24 |
 | Day 4 buzzer | Buzzer `(1446,251.5)`; S8050 `(1610,214.5)` with E/B/C strips `1651/1677/1703`; 1 kΩ base resistor `(1573,433.5)`; GP14 pin 19; positive strip `1495`, collector strip `1547` |

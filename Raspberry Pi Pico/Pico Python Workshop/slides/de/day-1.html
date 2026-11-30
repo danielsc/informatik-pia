@@ -778,8 +778,8 @@
         <h2>Shell (Kommandozeile): eine Zeile sofort</h2>
         <p class="activity">In Thonny ausprobieren · Sagt voraus und tippt dann jede Zeile</p>
         <pre><code class="language-python" data-trim data-noescape>
-&gt;&gt;&gt; print("Hello, Pico!")
-<span class="fragment">Hello, Pico!</span>
+&gt;&gt;&gt; print("Hallo, Pico!")
+<span class="fragment">Hallo, Pico!</span>
 &gt;&gt;&gt; 2 + 3
 <span class="fragment">5</span>
         </code></pre>
@@ -871,7 +871,7 @@
         <h2>Lest zuerst die letzte Zeile</h2>
         <p class="activity">In Thonny ausprobieren · Baut diesen Tippfehler absichtlich ein</p>
         <pre><code class="language-python" data-trim>
-&gt;&gt;&gt; pritn("Hello")
+&gt;&gt;&gt; pritn("Hallo")
 Traceback (most recent call last):
   File "&lt;stdin&gt;", line 1
 NameError: name 'pritn' is not defined
@@ -924,10 +924,10 @@ NameError: name 'pritn' is not defined
         <p class="activity">In Thonny ausprobieren · Herunterladen, öffnen, vorhersagen, dann Run</p>
         <div class="grid-2">
           <div class="card">
-            <h3>Herunterladen → öffnen → starten</h3>
+            <h3>Herunterladen und starten</h3>
             <ol>
-              <li>Klickt auf <a href="../../code/day-1/day1_00_first_script.py" download="day1_00_first_script.py"><code>day1_00_first_script.py</code></a>, um die Datei nach <strong>Downloads</strong> herunterzuladen.</li>
-              <li>Öffnet in Thonny <strong>links unter Dateien</strong> den Ordner <strong>Downloads</strong>. Doppelklick auf <code>day1_00_first_script.py</code>.</li>
+              <li>Ladet <a href="../../code/day-1/day1_00_first_script_de.py" download="day1_00_first_script_de.py"><code>day1_00_first_script_de.py</code></a> nach <strong>Downloads</strong> herunter.</li>
+              <li>Blendet mit <strong>Ansicht → Dateien</strong> (englisch: <strong>View → Files</strong>) die Dateiansicht links ein. Öffnet dort <strong>Downloads</strong> und doppelklickt auf die Datei.</li>
               <li>Lasst <strong>Lokales Python 3</strong> ausgewählt. Sagt die Ausgabe voraus und klickt dann auf den <strong>grünen Play-Button (Run)</strong>.</li>
             </ol>
           </div>
@@ -947,7 +947,7 @@ NameError: name 'pritn' is not defined
           Den Klick auf den Dateinamen vorführen und dann zu Thonny wechseln.
           Fehlt links die Dateiansicht, Ansicht → Dateien wählen; bei englischer
           Oberfläche View → Files. In der Dateiliste des Computers zu Downloads
-          navigieren und day1_00_first_script.py doppelt anklicken.
+          navigieren und day1_00_first_script_de.py doppelt anklicken.
           Den Dateinamen im Editor-Tab zeigen.
           Schritte 2 und 3 den nummerierten Rahmen im Bild zuordnen: nur die
           Dateiliste des Computers oben links, dann der grüne Play-Button oben.
@@ -968,11 +968,11 @@ NameError: name 'pritn' is not defined
         <pre><code class="language-python" data-trim data-line-numbers="1|3|4|5|6|7">
 from time import sleep
 
-print("Three...")
+print("Drei...")
 sleep(1)
-print("Two...")
+print("Zwei...")
 sleep(1)
-print("One...")
+print("Eins...")
         </code></pre>
         <div class="callout">
           <p><strong>Mit <code>import</code> nutzen wir fertige Werkzeuge.</strong> <code>from time import sleep</code> stellt die Pausenfunktion <code>sleep</code> aus Pythons Modul <code>time</code> bereit (einem Werkzeugkasten für Zeitaufgaben). <code>sleep(1)</code> wartet eine Sekunde.</p>
@@ -985,8 +985,8 @@ print("One...")
           beginnen: Python bündelt fertige Werkzeuge in Modulen. Hier ist time
           das Modul und sleep die Funktion, die wir nutzen möchten. Der Import
           stellt sleep bereit; er pausiert das Programm noch nicht. sleep(1)
-          wartet eine Sekunde. Den Inhalt von day1_00_first_script.py durch dieses
-          vollständige Beispiel ersetzen. Die Klasse sagt Three..., Two..., One...
+          wartet eine Sekunde. Den Inhalt von day1_00_first_script_de.py durch dieses
+          vollständige Beispiel ersetzen. Die Klasse sagt Drei..., Zwei..., Eins...
           und die beiden Pausen voraus, wählt Datei → Speichern und klickt dann auf
           den grünen Play-Button, um das Programm auf dem Computer auszuführen.
           Kein machine-Modul und keine LED nötig. Picos erst auf der nächsten Folie verteilen.
@@ -1065,8 +1065,8 @@ print("One...")
         <div class="grid-2 pico-first-run">
           <div class="card">
             <ol>
-              <li>Klickt auf <a href="../../code/day-1/day1_01_hello_pico.py" download="day1_01_hello_pico.py"><code>day1_01_hello_pico.py</code></a>, um die Datei nach <strong>Downloads</strong> herunterzuladen.</li>
-              <li>Öffnet <strong>links unter Dateien</strong> den Ordner <strong>Downloads auf eurem Computer</strong>. Doppelklick auf <code>day1_01_hello_pico.py</code>.</li>
+              <li>Klickt auf <a href="../../code/day-1/day1_01_hello_pico_de.py" download="day1_01_hello_pico_de.py"><code>day1_01_hello_pico_de.py</code></a>, um die Datei nach <strong>Downloads</strong> herunterzuladen.</li>
+              <li>Öffnet <strong>links unter Dateien</strong> den Ordner <strong>Downloads auf eurem Computer</strong>. Doppelklick auf <code>day1_01_hello_pico_de.py</code>.</li>
               <li>USB verbunden, <strong>MicroPython (Raspberry Pi Pico)</strong> ausgewählt? Klickt auf den <strong>grünen Play-Button (Run)</strong>.</li>
             </ol>
             <p><strong>Sicherheitszeilen behalten:</strong> <code>try</code> führt die Abfolge aus; <code>finally</code> schaltet die LED aus, auch bei Fehlern oder Stop.</p>
@@ -1079,17 +1079,17 @@ from time import sleep
 led = Pin("LED", Pin.OUT)
 
 try:
-    print("Three...")
+    print("Drei...")
     led.on()
     sleep(1)
 
-    print("Two...")
+    print("Zwei...")
     led.off()
     sleep(1)
 
-    print("One...")
+    print("Eins...")
     led.on()
-    print("Hello, physical world!")
+    print("Hallo, physische Welt!")
     sleep(1)
 finally:
     led.off()
@@ -1103,7 +1103,7 @@ finally:
           Dateiansicht, Ansicht → Dateien wählen, auf Englisch View → Files.
           Nicht die Dateiliste des Pico wählen und nicht als main.py speichern;
           die Datei bleibt auf dem Computer, Run überträgt das Programm zum Pico.
-          Im Editor-Tab muss day1_01_hello_pico.py stehen, nicht day1_00_first_script.py.
+          Im Editor-Tab muss day1_01_hello_pico_de.py stehen, nicht day1_00_first_script_de.py.
           USB, MicroPython und automatische Port-Erkennung prüfen.
           Der Code rechts entspricht der vollständigen heruntergeladenen Datei.
           Vor dem ersten Klick auf Run try und finally in der heruntergeladenen
@@ -1141,7 +1141,7 @@ led.on()
         </code></pre>
         <div class="callout warning">
           <p>
-            Diese Zeilen stehen schon in <code>day1_01_hello_pico.py</code>; ihr müsst
+            Diese Zeilen stehen schon in <code>day1_01_hello_pico_de.py</code>; ihr müsst
             sie nicht auswendig lernen. Denkt an das gerade ausgeführte Programm:
             Was hat sich auf dem Bildschirm verändert und was am Pico?
           </p>
@@ -1166,32 +1166,32 @@ led.on()
           <p>Eine <strong>Variable</strong> ist ein Name für einen Wert. Euer Programm kann diesen Namen später verwenden. Ihr könnt derselben Variable einen neuen Wert geben.</p>
         </div>
         <pre><code class="language-python" data-trim>
-message = "Team Comet"
+message = "Team Komet"
 print(message)
         </code></pre>
         <div class="grid-2">
           <div class="card">
             <h3>Mit <code>=</code> einen Wert zuweisen</h3>
-            <p><code>message</code> ist der Variablenname. <code>"Team Comet"</code> ist der Wert, den wir ihr zuweisen.</p>
+            <p><code>message</code> ist der Variablenname. <code>"Team Komet"</code> ist der Wert, den wir ihr zuweisen.</p>
           </div>
           <div class="card">
             <h3>Die Variable verwenden</h3>
-            <p><code>print(message)</code> nutzt ihren Wert. Die Shell zeigt <code>Team Comet</code>, nicht das Wort <code>message</code>.</p>
+            <p><code>print(message)</code> nutzt ihren Wert. Die Shell zeigt <code>Team Komet</code>, nicht das Wort <code>message</code>.</p>
           </div>
         </div>
         <aside class="notes">
           Den Begriff Variable einführen, bevor die Klasse Beispiele zuordnet.
           Eine Variable gibt einem Wert einen Namen, damit das Programm ihn wieder
-          verwenden kann. message = "Team Comet" lesen als „Gib der Variable message
-          den Wert Team Comet“: Name links, Wert rechts. = weist einen Wert zu und stellt
+          verwenden kann. message = "Team Komet" lesen als „Gib der Variable message
+          den Wert Team Komet“: Name links, Wert rechts. = weist einen Wert zu und stellt
           keine Gleichheitsfrage. Der Vergleich == folgt an Tag 2.
           Beide Zeilen nacheinander verfolgen. Die erste weist einen String zu;
           die zweite verwendet die Variable. Python liest den Wert von message
-          und gibt Team Comet aus, nicht den Variablennamen.
-          Fragen, was passiert, wenn die erste Zeile stattdessen "Team Rocket" zuweist.
-          Erwartete Ausgabe: Team Rocket. Der Name bleibt gleich; sein Wert ändert sich.
+          und gibt Team Komet aus, nicht den Variablennamen.
+          Fragen, was passiert, wenn die erste Zeile stattdessen "Team Rakete" zuweist.
+          Erwartete Ausgabe: Team Rakete. Der Name bleibt gleich; sein Wert ändert sich.
           Dieses kurze Beispiel braucht weder Hardwareeinrichtung noch Download.
-          Die nächste Folie überträgt die Idee auf einen Pausenwert in day1_02_variable_blink.py.
+          Die nächste Folie überträgt die Idee auf einen Pausenwert in day1_02_variable_blink_de.py.
         </aside>
       </section>
 
@@ -1199,7 +1199,7 @@ print(message)
         <p class="eyebrow">Warum Namen wichtig sind</p>
         <h2>Ein Wert, drei Verwendungen</h2>
         <p class="activity">
-          In Thonny ausprobieren · <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a> herunterladen, öffnen, dann Run
+          In Thonny ausprobieren · <a href="../../code/day-1/day1_02_variable_blink_de.py" download="day1_02_variable_blink_de.py"><code>day1_02_variable_blink_de.py</code></a> herunterladen, öffnen, dann Run
         </p>
         <pre><code class="language-python" data-trim>
 on_time = 0.15
@@ -1239,7 +1239,7 @@ sleep(off_time)
         </div>
         <aside class="notes">
           Zuerst die unveränderte Datei ausführen. Die drei Karten zeigen die
-          aufeinanderfolgenden Lichtsignal-Blöcke aus day1_02_variable_blink.py zum
+          aufeinanderfolgenden Lichtsignal-Blöcke aus day1_02_variable_blink_de.py zum
           Vergleich nebeneinander; die Datei gibt dazwischen auch Meldungen aus.
           Karten von links nach rechts lesen: Die Lichtsignale laufen nicht gleichzeitig.
           Alle drei Aufrufe von sleep(on_time) zur einzigen Zuweisung oben verfolgen.
@@ -1254,12 +1254,12 @@ sleep(off_time)
       <section id="comments">
         <p class="eyebrow">Kommentare</p>
         <h2>Ein Kommentar ist eine Notiz im Code</h2>
-        <p class="activity watch">Besprechen · Findet diese Stelle in <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a></p>
+        <p class="activity watch">Besprechen · Findet diese Stelle in <a href="../../code/day-1/day1_02_variable_blink_de.py" download="day1_02_variable_blink_de.py"><code>day1_02_variable_blink_de.py</code></a></p>
         <div class="callout">
           <p>Beginnt einen Kommentar mit <code>#</code>. Er reicht bis zum Ende dieser Zeile. Python ignoriert den Kommentar.</p>
         </div>
         <pre><code class="language-python" data-trim>
-# A short flash starts our signal
+# Ein kurzes Lichtsignal beginnt unser Signal
 led.on()
 sleep(on_time)
 led.off()
@@ -1275,11 +1275,11 @@ led.off()
           </div>
         </div>
         <aside class="notes">
-          Die bereits geöffnete day1_02_variable_blink.py aus der vorigen Aktivität nutzen.
-          Kommentar direkt nach print("Flash 1") finden; der Ausschnitt entspricht
+          Die bereits geöffnete day1_02_variable_blink_de.py aus der vorigen Aktivität nutzen.
+          Kommentar direkt nach print("Lichtsignal 1") finden; der Ausschnitt entspricht
           dieser Datei. Auf # zeigen: Es beginnt eine Notiz, die am Zeilenende endet.
           Python ignoriert die Notiz und führt dann die drei LED-Anweisungen darunter aus.
-          Mit print("Flash 1") vergleichen: print zeigt Text in der Shell,
+          Mit print("Lichtsignal 1") vergleichen: print zeigt Text in der Shell,
           der Kommentar nicht. Fragen, ob nur andere Wörter nach # das Lichtmuster
           ändern. Erwartete Antwort: nein. Ein hilfreicher Kommentar erklärt den
           Zweck, hier die Rolle des Lichtsignals als Anfang der Nachricht.
@@ -1411,7 +1411,7 @@ led.off()
         </div>
         <div class="callout success">
           <p>
-            Ändert in einer Kopie von <a href="../../code/day-1/day1_02_variable_blink.py" download="day1_02_variable_blink.py"><code>day1_02_variable_blink.py</code></a> nur
+            Ändert in einer Kopie von <a href="../../code/day-1/day1_02_variable_blink_de.py" download="day1_02_variable_blink_de.py"><code>day1_02_variable_blink_de.py</code></a> nur
             <code>Pin("LED", Pin.OUT)</code> zu <code>Pin(15, Pin.OUT)</code>.
             Nach Freigabe durch die Lehrkraft USB verbinden und gemeinsam starten.
           </p>
@@ -1422,7 +1422,7 @@ led.off()
           technische Strom fließt durch Widerstand und richtig ausgerichtete LED. AUS
           bringt GP15 nahe GND; der nötige Spannungsunterschied fehlt. Fragen Sie,
           warum der Widerstand nötig bleibt und was eine umgedrehte LED bewirkt.
-          Eine Kopie von day1_02_variable_blink.py verwenden; das Original für die eingebaute LED behalten.
+          Eine Kopie von day1_02_variable_blink_de.py verwenden; das Original für die eingebaute LED behalten.
           Erst nach den stromlosen Schaltungsprüfungen alle durch Pin-Änderung,
           USB-Verbindung und ersten Durchlauf führen. Prüfen, dass jede externe
           LED blinkt und am Ende aus ist; die Klasse bleibt zusammen.
@@ -1450,8 +1450,8 @@ led.off()
         <div class="callout fragment" style="margin-top: 0.65em;">
           <p>
             <strong>Wenn die externe LED dunkel bleibt:</strong> Führt zuerst die
-            <a href="../../code/day-1/day1_01_hello_pico.py" download="day1_01_hello_pico.py">Datei für die eingebaute LED</a> aus. Klappt das, ladet den
-            <a href="../../code/teacher-tests/day1_04_external_led_test.py" download="day1_04_external_led_test.py">GP15-EIN/AUS-Test</a> herunter und führt ihn aus. Leuchtet die LED weiterhin nicht, drückt
+            <a href="../../code/day-1/day1_01_hello_pico_de.py" download="day1_01_hello_pico_de.py">Datei für die eingebaute LED</a> aus. Klappt das, ladet den
+            <a href="../../code/teacher-tests/day1_04_external_led_test_de.py" download="day1_04_external_led_test_de.py">GP15-EIN/AUS-Test</a> herunter und führt ihn aus. Leuchtet die LED weiterhin nicht, drückt
             Stop, trennt USB und vergleicht die Schaltung mit dem Diagramm.
           </p>
         </div>
@@ -1499,7 +1499,7 @@ led.off()
         <div class="callout warning" style="margin-top: 0.6em;">
           <p>
             Beginnt mit
-            <a href="../../code/day-1/day1_03_secret_signal_1_starter.py" download="day1_03_secret_signal_1_starter.py"><code>day1_03_secret_signal_1_starter.py</code></a>.
+            <a href="../../code/day-1/day1_03_secret_signal_1_starter_de.py" download="day1_03_secret_signal_1_starter_de.py"><code>day1_03_secret_signal_1_starter_de.py</code></a>.
             Öffnet die Lösung erst, wenn euer eigenes Signal funktioniert.
           </p>
         </div>
@@ -1558,7 +1558,7 @@ led.off()
         <p class="activity watch">Referenz mit der Lehrkraft · Nicht die Startdatei</p>
         <div class="card">
           <h3>Vollständige Lösung</h3>
-          <p><a href="../../code/day-1/day1_03_secret_signal_2_solution.py" download="day1_03_secret_signal_2_solution.py"><code>day1_03_secret_signal_2_solution.py</code></a></p>
+          <p><a href="../../code/day-1/day1_03_secret_signal_2_solution_de.py" download="day1_03_secret_signal_2_solution_de.py"><code>day1_03_secret_signal_2_solution_de.py</code></a></p>
           <p>Für eine Demonstration, einen gemeinsamen Neustart oder den Vergleich nach eurem eigenen funktionierenden Signal. Vergleicht Zeitvariablen und Signalgruppen; arbeitet in eurem Starter weiter.</p>
         </div>
         <div class="callout warning" style="margin-top: 0.7em;"><p>Dateinamen anklicken, nach Downloads herunterladen und in Thonny links in der Dateiansicht des Computers öffnen. Nur mit MicroPython und passender geprüfter Schaltung ausführen.</p></div>
@@ -1566,7 +1566,7 @@ led.off()
           Diese Referenz steht bewusst nach dem Abschlussticket, nicht beim normalen
           Einstieg. Nur für Demonstration, gemeinsamen Neustart oder Vergleich nach
           dem eigenen funktionierenden Signal freigeben. Die Klasse verwendet
-          normalerweise day1_03_secret_signal_1_starter.py. Kein Klonen und kein ZIP nötig.
+          normalerweise day1_03_secret_signal_1_starter_de.py. Kein Klonen und kein ZIP nötig.
         </aside>
       </section>
 

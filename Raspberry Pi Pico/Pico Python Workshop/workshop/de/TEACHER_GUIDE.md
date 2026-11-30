@@ -27,7 +27,7 @@ Arbeitsblatt der Lernenden mit Schaltbildern, Code-Links und Baukriterien.
 
 - Installieren Sie die aktuelle Version von Thonny und die
   MicroPython-Firmware auf jedem Pico.
-- Führen Sie `code/day-1/day1_01_hello_pico.py` an jedem Arbeitsplatz aus.
+- Führen Sie `code/day-1/day1_01_hello_pico_de.py` an jedem Arbeitsplatz aus.
 - Gleichen Sie jedes Kit mit den Bauteillisten der Tageslektionen ab.
 - Identifizieren Sie den passiven Buzzer. Er hat meist keine versiegelte
   Unterseite; verlassen Sie sich bei beschrifteten Bauteilen nicht allein auf
@@ -203,7 +203,7 @@ Fehler, gespeicherte Skripte und das Verfolgen des reinen Text-Countdowns.
 Teilen Sie die Platinen erst bei „Was ist der Raspberry Pi Pico?“ aus.
 Stellen Sie die Platine ohne USB vor, verbinden Sie danach USB und wechseln Sie
 zu **MicroPython (Raspberry Pi Pico)** mit **automatischer Port-Erkennung**.
-Leiten Sie den ersten Pico-Durchlauf ausdrücklich an: `day1_01_hello_pico.py` nach
+Leiten Sie den ersten Pico-Durchlauf ausdrücklich an: `day1_01_hello_pico_de.py` nach
 Downloads herunterladen, links in der Dateiansicht des Computers öffnen,
 MicroPython prüfen und den grünen Play-Button anklicken.
 Das vorgegebene Aufräumen mit `try`/`finally` vor diesem ersten Durchlauf kurz
@@ -233,9 +233,16 @@ Implementierungsziele.
 Präsentieren Sie den Einstieg von
 [`slides/day-2.html`](../../slides/de/day-2.html) etwa 30 Minuten gemeinsam:
 Typen/Casting, Boolean-Ausdrücke, Verzweigungen, bedingtes `while`, Listen,
-Zufall und vergangene Millisekunden. Nutzen Sie die sechs herunterladbaren
+Zufall und vergangene Millisekunden. Nutzen Sie die sieben herunterladbaren
 Beispiele: Local Python 3 ohne Hardware und MicroPython für die vorhandene
 GP15-LED sowie die Uhr. In dieser Phase wird nichts neu verkabelt.
+Auf Folie 19 steht vor Zufall und Zeitmessung der Zwischentest. Jede Person
+beantwortet alle fünf Fragen und gibt ab; richtige Antworten sind für die
+Freigabe nicht nötig. Ein Cookie merkt den Abschluss 30 Tage in beiden
+Sprachen. Ohne Abschluss führt spätere Navigation zum Test zurück; frühere
+Folien bleiben erreichbar. Bei gesperrten Cookies gilt die Freigabe nur auf
+der aktuellen Seite, mit sichtbarer Warnung. Dies ist keine Zugriffssicherung
+und ersetzt weder das Tagespasswort noch das Abschlussticket.
 Danach folgen Teams selbstständig den Praxisfolien; keine weitere gemeinsame
 Einführung neuer Konzepte einplanen. Der Starter misst bereits eine Runde;
 die Lernenden ergänzen `append`, Klassifizierung und drei begrenzte Runden.

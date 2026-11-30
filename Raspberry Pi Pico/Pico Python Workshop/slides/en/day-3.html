@@ -195,7 +195,7 @@ cheer()
             <text x="180" y="155" text-anchor="middle" fill="white" font-family="sans-serif" font-size="18">IN: S V G</text>
             <text x="180" y="278" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="17">Component sketch—not wiring</text>
           </svg>
-          <div class="card"><h3>Addressable RGB pixels</h3><p>Each of the <strong>8 LEDs</strong> mixes red, green, and blue. Choose one colour for all eight—or a different colour at each position.</p><p>One GP16 data signal controls all eight. Use low brightness values. Keep the module off the breadboard; its IN header takes male–female jumpers.</p></div>
+          <div class="card"><h3>Individually controlled RGB pixels</h3><p>Each of the <strong>8 LEDs</strong> mixes red, green and blue. Choose one colour for all eight — or a different colour at each position.</p><p>One data signal on GP16 controls all eight LEDs. Use low brightness values. The module stays beside the breadboard and is not plugged into it. Use male–female cables at its IN connector.</p></div>
         </div>
         <aside class="notes">Hold up the real square module and locate its eight LEDs and IN header. The original sketch explains capability, not physical wiring. No connection or API call yet: the complete circuit introduction still comes immediately before the build.</aside>
       </section>
@@ -216,11 +216,8 @@ show_colour(GREEN)
           <div>
             <div class="card">
               <h3>A new type: tuple</h3>
-              <p>A tuple groups values in a fixed order, such as <code>(red, green, blue)</code>.</p>
-            </div>
-            <div class="card" style="margin-top: 0.6em;">
-              <h3>Parameter and argument</h3>
-              <p><code>colour</code> is the parameter. <code>GREEN</code> is the argument sent into the call.</p>
+              <p>A tuple groups values in a fixed order: <code>(red, green, blue)</code>. You know tuples from mathematics, for example the coordinates of points.</p>
+              <p><strong>At the call:</strong> <code>colour</code> is the parameter. <code>GREEN</code> is the argument passed in.</p>
             </div>
           </div>
         </div>
@@ -237,7 +234,7 @@ show_colour(GREEN)
 
       <section id="return-values">
         <p class="eyebrow">Return versus print</p>
-        <h2><code>print</code> shows a value; <code>return</code> hands it back</h2>
+        <h2><code>print</code> displays; <code>return</code> hands back</h2>
         <p class="activity watch">Watch and discuss · Which line helps later code make a decision?</p>
         <div class="grid-2">
           <pre><code class="language-python" data-trim>
@@ -248,11 +245,11 @@ print(doubled(4))
 answer = doubled(4)
           </code></pre>
           <div>
-            <div class="card"><h3><code>print(...)</code></h3><p>Displays a value now.</p></div>
+            <div class="card"><h3><code>print(...)</code></h3><p>Displays a value in the command line (Thonny Shell) now.</p></div>
             <div class="card" style="margin-top: 0.6em;"><h3><code>return ...</code></h3><p>Sends a value back so other code can store it, compare it, or pass it on.</p></div>
           </div>
         </div>
-        <div class="callout danger"><p>If a function only prints a colour, another function cannot use that colour to choose an animation.</p></div>
+        <div class="callout danger"><p>If a function only prints a colour, another function cannot use it to choose an animation: <code>print</code> only displays it instead of returning it as a value.</p></div>
         <aside class="notes">
           This is the TEALS 3.03 contrast. Ask students why answer = doubled(4) is
           possible only because the function returns a value.
@@ -541,9 +538,9 @@ def level_to_colour(percent):
             <table class="compact-table">
               <thead><tr><th>Potentiometer pin</th><th>Connection</th></tr></thead>
               <tbody>
-                <tr><td><code>3V3</code> outer pin</td><td>the same powered 3.3 V rail as RGB <code>IN V</code></td></tr>
-                <tr><td>centre <code>WIPER</code></td><td>GP26 / ADC0</td></tr>
-                <tr><td><code>GND</code> outer pin</td><td>the same common GND rail as RGB <code>IN G</code></td></tr>
+                <tr><td>3386P pin 3</td><td>the same powered 3.3 V rail as RGB <code>IN V</code></td></tr>
+                <tr><td>Pin 2 · <code>WIPER</code></td><td>GP26 / ADC0</td></tr>
+                <tr><td>Pin 1</td><td>the same common GND rail as RGB <code>IN G</code></td></tr>
               </tbody>
             </table>
             <div class="callout warning" style="margin-top: 0.7em;">

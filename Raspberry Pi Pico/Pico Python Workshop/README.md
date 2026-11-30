@@ -4,14 +4,22 @@ Workshop materials are available in English and German.
 
 | Language | Workshop Markdown | Presentation slides |
 |---|---|---|
-| English (source) | [`workshop/en/`](workshop/en/) | [`slides/en/`](slides/en/) |
-| Deutsch (Übersetzung) | [`workshop/de/`](workshop/de/) | [`slides/de/`](slides/de/) |
+| Deutsch (führende Sprache) | [`workshop/de/`](workshop/de/) | [`slides/de/`](slides/de/) |
+| English (translation) | [`workshop/en/`](workshop/en/) | [`slides/en/`](slides/en/) |
 
 **Hosted website:** <https://danielsc.github.io/informatik-pia/>
 
-English is the leading language. Changes are made in English first and then
-translated into German. Code, identifiers, filenames, code comments, diagrams,
-and technical assets are shared rather than translated or duplicated. See
+Deutsch ist die führende Sprache. Inhalte werden anhand der Nutzeranweisungen
+zuerst auf Deutsch erstellt und dann ins Englische übersetzt. Python-Dateien
+haben deutsche (`*_de.py`) und englische Kommentare und Textausgaben;
+Programmlogik, Bezeichner und technische Strings sind identisch. Schaltbilder
+und technische Assets bleiben gemeinsam.
+
+German is the leading language: create content in German first, based on the
+user's instructions, then translate it into English. Python files have German
+(`*_de.py`) and English comments and messages, with matching logic, identifiers
+and technical strings.
+Diagrams and technical assets remain shared. See
 [`TRANSLATION_PRINCIPLES.md`](TRANSLATION_PRINCIPLES.md) for the complete
 maintenance rules.
 
@@ -19,7 +27,7 @@ maintenance rules.
 
 | Location | Contents |
 |---|---|
-| [`code/`](code/) | MicroPython examples, starters, solutions, and extensions shared by both languages |
+| [`code/`](code/) | paired German/English-commented examples, starters, solutions and extensions |
 | [`diagrams/`](diagrams/) | canonical circuit diagrams and PNG previews |
 | [`slides/assets/`](slides/assets/) | shared slide images |
 | [`slides/workshop-slides.css`](slides/workshop-slides.css) | shared presentation design |

@@ -171,12 +171,22 @@ Verwendet für den einzelnen ADC-Test der Lehrkraft das
 
 | Teil | Verbindung |
 |---|---|
-| äußerer Potentiometer-Pin `3V3` | 3.3 V |
-| mittlerer Potentiometer-Pin `WIPER` | GP26 / ADC0 |
-| äußerer Potentiometer-Pin `GND` | GND |
+| PENGLIN 3386P 10 kΩ, Pin 3 | 3.3 V |
+| Pin 2, Schleifer `WIPER` | GP26 / ADC0 |
+| Pin 1 | GND |
 | Tastersignal | GP13 mit 10-kΩ-Pull-down zu GND |
 | anderer Tasteranschluss | 3.3 V |
 | LED | GP15 über 220 Ω zur LED, dann GND |
+
+Der 3386P wird direkt auf das Breadboard gesteckt. Seine drei versetzten Pins
+müssen in **drei getrennten Kontaktstreifen** sitzen: Pin 3 in Spalte 37, Reihe g;
+Pin 2 in Spalte 38, Reihe f; Pin 1 in Spalte 39, Reihe g. Jumper nutzen jeweils
+ein anderes Loch desselben Streifens. Die Zeichnung zeigt verlängerte/gebogene
+Beine, damit alle Kontakte sichtbar bleiben; prüft die tatsächliche Passform,
+ohne die Beine mit Gewalt einzusetzen. Die Lehrkraft identifiziert vorab
+stromlos den Schleifer: zwischen den beiden Endpins bleiben etwa 10 kΩ,
+zwischen Pin 2 und einem Endpin ändert sich der Widerstand beim Drehen.
+Der Einstellbereich beträgt etwa 300°, nicht endlos drehen.
 
 Verwendet am Potentiometer ausschließlich 3.3 V. Beim Drehen bewegt sich der
 mittlere Schleifer zwischen 0 V und 3.3 V.
