@@ -134,6 +134,11 @@ terminal A are always connected; the two legs in terminal B are always
 connected. Pressing joins A to B. The button must straddle the breadboard
 centre channel in the orientation shown.
 
+Use the **6 × 6 mm** button from the shopping list. The left A pair occupies
+**f24/e24** and the right B pair **f27/e27**. With USB disconnected, gently
+align the legs with the holes; do not force them into the board. Check the
+actual part's fit and permanent pairs before applying power.
+
 | Part | Connection |
 |---|---|
 | button signal | GP13 |

@@ -164,15 +164,17 @@ Kontakte des Tasters und die Kontrollen vor dem Einschalten.
 Baut in dieser Reihenfolge:
 
 1. Richtet den Pico wie gezeigt mit dem USB-Anschluss nach links aus.
-2. Setzt den Taster genau wie gezeigt über die mittlere Rinne.
+2. Setzt den 6 × 6 mm großen Taster über die mittlere Rinne: A in f24/e24,
+   B in f27/e27. Richtet die Beine vorsichtig aus, ohne sie mit Gewalt
+   einzustecken; prüft die Passform am echten Bauteil.
 3. Ergänzt den 10-kΩ-Pull-down; den 220-Ω-LED-Widerstand behalten.
 4. Ergänzt Versorgung, GND und GP13 für den Taster; GP15 bleibt unverändert.
 5. Eine Person liest die HTML-Verbindungstabelle laut vor, während die andere
    auf jedes Loch zeigt.
 
 Ein Taster mit vier Beinen besitzt nur zwei elektrische Anschlüsse. Die beiden
-blauen, im Diagramm mit A markierten Beine sind immer verbunden. Dasselbe gilt
-für die beiden roten, mit B markierten Beine. Beim Drücken werden A und B
+linken, im Diagramm mit A markierten Beine sind immer verbunden. Dasselbe gilt
+für die beiden rechten, mit B markierten Beine. Beim Drücken werden A und B
 verbunden.
 
 Prüft vor dem Anschließen von USB nach Möglichkeit mit einem Multimeter im

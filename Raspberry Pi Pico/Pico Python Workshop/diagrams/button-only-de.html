@@ -37,7 +37,7 @@
   <figure>
     <svg viewBox="0 -100 1850 940" role="img" aria-labelledby="title description">
       <title id="title">Einzeltest für Lehrkräfte: Taster an GP13</title>
-      <desc id="description">Einzeltest für Lehrkräfte; für den schrittweisen Kursaufbau die kombinierten Schaltpläne verwenden. Pico mit USB links, 65 Lochspalten, a–j von unten nach oben. Rechter Tasteranschluss B; GP13, physischer Pin 17 → 10-kΩ-Pull-down, GND links / Signal rechts; getrennte Löcher derselben Fünfergruppe → obere GND-Schiene → Pico GND Pin 38; losgelassen: 0; Pico 3V3(OUT), physischer Pin 36 → obere 3,3-V-Schiene → linker Tasteranschluss A → Drücken verbindet A mit B; GP13 liest 1. Ein Kontakt pro sichtbarem Loch. Zum Aufbauen muss USB getrennt sein.</desc>
+      <desc id="description">Einzeltest für Lehrkräfte; für den schrittweisen Kursaufbau die kombinierten Schaltpläne verwenden. Pico mit USB links, 65 Lochspalten, a–j von unten nach oben. Rechter Tasteranschluss B (f27/e27); GP13, physischer Pin 17 → 10-kΩ-Pull-down, GND links / Signal rechts; getrennte Löcher derselben Fünfergruppe → obere GND-Schiene → Pico GND Pin 38; losgelassen: 0; Pico 3V3(OUT), physischer Pin 36 → obere 3,3-V-Schiene → linker Tasteranschluss A → Drücken verbindet A mit B; GP13 liest 1. Ein Kontakt pro sichtbarem Loch. Zum Aufbauen muss USB getrennt sein.</desc>
       <defs>
         <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.2"/>
@@ -240,20 +240,26 @@
 
 
 
-<symbol id="component-button-6mm" viewBox="0 0 130 120">
-          <rect x="18" y="24" width="94" height="72" rx="11"
-            fill="#303846" stroke="#0f172a" stroke-width="4"/>
-          <circle cx="65" cy="60" r="23" fill="#8b5e4a"
-            stroke="#4a3028" stroke-width="4"/>
-          <circle cx="65" cy="60" r="14" fill="#a8735c"/>
-          <line x1="28" y1="12" x2="28" y2="108" stroke="#60a5fa" stroke-width="6"/>
-          <line x1="102" y1="12" x2="102" y2="108" stroke="#f87171" stroke-width="6"/>
-          <circle cx="28" cy="12" r="7" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
-          <circle cx="28" cy="108" r="7" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
-          <circle cx="102" cy="12" r="7" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
-          <circle cx="102" cy="108" r="7" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
-          <text x="39" y="66" class="part-label" fill="#bfdbfe">A</text>
-          <text x="91" y="66" text-anchor="end" class="part-label" fill="#fecaca">B</text>
+<symbol id="component-button-6mm" viewBox="0 0 104 108"
+          data-body-mm="6,6" data-contact-pairs="A1,A2;B1,B2">
+          <g fill="none" stroke="#94a3b8" stroke-width="4">
+            <polyline points="13,27 18,27 21.29,32"/>
+            <polyline points="13,81 18,81 21.29,76"/>
+            <polyline points="91,27 86,27 82.71,32"/>
+            <polyline points="91,81 86,81 82.71,76"/>
+          </g>
+          <rect data-button-body="true" x="21.29" y="22.11" width="61.42" height="63.78" rx="4"
+            fill="#303846" stroke="#0f172a" stroke-width="2"/>
+          <rect x="25.29" y="26.11" width="53.42" height="55.78" rx="3"
+            fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <circle cx="52" cy="54" r="18" fill="#1f2937" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="52" cy="54" r="12" fill="#374151"/>
+          <circle data-button-contact="A1" cx="13" cy="27" r="6" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+          <circle data-button-contact="A2" cx="13" cy="81" r="6" fill="#fecaca" stroke="#dc2626" stroke-width="2"/>
+          <circle data-button-contact="B1" cx="91" cy="27" r="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+          <circle data-button-contact="B2" cx="91" cy="81" r="6" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+          <text x="29" y="58" class="part-label" fill="#b91c1c">A</text>
+          <text x="75" y="58" text-anchor="end" class="part-label" fill="#1d4ed8">B</text>
         </symbol>
 <symbol id="component-resistor-10k" viewBox="0 0 104 24"
           data-width="104" data-height="24" data-body-hole-span="2"
@@ -455,9 +461,9 @@
         <rect id="pico-bottom-header" x="78" y="351" width="520" height="27"
           fill="none" stroke="none"/>
       </g>
-      <g data-build-part="button-resistor" aria-label="10-kΩ-Pull-down: Masse links, Signal rechts"><use href="#component-resistor-10k" x="663" y="217.5" width="104" height="24" data-obscures-holes="689,220,741,239"/></g><g data-build-part="button" aria-label="Vierbeiniger Taster: links A an 3,3 V, rechts B an GP13; beide Paare überbrücken den Mittelkanal"><use href="#component-button-6mm" x="661" y="277" width="130" height="120" data-obscures-holes="679,301,773,373"/></g>
+      <g data-build-part="button-resistor" aria-label="10-kΩ-Pull-down: Masse links, Signal rechts"><use href="#component-resistor-10k" x="663" y="217.5" width="104" height="24" data-obscures-holes="689,220,741,239"/></g><g data-build-part="button" aria-label="Vierbeiniger Taster: links A an 3,3 V, rechts B an GP13; beide Paare überbrücken den Mittelkanal"><use href="#component-button-6mm" x="676" y="283.5" width="104" height="108" data-obscures-holes="697.29,305.61,758.71,369.39"/></g>
       <g id="circuit-connections" aria-label="Exakte physische Kontakte an den Lochmittelpunkten">
-        <polyline class="wire-red" points="195,229.5 195,148.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="195" cy="229.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="195" cy="148.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="wire-black" points="143,229.5 143,121.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="143" cy="229.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="143" cy="121.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><polyline class="wire-black" points="663,121.5 663,202.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="663" cy="121.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="663" cy="202.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><polyline class="component-lead" points="663,229.5 767,229.5" data-connection-kind="component" data-breadboard-ends="both" data-contact-start-color="#111827" data-contact-end-color="#2563eb"/><circle data-contact-marker="true" cx="663" cy="229.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="767" cy="229.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><polyline class="wire-red" points="689,148.5 689,202.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="689" cy="148.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="689" cy="202.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="wire-input" points="507,445.5 767,445.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="507" cy="445.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="767" cy="445.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><polyline class="component-lead" points="689,289 689,283.5" data-connection-kind="connector" data-breadboard-ends="end" data-contact-start-color="#dc2626" data-contact-end-color="#dc2626"/><circle data-contact-marker="true" cx="689" cy="283.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="component-lead" points="763,289 767,289 767,283.5" data-connection-kind="connector" data-breadboard-ends="end" data-contact-start-color="#2563eb" data-contact-end-color="#2563eb"/><circle data-contact-marker="true" cx="767" cy="283.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><polyline class="component-lead" points="689,385 689,391.5" data-connection-kind="connector" data-breadboard-ends="end" data-contact-start-color="#dc2626" data-contact-end-color="#dc2626"/><circle data-contact-marker="true" cx="689" cy="391.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="component-lead" points="763,385 767,385 767,391.5" data-connection-kind="connector" data-breadboard-ends="end" data-contact-start-color="#2563eb" data-contact-end-color="#2563eb"/><circle data-contact-marker="true" cx="767" cy="391.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+        <polyline class="wire-red" points="195,229.5 195,148.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="195" cy="229.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="195" cy="148.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="wire-black" points="143,229.5 143,121.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="143" cy="229.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="143" cy="121.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><polyline class="wire-black" points="663,121.5 663,202.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="663" cy="121.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="663" cy="202.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><polyline class="component-lead" points="663,229.5 767,229.5" data-connection-kind="component" data-breadboard-ends="both" data-contact-start-color="#111827" data-contact-end-color="#2563eb"/><circle data-contact-marker="true" cx="663" cy="229.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="767" cy="229.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><polyline class="wire-red" points="689,148.5 689,202.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="689" cy="148.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="689" cy="202.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="wire-input" points="507,445.5 767,445.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="507" cy="445.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="767" cy="445.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><circle cx="689" cy="310.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2" data-connection-kind="connector" data-breadboard-ends="center" data-contact-color="#dc2626"/><circle cx="767" cy="310.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2" data-connection-kind="connector" data-breadboard-ends="center" data-contact-color="#2563eb"/><circle cx="689" cy="364.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2" data-connection-kind="connector" data-breadboard-ends="center" data-contact-color="#dc2626"/><circle cx="767" cy="364.5" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2" data-connection-kind="connector" data-breadboard-ends="center" data-contact-color="#2563eb"/>
       </g>
       <g aria-label="Beschriftete Versorgungen und Signale"><text class="small" x="1510" y="103" text-anchor="start">GND · Pin 38</text><text class="small" x="1510" y="181" text-anchor="start">3.3 V · Pin 36</text><text class="signal-label" x="1480" y="620" text-anchor="start">Untere Schienen ohne Versorgung</text><text class="signal-label" x="728" y="211" text-anchor="middle">10 kΩ</text><text class="signal-label" x="650" y="274" text-anchor="start">A: 3.3 V / B: GP13</text><text class="signal-label" x="630" y="430" text-anchor="start">GP13 · Pin 17</text></g>
       <g aria-label="Legende der Kabelfarben">
@@ -471,10 +477,10 @@
         <text class="check" x="84" y="796">Taster: 10 kΩ zu GND · A/B nur gedrückt verbunden</text>
       </g>
     </svg>
-    <figcaption>Eigene Kursgrafik, fachlich orientiert an den <a href="https://docs.freenove.com/projects/fnk0063/en/latest/">offiziellen Freenove-Kursunterlagen</a>. Passend zu <code>code/teacher-tests/03_button_de.py</code>. Genau 65 waagerechte Lochspalten mit 26 px Abstand. Die genaue Anschlusstabelle unten ist maßgeblich; Unterbrechungen der Stromschienen stromlos prüfen. Einzeltest für Lehrkräfte; für den schrittweisen Kursaufbau die kombinierten Schaltpläne verwenden.</figcaption>
+    <figcaption>Eigene Kursgrafik, fachlich orientiert an den <a href="https://docs.freenove.com/projects/fnk0063/en/latest/">offiziellen Freenove-Kursunterlagen</a>. Passend zu <code>code/teacher-tests/03_button_de.py</code>. Genau 65 waagerechte Lochspalten mit 26 px Abstand. Die genaue Anschlusstabelle unten ist maßgeblich; Unterbrechungen der Stromschienen stromlos prüfen. Einzeltest für Lehrkräfte; für den schrittweisen Kursaufbau die kombinierten Schaltpläne verwenden. Tastergehäuse: 6 × 6 mm. Beine für f24/e24 (A) und f27/e27 (B) vorsichtig ausrichten; nicht mit Gewalt einstecken. A und B sind losgelassen getrennt und nur beim Drücken verbunden.</figcaption>
     <section class="netlist" aria-labelledby="connection-list-title">
       <h2 id="connection-list-title">Genaue Anschlusstabelle</h2>
-      <table><thead><tr><th>Von</th><th>Über</th><th>Nach</th></tr></thead><tbody><tr><td>Rechter Tasteranschluss B; GP13, physischer Pin 17</td><td>10-kΩ-Pull-down, GND links / Signal rechts; getrennte Löcher derselben Fünfergruppe</td><td>obere GND-Schiene → Pico GND Pin 38; losgelassen: 0</td></tr><tr><td>Pico 3V3(OUT), physischer Pin 36</td><td>obere 3,3-V-Schiene → linker Tasteranschluss A</td><td>Drücken verbindet A mit B; GP13 liest 1</td></tr></tbody></table>
+      <table><thead><tr><th>Von</th><th>Über</th><th>Nach</th></tr></thead><tbody><tr><td>Rechter Tasteranschluss B (f27/e27); GP13, physischer Pin 17</td><td>10-kΩ-Pull-down, GND links / Signal rechts; getrennte Löcher derselben Fünfergruppe</td><td>obere GND-Schiene → Pico GND Pin 38; losgelassen: 0</td></tr><tr><td>Pico 3V3(OUT), physischer Pin 36</td><td>obere 3,3-V-Schiene → linker Tasteranschluss A (f24/e24)</td><td>Drücken verbindet A mit B; GP13 liest 1</td></tr></tbody></table>
     </section>
   </figure>
 </body>

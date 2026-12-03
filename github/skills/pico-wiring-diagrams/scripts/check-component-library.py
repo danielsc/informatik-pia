@@ -32,6 +32,7 @@ class ComponentParser(HTMLParser):
         self.svg_attributes = {}
         self.symbols = set()
         self.symbol_attributes = {}
+        self.symbol_elements = {}
         self.uses = set()
         self.use_attributes = []
         self._active_symbol = None
@@ -47,6 +48,7 @@ class ComponentParser(HTMLParser):
             self.symbols.add(symbol_id)
             self.symbol_attributes[symbol_id] = attributes
             self._active_symbol = symbol_id
+            self.symbol_elements[symbol_id] = []
         elif tag == "use":
             href = attributes.get("href", "")
             if href.startswith("#"):
@@ -58,10 +60,54 @@ class ComponentParser(HTMLParser):
             and "pico-label" in attributes.get("class", "").split()
         ):
             self.pico_labels += 1
+        if self._active_symbol and tag != "symbol":
+            self.symbol_elements[self._active_symbol].append((tag, attributes))
 
     def handle_endtag(self, tag):
         if tag == "symbol":
             self._active_symbol = None
+
+
+def button_is_six_mm(document):
+    button_id = "component-button-6mm"
+    symbol = document.symbol_attributes.get(button_id, {})
+    elements = document.symbol_elements.get(button_id, [])
+    bodies = [
+        attributes for tag, attributes in elements
+        if tag == "rect" and attributes.get("data-button-body") == "true"
+    ]
+    contacts = {
+        attributes["data-button-contact"]: attributes
+        for tag, attributes in elements
+        if tag == "circle" and "data-button-contact" in attributes
+    }
+    if (
+        symbol.get("viewbox") != "0 0 104 108"
+        or symbol.get("data-contact-pairs") != "A1,A2;B1,B2"
+        or len(bodies) != 1
+        or set(contacts) != {"A1", "A2", "B1", "B2"}
+    ):
+        return False
+    try:
+        body = bodies[0]
+        x, y, width, height = (
+            float(body[key]) for key in ("x", "y", "width", "height")
+        )
+        if not (
+            math.isclose(width / 26 * 2.54, 6, abs_tol=0.01)
+            and math.isclose(height / 27 * 2.54, 6, abs_tol=0.01)
+        ):
+            return False
+        for name, point in {
+            "A1": (13, 27), "A2": (13, 81),
+            "B1": (91, 27), "B2": (91, 81),
+        }.items():
+            cx, cy = (float(contacts[name][key]) for key in ("cx", "cy"))
+            if (cx, cy) != point or (x <= cx <= x + width and y <= cy <= y + height):
+                return False
+    except (KeyError, ValueError):
+        return False
+    return True
 
 
 def main():
@@ -137,6 +183,7 @@ def main():
             all_previews_are_unscaled = False
             break
     checks = {
+        "6 mm button body and four exposed paired contacts": button_is_six_mm(document),
         "NEOPS8 distinct from Freenove module": (
             neops8.get("viewbox") == "0 0 442 90"
             and neops8.get("data-pixel-count") == "8"

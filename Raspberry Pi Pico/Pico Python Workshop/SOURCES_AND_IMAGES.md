@@ -34,6 +34,14 @@ not copy the original TEALS slides, and their Pico labs replace the TEALS labs.
 
 ## Hardware source
 
+- The shopping lists specify a four-pin **6 × 6 mm tactile button**:
+  [Reichelt TASTER 3301](https://www.reichelt.de/de/de/shop/produkt/kurzhubtaster_6x6mm_hoehe_4_3mm_12v_vertikal-27892)
+  lists a 6 × 6 mm body and 4.3 mm height; the BerryBase candidate is listed
+  with a 5 mm height. The original course symbol uses this body footprint,
+  not the full lead span as its body size. Its bent leads are shown aligned
+  to the breadboard; this is not a manufacturer PCB footprint. Sample fit
+  and permanent contact pairs still require an unplugged check.
+
 - BerryBase [NEOPS8: eight-WS2812 NeoPixel stick](https://www.berrybase.de/neopixel-stick-mit-8-ws2812-5050-rgb-leds).
   Specifications list a 4–7 V supply and approximately 54 × 10.5 mm board.
   The retailer's rear photograph confirms four pads on each short edge:

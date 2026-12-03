@@ -141,6 +141,12 @@ beiden Beine von Anschluss A sind immer verbunden; ebenso die beiden Beine von
 Anschluss B. Beim Drücken werden A und B verbunden. Der Taster muss in der
 gezeigten Ausrichtung über dem Mittelkanal des Breadboards sitzen.
 
+Verwendet den **6 × 6 mm** großen Taster aus der Einkaufsliste. Das linke
+Beinpaar A sitzt in **f24/e24**, das rechte Beinpaar B in **f27/e27**.
+Richtet die Beine bei getrenntem USB vorsichtig auf die Löcher aus; nicht
+mit Gewalt einstecken. Prüft die Passform und die internen Paare am echten
+Bauteil, bevor ihr Spannung anlegt.
+
 | Teil | Verbindung |
 |---|---|
 | Tastersignal | GP13 |

@@ -60,11 +60,11 @@ const workshopMidquizSets = {
   midquiz: workshopMidquizQuestions,
   "day3-functions": [
     {
-      prompt: midquizText("Welcher Name ist der Parameter?", "Which name is the parameter?"),
+      prompt: midquizText("Welchen Namen hat der Parameter?", "What is the parameter called?"),
       code: "GREEN = (0, 30, 0)\ndef show_colour(colour):\n    print(colour)\nshow_colour(GREEN)",
       answers: [midquizText("GREEN", "GREEN"), midquizText("colour", "colour"), midquizText("print", "print")],
       correct: 1,
-      explanation: midquizText("colour steht in der Definition; beim Aufruf erhält es den Wert von GREEN.", "colour appears in the definition; the call passes it the value of GREEN.")
+      explanation: midquizText("Der Parameter heißt colour. Beim Aufruf erhält er den Wert von GREEN.", "The parameter is called colour. The call passes it the value of GREEN.")
     },
     {
       prompt: midquizText("Welchen Wert speichert answer?", "Which value does answer store?"),
@@ -74,7 +74,7 @@ const workshopMidquizSets = {
       explanation: midquizText("return gibt 8 an den Aufruf zurück; answer speichert diesen Wert.", "return hands 8 back to the call; answer stores that value.")
     },
     {
-      prompt: midquizText("Welche Zeile funktioniert außerhalb der Funktion?", "Which line works outside the function?"),
+      prompt: midquizText("Welcher Befehl würde unter diesem Code funktionieren?", "Which command would work below this code?"),
       code: "def make_blue():\n    intensity = 25\n    return (0, 0, intensity)\ncolour = make_blue()",
       answers: [midquizText("print(intensity)", "print(intensity)"), midquizText("print(colour)", "print(colour)"), midquizText("print(number)", "print(number)")],
       correct: 1,
