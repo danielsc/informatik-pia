@@ -124,8 +124,11 @@ Bearbeitet zuerst den **Zwischentest auf Folie 19** der
 [Tag-2-Präsentation](../../slides/de/day-2.html#/midquiz). Beantwortet alle fünf
 Fragen und gebt sie ab. Ein Passwort ist für diesen Test nicht nötig; auch
 falsche Antworten verhindern das Weitergehen nicht. Besprecht das Feedback.
-Ein Cookie merkt den Abschluss für 30 Tage im selben Browser, auch bei einem
-Sprachwechsel. Ohne Abschluss führt spätere Foliennavigation zurück zum Test.
+Cookies merken Abschluss und Antworten für 30 Tage im selben Browser, auch
+bei einem Sprachwechsel. Beim erneuten Besuch seht ihr wieder Ergebnis und
+Rückmeldungen. Mit „Test wiederholen“ könnt ihr freiwillig einen neuen Versuch
+starten; eure Freigabe bleibt erhalten. Ohne Abschluss führt spätere
+Foliennavigation zurück zum Test.
 
 Ladet [day2_06_random_timing_de.py](../../code/day-2/day2_06_random_timing_de.py)
 herunter und nutzt MicroPython ohne neue Verkabelung.
