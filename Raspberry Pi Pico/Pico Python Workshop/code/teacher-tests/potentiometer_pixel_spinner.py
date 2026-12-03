@@ -1,6 +1,6 @@
 # Teacher preparation test
 # Potentiometer: 3V3, GP26 / ADC0, GND
-# 8-RGB module IN header: S = GP16, V = 3.3 V, G = GND
+# NEOPS8: DIN = GP16, 4–7VDC = VBUS / 5 V, GND = GND
 
 from machine import ADC, Pin
 from neopixel import NeoPixel

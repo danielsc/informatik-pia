@@ -65,7 +65,7 @@ HC-SR04-Echo-Spannungsteiler.
 
 Zusätzlich **10 Bänder mit je 40 Male–Female-Kabeln, 20 cm** bestellen:
 [Stecker–Buchse, SKU `DUPK-40-FM-20`](https://www.berrybase.de/40pin-jumper-dupont-kabel-male-female-trennbar/laenge-0-20-m).
-Pro Kit zehn Kabel einpacken: vier für HC-SR04, drei für RGB `IN` und drei
+Pro Kit zehn Kabel einpacken: vier für HC-SR04, drei für NEOPS8 (`DIN`, Versorgung, ein `GND`) und drei
 als Reserve. Die Buchsen kommen auf Modul-Stiftkontakte, die Stecker ins
 Breadboard. Beide Module bleiben außerhalb des Boards. Vor der Bestellung
 prüfen, ob die RGB-Header bereits verlötet sind; andernfalls müssen sie vor
@@ -102,11 +102,16 @@ dem Workshop vorbereitet werden. Preis im Mengenangebot ergänzen.
 - **Menge:** 40
 - **BerryBase:** [NeoPixel-Stick mit 8 WS2812 5050 RGB-LEDs](https://www.berrybase.de/neopixel-stick-mit-8-ws2812-5050-rgb-leds)
 - **SKU:** `NEOPS8`
-- **Wareneingangsprüfung:** Vor dem Austeilen `IN`, Datenrichtung und
-  Pinbeschriftung prüfen. Das Kursdiagramm verwendet den Eingang des Moduls,
-  nicht `OUT`.
-- **Betrieb im Kurs:** Der Stick wird mit niedrigen Helligkeitswerten an 3,3 V
-  betrieben, wie in Code und Schaltplan dokumentiert.
+- **Wareneingangsprüfung:** Kurze Eingangsseite mit `DIN` statt `DOUT`
+  identifizieren. Rückseite, Eingang rechts, von oben nach unten:
+  `GND`, `DIN`, `4–7VDC`, `GND`. Einen GND verbinden, den anderen frei lassen;
+  verlötete Anschlüsse vor dem Workshop vorbereiten.
+- **Betrieb im Kurs:** Versorgung an VBUS / 5 V, DIN direkt an GP16,
+  gemeinsame Masse, niedrige Helligkeit. Drehknopf weiterhin an 3,3 V.
+  Diese Variante ist vereinbart, aber noch physisch zu prüfen: alle Exemplare
+  vor dem Verteilen testen. Ein 3,3-V-Datensignal bei 5-V-Versorgung ist
+  nicht für jede WS2812-Variante garantiert. Siehe
+  [Freigabe für Lehrkräfte](workshop/de/TEACHER_GUIDE.md#vor-beginn-der-woche).
 
 ### 8. USB-Datenkabel
 

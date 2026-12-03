@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einzeltest für Lehrkräfte: Drehknopf an GP26</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+    body { margin: 0; padding: 24px; color: #172033; background: #eef2f7; }
+    figure { max-width: 1900px; margin: 0 auto; }
+    svg {
+      display: block; width: 100%; height: auto; background: white;
+      border: 1px solid #cbd5e1; border-radius: 14px;
+      box-shadow: 0 8px 30px rgb(15 23 42 / 10%);
+    }
+    figcaption { max-width: 1320px; margin: 14px auto 0; line-height: 1.5; }
+    .netlist {
+      max-width: 1320px; margin: 18px auto 0; padding: 16px 20px;
+      background: white; border: 1px solid #cbd5e1; border-radius: 12px;
+    }
+    .netlist h2 { margin: 0 0 10px; font-size: 1.1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 10px; text-align: left; border-top: 1px solid #e2e8f0; }
+    th { color: #334155; }
+    code { padding: 0.1em 0.3em; background: #e2e8f0; border-radius: 4px; }
+    @media print {
+      body { padding: 0; background: white; }
+      svg { border: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <figure>
+    <svg viewBox="0 -100 1850 940" role="img" aria-labelledby="title description">
+      <title id="title">Einzeltest für Lehrkräfte: Drehknopf an GP26</title>
+      <desc id="description">Einzeltest für Lehrkräfte; für den schrittweisen Kursaufbau die kombinierten Schaltpläne verwenden. Pico mit USB links, 65 Lochspalten, a–j von unten nach oben. 3386P Pin 3 · Spalte 37, Reihe i → anderes Loch in Spalte 37, Reihe f → rotes Kabel → obere 3,3-V-Schiene → Pico 3V3(OUT), Pin 36; niemals 5 V; 3386P Pin 2 · Spalte 38, Reihe h → anderes Loch in Spalte 38, Reihe g → violettes Kabel → GP26-Gruppe, Spalte 10, Reihe i → GP26 / ADC0, physischer Pin 31; 3386P Pin 1 · Spalte 39, Reihe i → anderes Loch in Spalte 39, Reihe f → schwarzes Kabel → obere GND-Schiene → Pico GND Pin 38. Ein Kontakt pro sichtbarem Loch. Zum Aufbauen muss USB getrennt sein.</desc>
+      <defs>
+        <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.2"/>
+        </filter>
+        <filter id="small-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity="0.25"/>
+        </filter>
+        <pattern id="terminal-holes" width="26" height="27" patternUnits="userSpaceOnUse">
+          <circle cx="13" cy="13.5" r="4.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+          <circle cx="13" cy="13.5" r="1.8" fill="#64748b"/>
+        </pattern>
+        <pattern id="pico-pins" x="0" y="-1" width="26" height="27"
+          patternUnits="userSpaceOnUse">
+          <circle cx="13" cy="13.5" r="7" fill="#facc15"
+            stroke="#854d0e" stroke-width="1.5"/>
+          <circle cx="13" cy="13.5" r="3" fill="#1f2937"/>
+        </pattern>
+        <pattern id="gallery-pico-pads" x="0" y="-1" width="26" height="27"
+          patternUnits="userSpaceOnUse">
+          <circle cx="13" cy="13.5" r="7"
+            fill="#facc15" stroke="#854d0e" stroke-width="1.5"/>
+          <circle cx="13" cy="13.5" r="3" fill="#1f2937"/>
+        </pattern>
+        <linearGradient id="breadboard" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffef9"/>
+          <stop offset="0.5" stop-color="#f8f5ec"/>
+          <stop offset="1" stop-color="#fffef9"/>
+        </linearGradient>
+        <linearGradient id="led-red-shell" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fee2e2" stop-opacity="0.88"/>
+          <stop offset="0.28" stop-color="#ef4444" stop-opacity="0.9"/>
+          <stop offset="0.72" stop-color="#dc2626" stop-opacity="0.92"/>
+          <stop offset="1" stop-color="#7f1d1d" stop-opacity="0.96"/>
+        </linearGradient>
+        <clipPath id="pico-footprint-clip">
+          <rect x="78" y="195" width="520" height="192"/>
+        </clipPath>
+        <style>
+          .title { font: 700 36px Inter, sans-serif; fill: #0f172a; }
+          .subtitle { font: 400 24px Inter, sans-serif; fill: #475569; }
+          .label { font: 700 28px Inter, sans-serif; fill: #1e293b; }
+          .small { font: 500 24px Inter, sans-serif; fill: #475569; }
+          .tiny { font: 700 18px Inter, sans-serif; fill: #475569; }
+          .signal-label { font: 700 22px Inter, sans-serif; fill: #1e293b; }
+          .check { font: 600 24px Inter, sans-serif; fill: #334155; }
+          .signal-label, .tiny, .small { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+          .pico-label { font: 700 12px Arial, Helvetica, sans-serif; fill: #ffffff; }
+          .wire-red { fill: none; stroke: #dc2626; stroke-width: 7; stroke-linejoin: round; }
+          .wire-black { fill: none; stroke: #111827; stroke-width: 7; stroke-linejoin: round; }
+          .wire-yellow { fill: none; stroke: #ca8a04; stroke-width: 7; stroke-linejoin: round; }
+          .wire-violet { fill: none; stroke: #7c3aed; stroke-width: 7; stroke-linejoin: round; }
+          .wire-input { fill: none; stroke: #2563eb; stroke-width: 7; stroke-linejoin: round; }
+          .wire-output { fill: none; stroke: #16a34a; stroke-width: 7; stroke-linejoin: round; }
+          .component-lead { fill: none; stroke: #64748b; stroke-width: 4; stroke-linejoin: round; }
+          .callout { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+          .part-label { font: 700 13px Inter, sans-serif; }
+          .pin-label { font: 700 10px Inter, sans-serif; fill: #334155; }
+          .part-note { font: 600 9px Inter, sans-serif; fill: #334155; }
+        .pin-label[fill="#fff"] { fill: #fff; }</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<symbol id="component-potentiometer" viewBox="0 0 104 108"
+          data-model="3386P" data-resistance="10k" data-pin-layout="staggered">
+          <rect x="3" y="1" width="98" height="54" rx="3"
+            fill="#087bb9" stroke="#075985" stroke-width="2"/>
+          <circle cx="52" cy="27" r="23" fill="#0284c7" stroke="#075985" stroke-width="3"/>
+          <path d="M42 12 L63 40" stroke="#0c4a6e" stroke-width="7" stroke-linecap="round"/>
+          <text x="8" y="16" class="part-note" fill="#fff">103</text>
+          <line x1="26" y1="55" x2="26" y2="81" stroke="#94a3b8" stroke-width="4"/>
+          <polyline points="52,55 65,68 65,108 52,108" fill="none" stroke="#94a3b8" stroke-width="4"/>
+          <line x1="78" y1="55" x2="78" y2="81" stroke="#94a3b8" stroke-width="4"/>
+          <text x="12" y="78" class="pin-label">3</text>
+          <text x="90" y="78" class="pin-label">1</text>
+          <text x="35" y="106" class="pin-label">2</text>
+        </symbol>
+<symbol id="component-pico" viewBox="78 195 520 192"
+          data-width="520" data-height="192" data-pin-count="40">
+          <rect x="78" y="195" width="520" height="175" rx="10"
+            fill="#087f5b" stroke="#065f46" stroke-width="4"/>
+          <rect x="78" y="251" width="39" height="58" rx="5"
+            fill="#b8c1cc" stroke="#64748b" stroke-width="2"/>
+          <rect x="101" y="240" width="51" height="82" rx="5"
+            fill="#d8dee5" stroke="#64748b" stroke-width="2"/>
+          <rect x="238" y="240" width="96" height="70" rx="5"
+            fill="#263238" stroke="#111827" stroke-width="2"/>
+          <rect x="141" y="252" width="27" height="24" rx="4"
+            fill="#e5e7eb" stroke="#64748b"/>
+          <text x="154" y="288" text-anchor="middle"
+            style="font:600 8px Inter,sans-serif;fill:#d1fae5">BOOTSEL</text>
+          <rect x="188" y="252" width="28" height="16" rx="2"
+            fill="#cbd5e1" stroke="#64748b"/>
+          <circle cx="198" cy="294" r="5" fill="#facc15"/>
+          <rect x="78" y="195" width="520" height="27"
+            fill="url(#gallery-pico-pads)"/>
+          <rect x="78" y="351" width="520" height="27"
+            fill="url(#gallery-pico-pads)"/>
+
+          <g aria-label="Obere Pico-Pinreihe von Pin 40 bis 21" text-anchor="end"
+            transform="matrix(0.9463601533 0 0 1 -80.256705 -7)">
+            <text class="pico-label" x="181" y="230" transform="rotate(-90 181 230)">VBUS</text>
+            <text class="pico-label" x="208" y="230" transform="rotate(-90 208 230)">VSYS</text>
+            <text class="pico-label" x="236" y="230" transform="rotate(-90 236 230)">GND</text>
+            <text class="pico-label" x="263" y="230" transform="rotate(-90 263 230)">3V3_EN</text>
+            <text class="pico-label" x="291" y="230" transform="rotate(-90 291 230)">3V3</text>
+            <text class="pico-label" x="318" y="230" transform="rotate(-90 318 230)">ADC_VREF</text>
+            <text class="pico-label" x="346" y="230" transform="rotate(-90 346 230)">28</text>
+            <text class="pico-label" x="373" y="230" transform="rotate(-90 373 230)">AGND</text>
+            <text class="pico-label" x="401" y="230" transform="rotate(-90 401 230)">27</text>
+            <text class="pico-label" x="428" y="230" transform="rotate(-90 428 230)">26</text>
+            <text class="pico-label" x="456" y="230" transform="rotate(-90 456 230)">RUN</text>
+            <text class="pico-label" x="483" y="230" transform="rotate(-90 483 230)">22</text>
+            <text class="pico-label" x="511" y="230" transform="rotate(-90 511 230)">GND</text>
+            <text class="pico-label" x="538" y="230" transform="rotate(-90 538 230)">21</text>
+            <text class="pico-label" x="566" y="230" transform="rotate(-90 566 230)">20</text>
+            <text class="pico-label" x="593" y="230" transform="rotate(-90 593 230)">19</text>
+            <text class="pico-label" x="621" y="230" transform="rotate(-90 621 230)">18</text>
+            <text class="pico-label" x="648" y="230" transform="rotate(-90 648 230)">GND</text>
+            <text class="pico-label" x="676" y="230" transform="rotate(-90 676 230)">17</text>
+            <text class="pico-label" x="703" y="230" transform="rotate(-90 703 230)">16</text>
+          </g>
+
+          <g aria-label="Untere Pico-Pinreihe von Pin 1 bis 20" text-anchor="start"
+            transform="matrix(0.9463601533 0 0 1 -80.256705 5)">
+            <text class="pico-label" x="181" y="343" transform="rotate(-90 181 343)">0</text>
+            <text class="pico-label" x="208" y="343" transform="rotate(-90 208 343)">1</text>
+            <text class="pico-label" x="236" y="343" transform="rotate(-90 236 343)">GND</text>
+            <text class="pico-label" x="263" y="343" transform="rotate(-90 263 343)">2</text>
+            <text class="pico-label" x="291" y="343" transform="rotate(-90 291 343)">3</text>
+            <text class="pico-label" x="318" y="343" transform="rotate(-90 318 343)">4</text>
+            <text class="pico-label" x="346" y="343" transform="rotate(-90 346 343)">5</text>
+            <text class="pico-label" x="373" y="343" transform="rotate(-90 373 343)">GND</text>
+            <text class="pico-label" x="401" y="343" transform="rotate(-90 401 343)">6</text>
+            <text class="pico-label" x="428" y="343" transform="rotate(-90 428 343)">7</text>
+            <text class="pico-label" x="456" y="343" transform="rotate(-90 456 343)">8</text>
+            <text class="pico-label" x="483" y="343" transform="rotate(-90 483 343)">9</text>
+            <text class="pico-label" x="511" y="343" transform="rotate(-90 511 343)">GND</text>
+            <text class="pico-label" x="538" y="343" transform="rotate(-90 538 343)">10</text>
+            <text class="pico-label" x="566" y="343" transform="rotate(-90 566 343)">11</text>
+            <text class="pico-label" x="593" y="343" transform="rotate(-90 593 343)">12</text>
+            <text class="pico-label" x="621" y="343" transform="rotate(-90 621 343)">13</text>
+            <text class="pico-label" x="648" y="343" transform="rotate(-90 648 343)">GND</text>
+            <text class="pico-label" x="676" y="343" transform="rotate(-90 676 343)">14</text>
+            <text class="pico-label" x="703" y="343" transform="rotate(-90 703 343)">15</text>
+          </g>
+        </symbol></defs>
+      <rect x="0" y="-100" width="1850" height="940" rx="14" fill="#ffffff"/>
+      <text class="title" x="42" y="-57" text-anchor="start">Einzeltest für Lehrkräfte: Drehknopf an GP26</text>
+      <text class="subtitle" x="42" y="-25" text-anchor="start">Einzeltest für Lehrkräfte; für den schrittweisen Kursaufbau die kombinierten Schaltpläne verwenden.</text>
+      <g aria-label="Breadboard im Querformat mit 65 Spalten; a unten, j oben">
+      <rect id="breadboard" x="38" y="96" width="1774" height="500" rx="14"
+        data-hole-origin-x="13" data-hole-origin-y="13.5"
+        data-hole-pitch-x="26" data-hole-pitch-y="27" data-hole-columns="65"
+        fill="url(#breadboard)" stroke="#94a3b8" stroke-width="2"/>
+<rect id="top-power-rail-holes" data-breadboard-hole-field="true" x="78" y="108" width="1690" height="54" fill="url(#terminal-holes)"/>
+<rect id="top-terminal-holes" data-breadboard-hole-field="true" x="78" y="189" width="1690" height="135" fill="url(#terminal-holes)"/>
+<rect id="bottom-terminal-holes" data-breadboard-hole-field="true" x="78" y="357" width="1690" height="129" fill="url(#terminal-holes)"/>
+<rect id="bottom-power-rail-holes" data-breadboard-hole-field="true" x="78" y="513" width="1690" height="54" fill="url(#terminal-holes)"/>
+<rect x="65" y="327" width="1720" height="30" rx="4" fill="#e7e5df" stroke="#cbd5e1"/>
+<line x1="78" y1="342" x2="1768" y2="342" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8"/>
+
+<line id="top-rail-upper-stripe" x1="82" y1="108" x2="1768" y2="108" stroke="#3b82f6" stroke-width="3"/>
+<line id="top-rail-lower-stripe" x1="82" y1="162" x2="1768" y2="162" stroke="#ef4444" stroke-width="3"/>
+<text class="tiny" x="57" y="112" text-anchor="start">−</text>
+<text class="tiny" x="57" y="166" text-anchor="start">+</text>
+<line id="bottom-rail-upper-stripe" x1="82" y1="513" x2="1768" y2="513" stroke="#3b82f6" stroke-width="3"/>
+<line id="bottom-rail-lower-stripe" x1="82" y1="567" x2="1768" y2="567" stroke="#ef4444" stroke-width="3"/>
+<text class="tiny" x="57" y="517" text-anchor="start">−</text>
+<text class="tiny" x="57" y="571" text-anchor="start">+</text>
+<text class="tiny" x="56" y="204" text-anchor="start">j</text>
+<text class="tiny" x="56" y="231" text-anchor="start">i</text>
+<text class="tiny" x="56" y="258" text-anchor="start">h</text>
+<text class="tiny" x="56" y="285" text-anchor="start">g</text>
+<text class="tiny" x="56" y="312" text-anchor="start">f</text>
+<text class="tiny" x="56" y="366" text-anchor="start">e</text>
+<text class="tiny" x="56" y="393" text-anchor="start">d</text>
+<text class="tiny" x="56" y="420" text-anchor="start">c</text>
+<text class="tiny" x="56" y="447" text-anchor="start">b</text>
+<text class="tiny" x="56" y="474" text-anchor="start">a</text>
+<g aria-label="Breadboard-Spalten 1 bis 65" text-anchor="middle">
+<text class="tiny" x="91" y="589" text-anchor="middle">1</text>
+<text class="tiny" x="117" y="589" text-anchor="middle">2</text>
+<text class="tiny" x="143" y="589" text-anchor="middle">3</text>
+<text class="tiny" x="169" y="589" text-anchor="middle">4</text>
+<text class="tiny" x="195" y="589" text-anchor="middle">5</text>
+<text class="tiny" x="221" y="589" text-anchor="middle">6</text>
+<text class="tiny" x="247" y="589" text-anchor="middle">7</text>
+<text class="tiny" x="273" y="589" text-anchor="middle">8</text>
+<text class="tiny" x="299" y="589" text-anchor="middle">9</text>
+<text class="tiny" x="325" y="589" text-anchor="middle">10</text>
+<text class="tiny" x="351" y="589" text-anchor="middle">11</text>
+<text class="tiny" x="377" y="589" text-anchor="middle">12</text>
+<text class="tiny" x="403" y="589" text-anchor="middle">13</text>
+<text class="tiny" x="429" y="589" text-anchor="middle">14</text>
+<text class="tiny" x="455" y="589" text-anchor="middle">15</text>
+<text class="tiny" x="481" y="589" text-anchor="middle">16</text>
+<text class="tiny" x="507" y="589" text-anchor="middle">17</text>
+<text class="tiny" x="533" y="589" text-anchor="middle">18</text>
+<text class="tiny" x="559" y="589" text-anchor="middle">19</text>
+<text class="tiny" x="585" y="589" text-anchor="middle">20</text>
+<text class="tiny" x="611" y="589" text-anchor="middle">21</text>
+<text class="tiny" x="637" y="589" text-anchor="middle">22</text>
+<text class="tiny" x="663" y="589" text-anchor="middle">23</text>
+<text class="tiny" x="689" y="589" text-anchor="middle">24</text>
+<text class="tiny" x="715" y="589" text-anchor="middle">25</text>
+<text class="tiny" x="741" y="589" text-anchor="middle">26</text>
+<text class="tiny" x="767" y="589" text-anchor="middle">27</text>
+<text class="tiny" x="793" y="589" text-anchor="middle">28</text>
+<text class="tiny" x="819" y="589" text-anchor="middle">29</text>
+<text class="tiny" x="845" y="589" text-anchor="middle">30</text>
+<text class="tiny" x="871" y="589" text-anchor="middle">31</text>
+<text class="tiny" x="897" y="589" text-anchor="middle">32</text>
+<text class="tiny" x="923" y="589" text-anchor="middle">33</text>
+<text class="tiny" x="949" y="589" text-anchor="middle">34</text>
+<text class="tiny" x="975" y="589" text-anchor="middle">35</text>
+<text class="tiny" x="1001" y="589" text-anchor="middle">36</text>
+<text class="tiny" x="1027" y="589" text-anchor="middle">37</text>
+<text class="tiny" x="1053" y="589" text-anchor="middle">38</text>
+<text class="tiny" x="1079" y="589" text-anchor="middle">39</text>
+<text class="tiny" x="1105" y="589" text-anchor="middle">40</text>
+<text class="tiny" x="1131" y="589" text-anchor="middle">41</text>
+<text class="tiny" x="1157" y="589" text-anchor="middle">42</text>
+<text class="tiny" x="1183" y="589" text-anchor="middle">43</text>
+<text class="tiny" x="1209" y="589" text-anchor="middle">44</text>
+<text class="tiny" x="1235" y="589" text-anchor="middle">45</text>
+<text class="tiny" x="1261" y="589" text-anchor="middle">46</text>
+<text class="tiny" x="1287" y="589" text-anchor="middle">47</text>
+<text class="tiny" x="1313" y="589" text-anchor="middle">48</text>
+<text class="tiny" x="1339" y="589" text-anchor="middle">49</text>
+<text class="tiny" x="1365" y="589" text-anchor="middle">50</text>
+<text class="tiny" x="1391" y="589" text-anchor="middle">51</text>
+<text class="tiny" x="1417" y="589" text-anchor="middle">52</text>
+<text class="tiny" x="1443" y="589" text-anchor="middle">53</text>
+<text class="tiny" x="1469" y="589" text-anchor="middle">54</text>
+<text class="tiny" x="1495" y="589" text-anchor="middle">55</text>
+<text class="tiny" x="1521" y="589" text-anchor="middle">56</text>
+<text class="tiny" x="1547" y="589" text-anchor="middle">57</text>
+<text class="tiny" x="1573" y="589" text-anchor="middle">58</text>
+<text class="tiny" x="1599" y="589" text-anchor="middle">59</text>
+<text class="tiny" x="1625" y="589" text-anchor="middle">60</text>
+<text class="tiny" x="1651" y="589" text-anchor="middle">61</text>
+<text class="tiny" x="1677" y="589" text-anchor="middle">62</text>
+<text class="tiny" x="1703" y="589" text-anchor="middle">63</text>
+<text class="tiny" x="1729" y="589" text-anchor="middle">64</text>
+<text class="tiny" x="1755" y="589" text-anchor="middle">65</text>
+</g></g>
+      <g id="pico" filter="url(#shadow)" transform="translate(0 55)"
+        clip-path="url(#pico-footprint-clip)"
+        data-obscures-holes="78,250,598,433"
+        data-bounds-x="78" data-bounds-y="195"
+        data-bounds-width="520" data-bounds-height="192"
+        data-footprint-columns="20" data-footprint-row-pitches="6"
+        data-footprint-channel-height="30"
+        data-first-pin-x="91" data-pin-pitch="26" data-pin-count="20"
+        data-top-header-y="201.5" data-bottom-header-y="363.5"
+        aria-label="Raspberry Pi Pico mit allen vierzig beschrifteten Pins">
+        <use href="#component-pico" x="78" y="195" width="520" height="192"
+          data-obscures-holes="78,250,598,433"/>
+        <rect id="pico-board" x="78" y="195" width="520" height="175"
+          fill="none" stroke="none"/>
+        <rect id="pico-top-header" x="78" y="195" width="520" height="27"
+          fill="none" stroke="none"/>
+        <rect id="pico-bottom-header" x="78" y="351" width="520" height="27"
+          fill="none" stroke="none"/>
+      </g>
+      <g data-build-part="potentiometer" aria-label="PENGLIN 3386P mit 10 kΩ direkt im Breadboard; versetzte Pins 3, 2, 1"><use href="#component-potentiometer" x="1001" y="148.5" width="104" height="108" data-obscures-holes="1003,148.5,1103,204.5"/></g>
+      <g id="circuit-connections" aria-label="Exakte physische Kontakte an den Lochmittelpunkten">
+        <polyline class="component-lead" points="1027,203.5 1027,229.5" data-connection-kind="connector" data-breadboard-ends="end" data-contact-end-color="#dc2626"/><circle data-contact-marker="true" cx="1027" cy="229.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="component-lead" points="1053,203.5 1066,216.5 1066,256.5 1053,256.5" data-connection-kind="connector" data-breadboard-ends="end" data-contact-end-color="#7c3aed"/><circle data-contact-marker="true" cx="1053" cy="256.5" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/><polyline class="component-lead" points="1079,203.5 1079,229.5" data-connection-kind="connector" data-breadboard-ends="end" data-contact-end-color="#111827"/><circle data-contact-marker="true" cx="1079" cy="229.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><polyline class="wire-red" points="1027,310.5 987,310.5 987,148.5 1001,148.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="1027" cy="310.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="1001" cy="148.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="wire-violet" points="325,229.5 611,229.5 611,245 975,245 975,337 1040,337 1040,283.5 1053,283.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="325" cy="229.5" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="1053" cy="283.5" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/><polyline class="wire-black" points="1079,310.5 1118,310.5 1118,121.5 1105,121.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="1079" cy="310.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="1105" cy="121.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/>
+        <polyline class="wire-red" points="195,229.5 195,148.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="195" cy="229.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="195" cy="148.5" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="2"/><polyline class="wire-black" points="143,229.5 143,121.5" data-connection-kind="wire" data-breadboard-ends="both"/><circle data-contact-marker="true" cx="143" cy="229.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/><circle data-contact-marker="true" cx="143" cy="121.5" r="6" fill="#111827" stroke="#ffffff" stroke-width="2"/>
+      </g>
+      <g aria-label="Beschriftete Versorgungen und Signale"><text class="signal-label" x="1001" y="380">3386P</text><text class="signal-label" x="1001" y="407">10 kΩ</text><text class="small" x="1510" y="103" text-anchor="start">GND · Pin 38</text><text class="small" x="1510" y="181" text-anchor="start">3.3 V · Pin 36</text><text class="signal-label" x="1480" y="620" text-anchor="start">Untere Schienen ohne Versorgung</text><text class="small" x="430" y="15" text-anchor="start">GP26 / ADC0 · Pin 31</text></g>
+      <g aria-label="Legende der Kabelfarben">
+        <text class="small" x="65" y="690">Rot: beschriftete Versorgung · Schwarz: GND · Blau: Eingang · Grün: Ausgang</text>
+        <text class="small" x="1050" y="690">Gelb: Trig · Violett: ADC / Kollektor</text>
+      </g>
+      <g aria-label="Stromlos aufbauen und vor dem Einschalten prüfen">
+        <rect x="62" y="710" width="1718" height="126" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+        <text class="label" x="84" y="740">Programm stoppen + USB trennen. Vor dem Einschalten zu zweit prüfen.</text>
+        <text class="check" x="84" y="768">GPIO: nur 3,3 V · ein Kontakt pro Loch · Schienen prüfen · Spannungen trennen · gemeinsames GND.</text>
+        <text class="check" x="84" y="796">3386P 10 kΩ: Pin 3 → 3,3 V / Pin 2 → GP26 / Pin 1 → GND</text>
+      </g>
+    </svg>
+    <figcaption>Eigene Kursgrafik, fachlich orientiert an den <a href="https://docs.freenove.com/projects/fnk0063/en/latest/">offiziellen Freenove-Kursunterlagen</a>. Passend zu <code>code/teacher-tests/04_potentiometer_de.py</code>. Genau 65 waagerechte Lochspalten mit 26 px Abstand. Die genaue Anschlusstabelle unten ist maßgeblich; Unterbrechungen der Stromschienen stromlos prüfen. Einzeltest für Lehrkräfte; für den schrittweisen Kursaufbau die kombinierten Schaltpläne verwenden. Der 3386P sitzt direkt auf dem Breadboard. Seine versetzten Pins nutzen drei getrennte Fünfergruppen; die sichtbaren Beine sind für zugängliche Kontakte gebogen/verlängert. Tatsächliche Pinanordnung und Sitz stromlos prüfen.</figcaption>
+    <section class="netlist" aria-labelledby="connection-list-title">
+      <h2 id="connection-list-title">Genaue Anschlusstabelle</h2>
+      <table><thead><tr><th>Von</th><th>Über</th><th>Nach</th></tr></thead><tbody><tr><td>3386P Pin 3 · Spalte 37, Reihe i</td><td>anderes Loch in Spalte 37, Reihe f → rotes Kabel → obere 3,3-V-Schiene</td><td>Pico 3V3(OUT), Pin 36; niemals 5 V</td></tr><tr><td>3386P Pin 2 · Spalte 38, Reihe h</td><td>anderes Loch in Spalte 38, Reihe g → violettes Kabel → GP26-Gruppe, Spalte 10, Reihe i</td><td>GP26 / ADC0, physischer Pin 31</td></tr><tr><td>3386P Pin 1 · Spalte 39, Reihe i</td><td>anderes Loch in Spalte 39, Reihe f → schwarzes Kabel → obere GND-Schiene</td><td>Pico GND Pin 38</td></tr></tbody></table>
+    </section>
+  </figure>
+</body>
+</html>

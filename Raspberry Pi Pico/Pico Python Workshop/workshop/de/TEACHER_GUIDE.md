@@ -25,6 +25,20 @@ Arbeitsblatt der Lernenden mit Schaltbildern, Code-Links und Baukriterien.
 
 ## Vor Beginn der Woche
 
+**NEOPS8: Hardwarefreigabe steht noch aus.** Der Kursplan setzt wie vereinbart
+voraus, dass die vorhandenen Streifen mit **VBUS / 5 V**, gemeinsamem GND
+und **GP16 direkt an DIN** zuverlässig arbeiten. Das wurde hier nicht an
+Hardware bestätigt. Der beworbene Versorgungsbereich ist 4–7 V; ein
+3,3-V-Datensignal bei 5-V-Versorgung ist nicht für jede WS2812-Variante
+garantiert. Prüfen Sie vor dem Unterricht jedes Exemplar mit Farbtest,
+Lauflicht, längerer Laufzeit und mehrmaligem USB-Neustart bei niedriger Helligkeit.
+Der Drehknopf bleibt an 3,3 V; nur die Strip-Versorgung liegt auf der 5-V-Schiene.
+Schlägt der Test fehl, ist als nächster Versuch ein Serienwiderstand
+von 330–470 Ω nahe DIN vorgesehen. Er dämpft Signalstörungen, hebt aber den
+Logikpegel nicht an. Er ist **nicht** Bestandteil dieses Plans; bei weiter
+unzuverlässigem Betrieb nicht an Lernende ausgeben, sondern die Datenanpassung
+gesondert klären. Die 5-V-Prüfung durch die Lehrkraft beginnt jetzt an Tag 3.
+
 - Installieren Sie die aktuelle Version von Thonny und die
   MicroPython-Firmware auf jedem Pico.
 - Führen Sie `code/day-1/day1_01_hello_pico_de.py` an jedem Arbeitsplatz aus.
@@ -45,7 +59,7 @@ Arbeitsblatt der Lernenden mit Schaltbildern, Code-Links und Baukriterien.
   funktioniert.
 - Markieren Sie mit Kreppband 15 cm, 30 cm, 60 cm und 100 cm auf den Tischen.
 - Entscheiden Sie, ob die Lernenden 5-V-Schaltungen selbst anschließen dürfen.
-  Eine Prüfung durch die Lehrkraft vor dem Anschließen von USB wird an Tag 4
+  Eine Prüfung durch die Lehrkraft vor dem Anschließen von USB wird an Tag 3, 4
   und 5 dringend empfohlen.
 
 ## Vorgeschlagener Tagesablauf

@@ -75,13 +75,13 @@
         <p class="activity watch">Anschauen und besprechen · Verfolgt den Weg</p>
         <div class="flow equal-flow">
           <div class="flow-box">Schall senden</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Schall hin</div><div class="flow-arrow">→</div>
+          <div class="flow-box">Schall Hinweg</div><div class="flow-arrow">→</div>
           <div class="flow-box">Reflexion zurück</div>
-        </div>
+        <div class="flow-arrow">→</div><div class="flow-box">Zeit wird gemessen</div></div>
         <pre><code class="language-python" data-trim>
 distance_cm = pulse_us * 0.0343 / 2
         </code></pre>
-        <div class="callout"><p>Teilt durch 2, weil die gemessene Zeit Hin- und Rückweg enthält.</p></div>
+        <div class="callout"><p>Teilt durch 2, weil die gemessene Zeit Hin- und Rückweg enthält. Der Faktor <code>0.0343</code> berücksichtigt die Schallgeschwindigkeit.</p></div>
         <aside class="notes">Fragt, warum durch zwei geteilt wird. Die Geschwindigkeitskonstante rechnet Mikrosekunden Laufzeit in Zentimeter um. Signalschema und Timeout-API folgen in diesem Einstieg, vor dem Sensoraufbau.</aside>
       </section>
 
@@ -96,7 +96,7 @@ for distance in [40, None]:
     else:
         print(distance)
         </code></pre>
-        <div class="callout danger"><p>Wenn bei einem Fehler <code>0</code> verwendet wird, bedeutet das fälschlich: „Der Gegenstand berührt den Sensor.“</p></div>
+        <div class="callout danger"><p><strong>Warum verwenden wir hier <code>None</code> und nicht <code>0</code>?</strong></p><p><code>0</code> bedeutet einen Abstand von 0 cm: Der Gegenstand berührt den Sensor. <code>None</code> bedeutet: Der Sensor liefert keinen brauchbaren Messwert.</p></div>
         <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings_de.py" download="day4_00_measurements_and_settings_de.py"><code>day4_00_measurements_and_settings_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
@@ -196,7 +196,7 @@ ZONE_CONFIG = {
 
 pause = ZONE_CONFIG["caution"]["pause_ms"]
         </code></pre>
-        <div class="callout success"><p>Wählt zuerst <code>"caution"</code> und lest dann <code>"pause_ms"</code> aus: <code>520</code>.</p></div>
+        <div class="callout success"><p>Die letzte Zeile wählt im Dictionary <code>ZONE_CONFIG</code> den Eintrag <code>"caution"</code> aus. Dieser ist wiederum ein Dictionary. Daraus liest <code>["pause_ms"]</code> den Wert <code>520</code>.</p><p>Stellt euch ein Buch vor: zuerst das Kapitel auswählen, dann darin die gesuchte Information finden.</p></div>
         <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings_de.py" download="day4_00_measurements_and_settings_de.py"><code>day4_00_measurements_and_settings_de.py</code></a></p>
         <aside class="notes">
           Das Einstiegsbeispiel ohne Hardware mit Local Python 3 nutzen. Diesen Block vorhersagen und starten; kein Sensor, Buzzer oder neuer Aufbau nötig.
@@ -227,7 +227,7 @@ alert_once(zone)
       <section id="alarm-states">
         <p class="eyebrow">Schreibt zuerst die Regeln</p>
         <h2>Jede Entfernung braucht einen erwarteten Zustand</h2>
-        <p class="activity paper">Auf Papier · Einigt euch vor jeder Codeänderung</p>
+        <p class="activity paper">Auf Papier · Einigt euch auf passende Werte für euren Sensor. Hier ein mögliches Beispiel:</p>
         <table class="compact-table">
           <thead><tr><th>Zustand</th><th>Entfernungsregel</th><th>Licht</th><th>Ton</th></tr></thead>
           <tbody>
@@ -258,6 +258,14 @@ alert_once(zone)
         </aside>
       </section>
 
+      <section id="day4-sensing" data-midquiz="day4-sensing">
+        <p class="eyebrow">Zwischentest · Kein Passwort nötig</p>
+        <h2>Messwerte und Einstellungen prüfen</h2>
+        <p class="activity">Im Browser beantworten · Alle Fragen beantworten und abgeben</p>
+        <div class="midquiz-content"></div>
+        <aside class="notes">Alle Antworten abgeben; richtige Antworten sind keine Voraussetzung zum Weitergehen. Feedback zu zweit besprechen. Der Abschluss wird für 30 Tage im Browser gespeichert, ohne Passwort. Frühere Folien bleiben zum Nachlesen erreichbar.</aside>
+      </section>
+
       <section class="section-slide">
         <span class="section-number">02</span>
         <p class="eyebrow">Teil 2 · Die gemeinsame Phase ist beendet</p>
@@ -271,38 +279,21 @@ alert_once(zone)
         </aside>
       </section>
 
-      <section class="diagram-slide">
+      <section id="echo-divider" class="diagram-slide">
         <div class="diagram-header">
           <div><p class="eyebrow">Ohne USB bauen · Aufgabe 1</p><h2>HC-SR04-Entfernungssensor</h2></div>
-          <a class="diagram-link" href="../../diagrams/distance-sensor.html">Genauer Schaltplan + Tabelle</a>
+          <a class="diagram-link" href="../../diagrams/distance-sensor-de.html">Genauer Schaltplan + Tabelle</a>
         </div>
         <div class="diagram-frame">
-          <img src="../../diagrams/distance-sensor.png" alt="Sichere HC-SR04-Schaltung mit VBUS, Trigger an GP19 und einem Echo-Spannungsteiler aus 1 kΩ und 2 kΩ zum Schutz von GP18.">
+          <img src="../../diagrams/distance-sensor-de.png" alt="Sichere HC-SR04-Schaltung mit VBUS, Trigger an GP19 und einem Echo-Spannungsteiler aus 1 kΩ und 2 kΩ zum Schutz von GP18.">
         </div>
+<p class="tiny"><strong>Nie Echo direkt an GP18:</strong> 1 kΩ von Echo zum GP18-Anschluss und 2 kΩ von dort zu GND. Buzzer später nur mit Transistor betreiben.</p>
         <aside class="notes">
           Dieser Schaltplan gehört zu day4_01_distance_sensor_de.py. Verfolgt VBUS zu VCC, GP19 zu Trigger, Echo über 1 kΩ zum GP18-Knotenpunkt, von dort 2 kΩ zu GND und Sensor-GND zu gemeinsamer Masse. HC-SR04 neben dem Breadboard lassen: Female-Jumperenden an das Modul, Male-Enden ins Board. Prüfung durch Lehrkraft vor USB.
         </aside>
       </section>
 
-      <section id="echo-divider">
-        <p class="eyebrow">Warum zwei Widerstände an Echo?</p>
-        <h2>Etwa 5 V auf etwa 3.3 V senken</h2>
-        <p class="activity watch">Zu zweit lesen und besprechen · USB bleibt getrennt</p>
-        <div class="flow">
-          <div class="flow-box">Echo<br><span class="tiny">bis etwa 5 V</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">1 kΩ<br><span class="tiny">oberer Widerstand</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">GP18-Knotenpunkt<br><span class="tiny">etwa 3.3 V</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">2 kΩ an GND</div>
-        </div>
-        <div class="callout danger"><p>Verbindet Echo des HC-SR04 nie direkt mit einem Pico-GPIO.</p></div>
-        <p class="tiny">Kein 2-kΩ-Widerstand? Nach Prüfung durch die Lehrkraft <strong>zwei 1-kΩ-Widerstände in Reihe</strong> als unteren Zweig zu GND nutzen. Ein <strong>separater 1-kΩ-Widerstand</strong> bleibt oben an Echo. Der Kursschaltplan zeigt weiterhin 2 kΩ.</p>
-        <aside class="notes">
-          Die Rechnung 5 × 2/(1+2) ≈ 3.33 V ist nur eine Erklärung für Lehrkräfte. Die Klasse muss Widerstandspositionen und den geschützten GP18-Knotenpunkt erkennen. Die Alternative benötigt insgesamt drei separate 1-kΩ-Widerstände, nicht zwei. Untere Widerstände Ende an Ende über getrennte Lochgruppen verbinden, nicht parallel.
-        </aside>
-      </section>
+
 
       <section>
         <p class="eyebrow">Sensor testen · Aufgabe 1</p>
@@ -329,35 +320,17 @@ alert_once(zone)
       <section class="diagram-slide">
         <div class="diagram-header">
           <div><p class="eyebrow">Ohne USB bauen · Aufgabe 2</p><h2>Passiver Buzzer mit Transistor</h2></div>
-          <a class="diagram-link" href="../../diagrams/passive-buzzer.html">Genauer Schaltplan + Tabelle</a>
+          <a class="diagram-link" href="../../diagrams/passive-buzzer-de.html">Genauer Schaltplan + Tabelle</a>
         </div>
         <div class="diagram-frame">
-          <img src="../../diagrams/passive-buzzer.png" alt="Passiver Buzzer an VBUS, geschaltet durch einen S8050-Transistor; dessen Basis ist über 1 kΩ mit GP14 verbunden.">
+          <img src="../../diagrams/passive-buzzer-de.png" alt="Passiver Buzzer an VBUS, geschaltet durch einen S8050-Transistor; dessen Basis ist über 1 kΩ mit GP14 verbunden.">
         </div>
         <aside class="notes">
           Dieser Schaltplan gehört zu day4_02_buzzer_test_de.py. Lasst Plusmarkierung und flache Transistorseite finden. E, B und C immer mit dem Kursschaltplan prüfen.
         </aside>
       </section>
 
-      <section>
-        <p class="eyebrow">Warum ein Transistor?</p>
-        <h2>GP14 steuert, versorgt den Buzzer aber nicht</h2>
-        <p class="activity watch">Zu zweit lesen und besprechen · USB bleibt getrennt</p>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Steuerweg</h3>
-            <p>GP14 → 1-kΩ-Widerstand → Transistorbasis <code>B</code></p>
-          </div>
-          <div class="card">
-            <h3>Stromweg</h3>
-            <p>VBUS → Buzzer → Kollektor <code>C</code> → Emitter <code>E</code> → GND</p>
-          </div>
-        </div>
-        <div class="callout danger" style="margin-top: 0.7em;"><p>Verbindet den Buzzer nicht direkt mit GP14. GP15 bleibt der Pin der gewöhnlichen LED.</p></div>
-        <aside class="notes">
-          Der Transistor ist ein elektronischer Schalter. Mehr Transistorphysik ist für den sicheren Aufbau nicht nötig.
-        </aside>
-      </section>
+
 
       <section>
         <p class="eyebrow">Buzzer testen · Aufgabe 2</p>
@@ -390,10 +363,10 @@ alert_once(zone)
       <section class="diagram-slide">
         <div class="diagram-header">
           <div><p class="eyebrow">Ohne USB prüfen · Tagesaufgabe</p><h2>Sensor und Buzzer gemeinsam</h2></div>
-          <a class="diagram-link" href="../../diagrams/proximity-alarm.html">Genauer Schaltplan + Tabelle</a>
+          <a class="diagram-link" href="../../diagrams/proximity-alarm-de.html">Genauer Schaltplan + Tabelle</a>
         </div>
         <div class="diagram-frame">
-          <img src="../../diagrams/proximity-alarm.png" alt="Kombinierter Näherungsalarm mit HC-SR04 neben dem Board an GP18 und GP19, geschütztem Echo-Spannungsteiler sowie transistorbetriebenem passivem Buzzer an GP14.">
+          <img src="../../diagrams/proximity-alarm-de.png" alt="Kombinierter Näherungsalarm mit HC-SR04 neben dem Board an GP18 und GP19, geschütztem Echo-Spannungsteiler sowie transistorbetriebenem passivem Buzzer an GP14.">
         </div>
         <aside class="notes">
           Dieser Schaltplan gehört zu day4_03_proximity_alarm_de.py. Geprüfter Spannungsteiler und getesteter Buzzer-Treiber bleiben an denselben Positionen; keine neuen Teile nötig. Die eingebaute LED liefert die sichtbare Ausgabe. Ungenutzte gewöhnliche LED und frühere Bauteile bleiben angeschlossen.
@@ -472,6 +445,7 @@ alert_once(zone)
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
   <script src="../workshop-checkpoints.js"></script>
+  <script src="../workshop-midquiz.js"></script>
   <script src="../workshop-slides.js"></script>
 </body>
 </html>

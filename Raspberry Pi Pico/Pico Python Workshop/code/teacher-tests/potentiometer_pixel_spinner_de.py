@@ -1,6 +1,6 @@
 # Vorbereitungstest für Lehrkräfte
 # Potentiometer: 3V3, GP26 / ADC0, GND
-# IN-Anschluss des 8-RGB-Moduls: S = GP16, V = 3.3 V, G = GND
+# NEOPS8: DIN = GP16, 4–7VDC = VBUS / 5 V, GND = GND
 
 from machine import ADC, Pin
 from neopixel import NeoPixel

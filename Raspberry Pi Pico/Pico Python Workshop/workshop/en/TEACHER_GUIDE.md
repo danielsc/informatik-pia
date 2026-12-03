@@ -22,6 +22,19 @@ sheet with wiring diagrams, code links, and build criteria.
 
 ## Before the week
 
+**NEOPS8: physical approval is still pending.** As agreed, the course assumes
+the available strips work reliably with **VBUS / 5 V**, shared GND and
+**GP16 connected directly to DIN**. This has not been confirmed on hardware
+here. The advertised supply range is 4–7 V; 3.3 V data at a 5 V supply is not
+guaranteed for every WS2812 variant. Before class, check every unit with the
+colour test, chase, an extended run and repeated USB power cycles at low
+brightness. The knob stays on 3.3 V; only the strip supply uses the 5 V rail.
+If that test fails, the planned next trial is a 330–470 Ω series resistor
+close to DIN. It can damp signal disturbances but does not raise the logic
+level. It is **not** included in this circuit; if operation remains unreliable,
+do not distribute the strips to students until data-level compatibility is
+resolved separately. Teacher checks of 5 V wiring now begin on Day 3.
+
 - Install current Thonny and MicroPython firmware on every Pico.
 - Run `code/day-1/day1_01_hello_pico.py` on every workstation.
 - Inventory each kit against the component lists in the daily lessons.
@@ -36,7 +49,7 @@ sheet with wiring diagrams, code links, and build criteria.
 - Confirm the 8-RGB module works with MicroPython's built-in `neopixel` module.
 - Use masking tape to mark 15 cm, 30 cm, 60 cm, and 100 cm on tables.
 - Decide whether students may connect 5 V circuits themselves. Instructor
-  inspection before USB connection is strongly recommended on Days 4 and 5.
+  inspection before USB connection is strongly recommended on Days 3, 4 and 5.
 
 ## Suggested daily timetable
 

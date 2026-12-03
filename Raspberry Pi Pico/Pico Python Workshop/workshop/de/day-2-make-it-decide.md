@@ -155,11 +155,11 @@ Zufallswartezeit.
 Trennt USB und behaltet die GP15-LED mit 220-Ω-Widerstand von Tag 1.
 Holt den Taster, einen 10-kΩ-Widerstand und Jumperkabel.
 
-[Öffnet das skalierbare HTML-Schaltbild des Kurses](../../diagrams/button-and-led.html).
+[Öffnet das skalierbare HTML-Schaltbild des Kurses](../../diagrams/button-and-led-de.html).
 Es zeigt die Pico-Anschlüsse, die Ausrichtung des Breadboards, die internen
 Kontakte des Tasters und die Kontrollen vor dem Einschalten.
 
-![Breadboard-Schaltung mit Taster und LED](../../diagrams/button-and-led.png)
+![Breadboard-Schaltung mit Taster und LED](../../diagrams/button-and-led-de.png)
 
 Baut in dieser Reihenfolge:
 
@@ -260,10 +260,10 @@ Pin 2 (Schleifer) → GP26/ADC0, Pin 1 → GND**. Niemals VBUS/5 V verwenden.
 Beachtet die [Passform- und Pinprüfung](WIRING_AND_SAFETY.md#schrittweise-schaltung-mit-taster-potentiometer-und-pwm-led).
 
 Öffnet das
-[skalierbare, barrierearme Diagramm für Potentiometer und LED](../../diagrams/potentiometer-and-led.html),
+[skalierbare, barrierearme Diagramm für Potentiometer und LED](../../diagrams/potentiometer-and-led-de.html),
 um die genauen Breadboard-Kontakte und die Verbindungstabelle zu sehen.
 
-![Schrittweise erweiterte Tag-2-Schaltung mit beibehaltenem Taster und Potentiometer an ADC0](../../diagrams/potentiometer-and-led.png)
+![Schrittweise erweiterte Tag-2-Schaltung mit beibehaltenem Taster und Potentiometer an ADC0](../../diagrams/potentiometer-and-led-de.png)
 
 Eine Person baut, die andere prüft stromlos Diagramm, Tabelle und Pins.
 Erst danach USB wieder anschließen und den kleinsten Test starten.

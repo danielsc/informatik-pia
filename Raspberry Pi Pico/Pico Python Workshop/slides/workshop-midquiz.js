@@ -56,12 +56,103 @@ const workshopMidquizQuestions = [
   }
 ];
 
-function startWorkshopMidquiz(deck) {
-  const slide = document.querySelector("[data-midquiz]");
+const workshopMidquizSets = {
+  midquiz: workshopMidquizQuestions,
+  "day3-functions": [
+    {
+      prompt: midquizText("Welcher Name ist der Parameter?", "Which name is the parameter?"),
+      code: "GREEN = (0, 30, 0)\ndef show_colour(colour):\n    print(colour)\nshow_colour(GREEN)",
+      answers: [midquizText("GREEN", "GREEN"), midquizText("colour", "colour"), midquizText("print", "print")],
+      correct: 1,
+      explanation: midquizText("colour steht in der Definition; beim Aufruf erhält es den Wert von GREEN.", "colour appears in the definition; the call passes it the value of GREEN.")
+    },
+    {
+      prompt: midquizText("Welchen Wert speichert answer?", "Which value does answer store?"),
+      code: "def doubled(number):\n    return number * 2\nanswer = doubled(4)",
+      answers: [midquizText("4", "4"), midquizText("8", "8"), midquizText("number", "number")],
+      correct: 1,
+      explanation: midquizText("return gibt 8 an den Aufruf zurück; answer speichert diesen Wert.", "return hands 8 back to the call; answer stores that value.")
+    },
+    {
+      prompt: midquizText("Welche Zeile funktioniert außerhalb der Funktion?", "Which line works outside the function?"),
+      code: "def make_blue():\n    intensity = 25\n    return (0, 0, intensity)\ncolour = make_blue()",
+      answers: [midquizText("print(intensity)", "print(intensity)"), midquizText("print(colour)", "print(colour)"), midquizText("print(number)", "print(number)")],
+      correct: 1,
+      explanation: midquizText("colour enthält das Tupel (0, 0, 25). intensity gilt nur innerhalb der Funktion.", "colour contains (0, 0, 25). intensity is local to the function.")
+    }
+  ],
+  "day3-loops": [
+    {
+      prompt: midquizText("Welcher Index ist bei acht Pixeln ungültig?", "Which index is invalid for eight pixels?"),
+      code: "PIXEL_COUNT = 8\nfor index in range(PIXEL_COUNT):\n    print(index)",
+      answers: [midquizText("0", "0"), midquizText("8", "8"), midquizText("7", "7")],
+      correct: 1,
+      explanation: midquizText("range(8) liefert 0 bis 7, nicht 8.", "range(8) produces 0 through 7, not 8.")
+    },
+    {
+      prompt: midquizText("Was sendet die gespeicherten Farben an die LEDs?", "What sends the stored colours to the LEDs?"),
+      code: "pixels[0] = (0, 20, 0)\npixels.fill((0, 0, 20))\npixels.write()",
+      answers: [midquizText("pixels.fill(...)", "pixels.fill(...)"), midquizText("pixels.write()", "pixels.write()"), midquizText("Eine normale Liste", "An ordinary list")],
+      correct: 1,
+      explanation: midquizText("Zuweisung und fill ändern den Farbspeicher; write sendet ihn an die Hardware.", "Assignment and fill change stored colours; write sends them to the hardware.")
+    },
+    {
+      prompt: midquizText("Was folgt unmittelbar auf 0 grün?", "What immediately follows 0 green?"),
+      code: midquizText('for lap in range(2):\n    for colour in ["rot", "grün"]:\n        print(lap, colour)', 'for lap in range(2):\n    for colour in ["red", "green"]:\n        print(lap, colour)'),
+      answers: [midquizText("0 rot", "0 red"), midquizText("1 rot", "1 red"), midquizText("1 grün", "1 green")],
+      correct: 1,
+      explanation: midquizText("Nach der inneren Schleife wird lap zu 1; die innere Schleife beginnt wieder mit rot.", "After the inner loop finishes, lap becomes 1; the inner loop starts again with red.")
+    }
+  ],
+  "day4-sensing": [
+    {
+      prompt: midquizText("Warum None statt 0 bei fehlendem Echo?", "Why use None rather than 0 for a missing echo?"),
+      code: "distance = None",
+      answers: [midquizText("None bedeutet 0 cm.", "None means 0 cm."), midquizText("None bedeutet: kein brauchbarer Messwert.", "None means no usable measurement."), midquizText("None löst immer Alarm aus.", "None always triggers the alarm.")],
+      correct: 1,
+      explanation: midquizText("0 wäre eine Entfernung; None kennzeichnet fehlende Daten.", "0 would be a distance; None marks missing data.")
+    },
+    {
+      prompt: midquizText("Welchen Wert erhält pause?", "Which value does pause receive?"),
+      code: 'ZONE_CONFIG = {\n    "caution": {"pause_ms": 520}\n}\npause = ZONE_CONFIG["caution"]["pause_ms"]',
+      answers: [midquizText("caution", "caution"), midquizText("520", "520"), midquizText("pause_ms", "pause_ms")],
+      correct: 1,
+      explanation: midquizText("Erst caution wählen, dann darin pause_ms lesen: 520.", "Select caution, then read pause_ms inside it: 520.")
+    },
+    {
+      prompt: midquizText("Welcher Zustand gehört bei diesen Regeln zu 60 cm?", "Which state matches 60 cm under these rules?"),
+      code: midquizText('distance = 60\n# > 60: safe\n# > 25 bis 60: caution\n# <= 25: stop', 'distance = 60\n# > 60: safe\n# > 25 to 60: caution\n# <= 25: stop'),
+      answers: [midquizText("safe", "safe"), midquizText("caution", "caution"), midquizText("stop", "stop")],
+      correct: 1,
+      explanation: midquizText("Genau 60 ist nicht größer als 60, aber größer als 25: caution.", "Exactly 60 is not above 60, but is above 25: caution.")
+    }
+  ]
+};
+
+function startWorkshopMidquizzes(deck) {
+  const quizzes = [];
+  function guardNavigation() {
+    const blocked = quizzes.find(quiz => !quiz.isCompleted() && deck.getIndices().h > deck.getIndices(quiz.slide).h);
+    if (blocked) {
+      deck.slide(deck.getIndices(blocked.slide).h);
+      blocked.slide.querySelector("legend, h3").focus();
+    }
+  }
+  document.querySelectorAll("[data-midquiz]").forEach(slide => {
+    const key = slide.dataset.midquiz || slide.id;
+    const questions = workshopMidquizSets[key];
+    if (!questions) throw new Error(`Unknown workshop midquiz: ${key}`);
+    quizzes.push({ slide, isCompleted: startWorkshopMidquiz(deck, slide, key, questions) });
+  });
+  deck.on("slidechanged", guardNavigation);
+  guardNavigation();
+}
+
+function startWorkshopMidquiz(deck, slide, key, questions) {
   const main = slide.querySelector(".midquiz-content");
   const language = document.documentElement.lang === "de" ? "de" : "en";
   const text = (de, en) => midquizText(de, en)[language];
-  const cookieName = "pico-day2-midquiz-v1";
+  const cookieName = key === "midquiz" ? "pico-day2-midquiz-v1" : `pico-${key}-v1`;
   const cookiePath = new URL("../../", location.href).pathname;
   const answers = new Map();
   let questionIndex = 0;
@@ -88,13 +179,6 @@ function startWorkshopMidquiz(deck) {
     }
   }
 
-  function guardNavigation() {
-    if (!completed && deck.getIndices().h > deck.getIndices(slide).h) {
-      deck.slide(deck.getIndices(slide).h);
-      main.querySelector("legend, h3").focus();
-    }
-  }
-
   function showResult(saved, showAnswers) {
     const heading = checkpointElement("h3", "", text("Alle Fragen beantwortet", "All questions answered"));
     heading.tabIndex = -1;
@@ -104,17 +188,19 @@ function startWorkshopMidquiz(deck) {
     const result = checkpointElement("div", "midquiz-result");
     if (showAnswers) {
       let correct = 0;
-      workshopMidquizQuestions.forEach((question, index) => {
+      questions.forEach((question, index) => {
         const right = answers.get(index) === question.correct;
         if (right) correct += 1;
         result.append(checkpointElement("p", "", `${index + 1}. ${right ? "✓" : "↻"} ${question.explanation[language]}`));
       });
       result.prepend(checkpointElement("p", "", text(
-        `${correct} von ${workshopMidquizQuestions.length} richtig. Besprecht das Feedback zu zweit.`,
-        `${correct} of ${workshopMidquizQuestions.length} correct. Discuss the feedback with your partner.`
+        `${correct} von ${questions.length} richtig. Besprecht das Feedback zu zweit.`,
+        `${correct} of ${questions.length} correct. Discuss the feedback with your partner.`
       )));
     }
-    const next = checkpointElement("button", "checkpoint-button", text("Weiter zu Zufall und Zeitmessung", "Continue to randomness and timing"));
+    const next = checkpointElement("button", "checkpoint-button", key === "midquiz"
+      ? text("Weiter zu Zufall und Zeitmessung", "Continue to randomness and timing")
+      : text("Weiter zur nächsten Folie", "Continue to the next slide"));
     next.type = "button";
     next.addEventListener("click", () => deck.slide(deck.getIndices(slide).h + 1));
     main.replaceChildren(heading, message, result, next);
@@ -123,11 +209,11 @@ function startWorkshopMidquiz(deck) {
   }
 
   function showQuestion(focus = false) {
-    const question = workshopMidquizQuestions[questionIndex];
+    const question = questions[questionIndex];
     const form = checkpointElement("form", "midquiz-form");
     const progress = checkpointElement("p", "tiny", text(
-      `Frage ${questionIndex + 1} von ${workshopMidquizQuestions.length} · Alle beantworten, dann abgeben`,
-      `Question ${questionIndex + 1} of ${workshopMidquizQuestions.length} · Answer all, then submit`
+      `Frage ${questionIndex + 1} von ${questions.length} · Alle beantworten, dann abgeben`,
+      `Question ${questionIndex + 1} of ${questions.length} · Answer all, then submit`
     ));
     const fieldset = checkpointElement("fieldset", "");
     const legend = checkpointElement("legend", "", question.prompt[language]);
@@ -158,7 +244,7 @@ function startWorkshopMidquiz(deck) {
       previous.addEventListener("click", () => { questionIndex -= 1; showQuestion(true); });
       actions.append(previous);
     }
-    const submit = checkpointElement("button", "checkpoint-button", questionIndex === workshopMidquizQuestions.length - 1
+    const submit = checkpointElement("button", "checkpoint-button", questionIndex === questions.length - 1
       ? text("Alle Antworten abgeben", "Submit all answers") : text("Nächste Frage", "Next question"));
     submit.type = "submit";
     actions.append(submit);
@@ -170,12 +256,12 @@ function startWorkshopMidquiz(deck) {
         choices.querySelector("input").focus();
         return;
       }
-      if (questionIndex < workshopMidquizQuestions.length - 1) {
+      if (questionIndex < questions.length - 1) {
         questionIndex += 1;
         showQuestion(true);
         return;
       }
-      if (answers.size !== workshopMidquizQuestions.length) {
+      if (answers.size !== questions.length) {
         throw new Error("Every mid-lesson quiz question must have an answer.");
       }
       completed = true;
@@ -190,7 +276,5 @@ function startWorkshopMidquiz(deck) {
 
   if (completed) showResult(true, false);
   else showQuestion();
-  deck.on("ready", guardNavigation);
-  deck.on("slidechanged", guardNavigation);
-  guardNavigation();
+  return () => completed;
 }

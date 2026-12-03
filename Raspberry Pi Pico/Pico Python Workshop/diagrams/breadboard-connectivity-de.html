@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verbindungen im Breadboard</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    body { margin: 0; padding: 24px; color: #172033; background: #eef2f7; }
+    figure, .connectivity { max-width: 2470px; margin: 0 auto; }
+    svg { display: block; width: 100%; height: auto; background: white; }
+    figcaption { margin-top: 14px; line-height: 1.5; }
+    .connectivity { margin-top: 18px; padding: 20px; box-sizing: border-box; background: white; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; text-align: left; vertical-align: top; border-top: 1px solid #cbd5e1; }
+    @media print {
+      body { padding: 0; background: white; }
+      .connectivity { padding: 0; }
+      svg { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <figure>
+    <svg viewBox="0 70 2470 580" role="img" aria-labelledby="diagram-title diagram-description">
+      <title id="diagram-title">Verbindungen im Breadboard: Fünfergruppen und getrennte Stromschienen</title>
+      <desc id="diagram-description">Leeres Breadboard im Querformat, Reihen a bis j von unten nach oben. Bei den Stromschienen liegt Blau über Rot. Die Umrandungen zeigen verborgene Metallverbindungen, keine Kabel. Markierung 1: f21 bis j21 sind verbunden; f22 bis j22 bilden eine getrennte Gruppe. Markierung 2: a21 bis e21 sind verbunden, aber nicht mit f21 bis j21 über dem Mittelkanal. Markierung 3: Die obere blaue Schienenreihe ist eine Gruppe, die gestrichelte rote Reihe darunter eine andere. Stromschienen sind von Fünfergruppen getrennt und hier ohne Versorgung. Echte Boards können Schienenunterbrechungen haben. Durchgang nur stromlos prüfen.</desc>
+      <defs>
+        <pattern id="terminal-holes" width="26" height="27" patternUnits="userSpaceOnUse">
+          <circle cx="13" cy="13.5" r="4.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+          <circle cx="13" cy="13.5" r="1.8" fill="#64748b"/>
+        </pattern>
+        <linearGradient id="breadboard" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffef9"/>
+          <stop offset="0.5" stop-color="#f8f5ec"/>
+          <stop offset="1" stop-color="#fffef9"/>
+        </linearGradient>
+        <style>
+          text { font-family: Inter, Arial, sans-serif; fill: #172033; }
+          .row { font-size: 24px; font-weight: 700; }
+          .column { font-size: 18px; font-weight: 600; fill: #475569; }
+          .heading { font-size: 32px; font-weight: 700; }
+          .note { font-size: 28px; }
+          .legend { font-size: 26px; }
+          .number { font-size: 24px; font-weight: 700; fill: white; text-anchor: middle; dominant-baseline: central; }
+          .board-number { font-size: 20px; }
+        </style>
+      </defs>
+      <rect x="0" y="70" width="2470" height="580" fill="white"/>
+      <g aria-label="Leeres Breadboard im Querformat, ohne Pico oder Bauteile">
+        <rect id="breadboard" x="38" y="96" width="1774" height="500" rx="14"
+          data-hole-origin-x="13" data-hole-origin-y="13.5"
+          data-hole-columns="65" data-hole-pitch-x="26" data-hole-pitch-y="27"
+          fill="url(#breadboard)" stroke="#94a3b8" stroke-width="2"/>
+        <rect id="top-power-rail-holes" data-breadboard-hole-field="true"
+          x="78" y="108" width="1690" height="54" fill="url(#terminal-holes)"/>
+        <line id="top-rail-upper-stripe" x1="82" y1="108" x2="1768" y2="108" stroke="#3b82f6" stroke-width="3"/>
+        <line id="top-rail-lower-stripe" x1="82" y1="162" x2="1768" y2="162" stroke="#ef4444" stroke-width="3"/>
+        <text class="row" x="51" y="129" style="fill:#2563eb">−</text>
+        <text class="row" x="51" y="157" style="fill:#dc2626">+</text>
+        <rect id="top-terminal-holes" data-breadboard-hole-field="true"
+          x="78" y="189" width="1690" height="135" fill="url(#terminal-holes)"/>
+        <rect x="65" y="327" width="1720" height="30" rx="4" fill="#e7e5df" stroke="#cbd5e1"/>
+        <line x1="78" y1="342" x2="1768" y2="342" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8"/>
+        <text x="815" y="350" style="font-size:22px;font-weight:700">MITTELKANAL</text>
+        <rect id="bottom-terminal-holes" data-breadboard-hole-field="true"
+          x="78" y="357" width="1690" height="129" fill="url(#terminal-holes)"/>
+        <g aria-label="Reihenbuchstaben a bis j von unten nach oben">
+          <text class="row" x="51" y="211">j</text>
+          <text class="row" x="51" y="238">i</text>
+          <text class="row" x="51" y="265">h</text>
+          <text class="row" x="51" y="292">g</text>
+          <text class="row" x="51" y="319">f</text>
+          <text class="row" x="51" y="373">e</text>
+          <text class="row" x="51" y="400">d</text>
+          <text class="row" x="51" y="427">c</text>
+          <text class="row" x="51" y="454">b</text>
+          <text class="row" x="51" y="481">a</text>
+        </g>
+        <rect id="bottom-power-rail-holes" data-breadboard-hole-field="true"
+          x="78" y="513" width="1690" height="54" fill="url(#terminal-holes)"/>
+        <line id="bottom-rail-upper-stripe" x1="82" y1="513" x2="1768" y2="513" stroke="#3b82f6" stroke-width="3"/>
+        <line id="bottom-rail-lower-stripe" x1="82" y1="567" x2="1768" y2="567" stroke="#ef4444" stroke-width="3"/>
+        <text class="row" x="51" y="535" style="fill:#2563eb">−</text>
+        <text class="row" x="51" y="562" style="fill:#dc2626">+</text>
+        <g class="column" text-anchor="middle" aria-label="Ausgewählte Spaltennummern: 1, 21, 22, 65">
+          <text x="91" y="589">1</text>
+          <text x="611" y="589">21</text>
+          <text x="637" y="589">22</text>
+          <text x="1755" y="589">65</text>
+        </g>
+      </g>
+      <g id="circuit-connections" aria-label="Keine Schaltungskontakte: leeres Breadboard zur Erklärung"></g>
+      <!-- Transparent annotations reveal existing hidden metal, not added contacts. -->
+      <g id="connectivity-markings" aria-label="Nummerierte Markierungen interner Verbindungen, keine Kabel">
+        <rect x="601" y="192" width="20" height="129" rx="9" fill="#0f766e" fill-opacity="0.12" stroke="#0f766e" stroke-width="3"/>
+        <rect x="627" y="192" width="20" height="129" rx="9" fill="#7c3aed" fill-opacity="0.10" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 4"/>
+        <circle cx="611" cy="176" r="12" fill="#0f766e"/>
+        <text class="number board-number" x="611" y="176">1</text>
+        <rect x="601" y="354" width="20" height="129" rx="9" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="3"/>
+        <circle cx="611" cy="499" r="12" fill="#b45309"/>
+        <text class="number board-number" x="611" y="499">2</text>
+        <rect x="82" y="113.5" width="1682" height="16" rx="7" fill="#1d4ed8" fill-opacity="0.12" stroke="#1d4ed8" stroke-width="3"/>
+        <rect x="82" y="140.5" width="1682" height="16" rx="7" fill="#b91c1c" fill-opacity="0.08" stroke="#b91c1c" stroke-width="3" stroke-dasharray="8 5"/>
+        <circle cx="1790" cy="121.5" r="14" fill="#1d4ed8"/>
+        <text class="number board-number" x="1790" y="121.5">3</text>
+      </g>
+      <g aria-label="Nummerierte Erklärungen neben dem Board">
+        <circle cx="1860" cy="123" r="20" fill="#1d4ed8"/>
+        <text class="number" x="1860" y="123">3</text>
+        <text class="heading" x="1894" y="132">Eine Schienenreihe ist verbunden</text>
+        <text class="note" x="1894" y="172">Gestrichelt: getrennte Gruppe.</text>
+        <text class="note" x="1894" y="208">Schienen brauchen eine Versorgung.</text>
+        <circle cx="1860" cy="269" r="20" fill="#0f766e"/>
+        <text class="number" x="1860" y="269">1</text>
+        <text class="heading" x="1894" y="278">Fünf Löcher senkrecht verbunden</text>
+        <text class="note" x="1894" y="318">f–j einer Spalte bilden eine Gruppe.</text>
+        <text class="note" x="1894" y="354">Nächste Spalte: getrennte Gruppe.</text>
+        <circle cx="1860" cy="415" r="20" fill="#b45309"/>
+        <text class="number" x="1860" y="415">2</text>
+        <text class="heading" x="1894" y="424">Keine Verbindung über den Kanal</text>
+        <text class="note" x="1894" y="464">a–e sind miteinander verbunden,</text>
+        <text class="note" x="1894" y="500">aber nicht mit f–j darüber.</text>
+      </g>
+      <g aria-label="Legende und Hinweis zum stromlosen Prüfen">
+        <rect x="1850" y="540" width="36" height="20" rx="5" fill="#0f766e" fill-opacity="0.12" stroke="#0f766e" stroke-width="3"/>
+        <text class="legend" x="1894" y="559">Umrandung = Metall innen, kein Kabel</text>
+        <text class="legend" x="1850" y="598">Durchgang nur stromlos prüfen.</text>
+        <text class="legend" x="38" y="634">Hier: durchgehende Schienen. Euer Breadboard kann Unterbrechungen haben: stromlos prüfen.</text>
+      </g>
+    </svg>
+    <figcaption>
+      Eigene Kursgrafik auf Basis der gemeinsamen Breadboard-Vorlage. Sie erklärt interne Verbindungen und ist kein Schalt- oder Platzierungsplan: Es gibt keinen Pico, keine Kabel und keine eingesteckten Kontakte. Die Umrandungen zeigen Metall im Inneren; nicht markierte Löcher folgen demselben Fünfergruppen-Muster. Die Schienenstreifen kennzeichnen Reihen, liefern aber keine Spannung. Hier sind die Schienen durchgehend; echte Boards können Unterbrechungen haben. USB und alle anderen Versorgungen vor der Durchgangsmessung trennen. Deutsche Fassung für Tag 1; eine englische Fassung ist ebenfalls verfügbar.
+    </figcaption>
+  </figure>
+  <section class="connectivity" aria-labelledby="connectivity-title">
+    <h1 id="connectivity-title">Genaue Anschlusstabelle — Verbindungen im Breadboard, keine GPIO-Verkabelung</h1>
+    <table>
+      <caption>Interne Verbindungen der nummerierten Markierungen</caption>
+      <thead><tr><th scope="col">Markierung</th><th scope="col">Intern verbunden</th><th scope="col">Von dieser Gruppe getrennt</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 — durchgezogene türkisfarbene Gruppe</th><td>f21, g21, h21, i21, j21</td><td>Alle Löcher in Spalte 22; a21 bis e21; jede Stromschiene.</td></tr>
+        <tr><th scope="row">1 — benachbarte gestrichelte violette Gruppe</th><td>f22, g22, h22, i22, j22</td><td>Die türkisfarbene Gruppe f21 bis j21, alle anderen Spalten, das gegenüberliegende Lochfeld und jede Stromschiene.</td></tr>
+        <tr><th scope="row">2 — durchgezogene orangefarbene Gruppe</th><td>a21, b21, c21, d21, e21</td><td>f21 bis j21 auf der anderen Kanalseite; benachbarte Spalten; jede Stromschiene.</td></tr>
+        <tr><th scope="row">3 — durchgezogene blaue Schienenmarkierung</th><td>Alle 65 Löcher der obersten Schienenreihe dieser Vorlage.</td><td>Die gestrichelte rote Schienenreihe darunter, beide unteren Schienenreihen und jede Fünfergruppe.</td></tr>
+        <tr><th scope="row">3 — gestrichelte rote Schienenmarkierung</th><td>Alle 65 Löcher der zweiten oberen Schienenreihe dieser Vorlage.</td><td>Die blaue Schienenreihe darüber, beide unteren Schienenreihen und jede Fünfergruppe.</td></tr>
+        <tr><th scope="row">Nicht markierte Gruppen</th><td>Jede weitere Spalte hat eine a–e-Gruppe und eine getrennte f–j-Gruppe. Jede untere Schienenreihe ist hier eine eigene durchgehende Gruppe.</td><td>Verschiedene Spalten, gegenüberliegende Lochfelder und verschiedene Schienenreihen sind intern nicht verbunden.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Stromlos prüfen:</strong> Alle Versorgungen trennen. Zwei Löcher einer markierten Gruppe vergleichen, dann ein Loch der Nachbargruppe und eines auf der anderen Kanalseite. Auch jede Stromschiene prüfen: Manche Breadboards haben Unterbrechungen, die diese Vorlage nicht zeigt. Durchgang nie unter Spannung messen.</p>
+  </section>
+</body>
+</html>

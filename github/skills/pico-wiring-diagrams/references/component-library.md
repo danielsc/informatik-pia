@@ -25,7 +25,8 @@ gallery because every diagram must remain self-contained.
 | `component-resistor-2k` | Echo divider | red-black-red-gold |
 | `component-resistor-10k` | active-high button pull-down | brown-black-orange-gold |
 | `component-potentiometer` | ADC and threshold activities | PENGLIN 3386P, 10 kΩ; staggered pins 3/2/1; pin 2 is the wiper |
-| `component-rgb8-module` | Pixel Pet and parking assistant | square black PCB, four mounting holes, eight radial pixels, and separate labelled S/V/G IN and OUT headers |
+| `component-rgb8-module` | historical Freenove kit reference | square black PCB, four mounting holes, eight radial pixels, and separate labelled S/V/G IN and OUT headers |
+| `component-neops8` | current Pixel Pet and parking assistant | `442 × 90 px`; eight linear pixels, two mounting holes, four pads on each short edge; input GND/DIN/4–7VDC/GND, one GND unused |
 | `component-passive-buzzer` | proximity sound | polarity marks and two leads |
 | `component-s8050` | buzzer driver | flat face, S8050 marking, and E/B/C labels |
 | `component-hcsr04` | distance measurement | two transducers and VCC/Trig/Echo/GND labels |
@@ -78,7 +79,19 @@ The classroom orientation connects pin 3 to 3.3 V and pin 1 to GND.
 - For the 8-RGB module, preserve the square PCB, radial eight-pixel layout,
   four mounting holes, and distinct IN/OUT headers. Do not render it as a
   linear LED strip.
+- The separately named NEOPS8 is a different product, not a reskin of that
+  Freenove module. Its four input pads belong to the short right edge.
+  The LED view overlays rear labels explicitly: GND, DIN, 4–7VDC, GND from
+  top to bottom as in the retailer's rear photo. Connect the lower GND,
+  leave the upper GND free, and never use DOUT as the input.
+  Its shape is simplified course artwork, not a soldering template.
+  Supply 5 V from VBUS, keep the knob on 3.3 V, and follow the teacher's
+  outstanding physical-validation gate for direct GP16 data.
 
 The RGB module's physical organization is based on the
 [official Freenove NeoPixel documentation](https://docs.freenove.com/projects/fnk0063/en/latest/fnk0063/codes/Python/6_NeoPixel.html);
 the SVG artwork is original and does not copy Freenove branding or pixels.
+
+NEOPS8 terminal labels and short-edge placement are checked against the
+[BerryBase product photos](https://www.berrybase.de/neopixel-stick-mit-8-ws2812-5050-rgb-leds).
+No product-photo pixels are embedded in course artwork.

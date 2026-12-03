@@ -228,9 +228,9 @@ Vor jeder Korrektur erneut stoppen und USB trennen.
 
 ### So verbindet das Breadboard die Kontakte
 
-Seht euch das [markierte Vorlagen-Breadboard mit Verbindungstabelle](../../diagrams/breadboard-connectivity.html) an:
+Seht euch das [markierte Vorlagen-Breadboard mit Verbindungstabelle](../../diagrams/breadboard-connectivity-de.html) an:
 
-![Breadboard aus der Vorlage mit markierten Fünferstreifen, getrennten Seiten der Mittelrinne und verbundener Schienenreihe](../../diagrams/breadboard-connectivity.png)
+![Breadboard aus der Vorlage mit markierten Fünferstreifen, getrennten Seiten der Mittelrinne und verbundener Schienenreihe](../../diagrams/breadboard-connectivity-de.png)
 
 **1:** Die fünf Löcher f–j einer Spalte sind verbunden; die Nachbarspalte ist getrennt.
 **2:** a–e bilden eine eigene Gruppe, ohne Verbindung über die Mittelrinne.
@@ -256,10 +256,10 @@ Untersucht das Breadboard bei getrennter USB-Verbindung:
 Trennt zuerst die USB-Verbindung.
 
 Öffnet das
-[skalierbare, barrierearme Diagramm für die gewöhnliche LED](../../diagrams/ordinary-led.html)
+[skalierbare, barrierearme Diagramm für die gewöhnliche LED](../../diagrams/ordinary-led-de.html)
 und baut die Schaltung genau nach der Verbindungstabelle auf.
 
-![Gewöhnliche rote LED an GP15 mit einem 220-Ohm-Widerstand](../../diagrams/ordinary-led.png)
+![Gewöhnliche rote LED an GP15 mit einem 220-Ohm-Widerstand](../../diagrams/ordinary-led-de.png)
 
 Stellt die USB-Verbindung erst wieder her, nachdem beide aus dem Team Folgendes
 geprüft haben:

@@ -25,12 +25,12 @@ Lasst USB getrennt, bis eine Lehrkraft den HC-SR04-Spannungsteiler, die
 geprüft hat.
 
 Baut nach dem
-[skalierbaren, barrierefreien Gesamtschaltbild des Parkassistenten](../../diagrams/parking-assistant.html).
+[skalierbaren, barrierefreien Gesamtschaltbild des Parkassistenten](../../diagrams/parking-assistant-de.html).
 Es enthält den geschützten HC-SR04, den über einen Transistor angesteuerten
-passiven Buzzer und den `IN`-Anschluss des 8-RGB-Moduls mit eigener
-3,3-V-Versorgung.
+passiven Buzzer und den `DIN`-Anschluss des NEOPS8 mit eigener
+VBUS-/5-V-Versorgung.
 
-![Vollständige Breadboard-Verkabelung des Parkassistenten](../../diagrams/parking-assistant.png)
+![Vollständige Breadboard-Verkabelung des Parkassistenten](../../diagrams/parking-assistant-de.png)
 
 Dieses eigens für den Kurs erstellte Diagramm orientiert sich an den offiziellen
 Freenove-Lektionen zu Ultraschallmessung, Buzzer und NeoPixel.
@@ -39,7 +39,7 @@ Freenove-Lektionen zu Ultraschallmessung, Buzzer und NeoPixel.
 |---|---|---|
 | HC-SR04 | Trig GP19; Echo über Spannungsteiler an GP18 | 5 V und GND |
 | Treiber für passiven Buzzer | GP14 über 1 kΩ zur NPN-Basis | 5 V und GND |
-| `IN` des 8-RGB-Moduls | GP16 | 3.3 V und GND |
+| `DIN` des NEOPS8 | GP16 | VBUS / 5 V und GND |
 
 Verdrahtet nicht alles auf einmal und startet dann sofort die abschließende
 Endlosschleife. Baut und testet jeweils eine Schicht:
@@ -50,8 +50,8 @@ Endlosschleife. Baut und testet jeweils eine Schicht:
    Abstandstest von Tag 4 erneut aus.
 2. Führt den Buzzer-Test von Tag 4 und danach den Abstandstest erneut aus.
    Der Buzzer ist schon aufgebaut; ihr prüft bestehende Teile, statt neu zu bauen.
-3. Stoppt das Programm, trennt USB und prüft die beibehaltenen `IN`-Verbindungen
-   des RGB-Moduls mit 3.3 V und drei Male–Female-Kabeln. Sensor und RGB-Modul
+3. Stoppt das Programm, trennt USB und prüft die beibehaltenen `DIN`-, Versorgungs- und GND-Verbindungen
+   des NEOPS8 mit VBUS / 5 V und drei Male–Female-Kabeln. Sensor und RGB-Modul
    bleiben außerhalb des Breadboards. Führt den RGB-Farbtest von Tag 3 aus.
 4. Stoppt das Programm und vergleicht den gesamten Aufbau mit der
    Verbindungstabelle im abschließenden HTML-Diagramm. Lasst 5 V, 3.3 V, den

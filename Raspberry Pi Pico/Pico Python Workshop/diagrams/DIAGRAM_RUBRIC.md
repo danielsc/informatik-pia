@@ -1,6 +1,50 @@
 # Wiring Diagram Quality Rubric
 
-## Current audit: breadboard-mounted PENGLIN 3386P
+## Current audit: bilingual NEOPS8 and raised 3386P
+
+All 13 course circuits have an English HTML/PNG pair at the existing URLs and
+a German `-de.html`/`-de.png` pair. Geometry and circuit routes are identical;
+titles, accessible descriptions, labels, warnings and exact connection tables
+are localized. The PCB's printed technical labels remain literal.
+
+The new, separate `component-neops8` is a `442 × 90 px` linear eight-pixel
+symbol at `(546,-190)`, not the historical square Freenove artwork. Its four
+input contacts are on the short right edge, top to bottom
+**GND / DIN / 4–7VDC / GND**, confirmed from BerryBase's rear product photo.
+The LED view explicitly overlays rear labels. The lower GND connects to the
+upper GND rail at `(1001,121.5)`; the upper GND is unused. DIN connects
+directly to the GP16 strip at `(585,202.5)`. The supply cable reaches the
+separate bottom 5 V rail at `(1105,553.5)`, fed from VBUS pin 40.
+The supply cable uses a thinner stroke in the narrow corridor beside the
+sensor supply, leaving visible separation from both neighbouring conductors.
+There are no conductor intersections, bridges or shared contact holes.
+
+The eight circuits containing a 3386P move its body two rows upward:
+origin `(1001,148.5)`, pin 3 `(1027,229.5)` / i37, pin 2
+`(1053,256.5)` / h38, pin 1 `(1079,229.5)` / i39.
+All three existing jumper routes and holes stay unchanged. These changes
+apply from Day 2 onwards so incremental builds never require a later move.
+The RGB-stage VBUS feed and all earlier parts remain in subsequent stages.
+
+**Physical approval is outstanding.** The selected 5 V supply with direct
+3.3 V GP16 data is the user's explicit test assumption, not a verified
+guarantee for every WS2812 variant. See the teacher guide before classroom
+use. No series resistor or level shifter is drawn or claimed to be present.
+The knob stays on 3.3 V. Schematic checks do not replace the hardware gate.
+
+All 26 HTML diagrams pass the structural, breadboard-endpoint,
+routing-overlap and rail-stripe checkers (104 checks); the component gallery
+passes its own checker. All 27 PNGs were rendered with Chromium and inspected.
+Paired SVG geometry is identical, and a breadboard-strip connectivity check
+confirms the separate supply rails, three knob connections, direct GP16 data,
+protected Echo node and transistor-driver nets.
+
+The score table below applies to this revision: critical schematic categories
+are **4/4**; physical component fidelity and full-build text density remain
+**3/4** for the stated limitations. Reliability of the selected direct-data
+hardware arrangement is not a rubric result or a completed physical test.
+
+## Previous audit: breadboard-mounted PENGLIN 3386P
 
 The eight diagrams containing a potentiometer now use the original canonical
 3386P 10 kΩ symbol (`104 × 108 px`) at `(1001,202.5)`. Every later stage retains
@@ -40,7 +84,7 @@ the previous audit's pixel-difference comparison between separate captures.
 | 3 | Pico pin accuracy | Official 40-pad order, GPIO names and physical pins agree with code | **4** |
 | 4 | Breadboard buildability | Distinct visible hole contacts, traceable paths and plausible component orientation | 3 |
 | 5 | Component accuracy | Canonical dimensions, resistor bands/values, polarity and terminal names | **4** |
-| 6 | Interaction/orientation clarity | Button pairs/states, ADC wiper, RGB IN header, sensor pins and transistor E/B/C are explicit | **4** |
+| 6 | Interaction/orientation clarity | Button pairs/states, ADC pin 2, NEOPS8 DIN versus DOUT and spare GND, sensor pins and transistor E/B/C are explicit | **4** |
 | 7 | Readability | Legible labels without collisions or ambiguous crossings; colour has text support | 3 |
 | 8 | Safety | USB disconnection, 3.3 V-only GPIO, protected LED/Echo/buzzer, separate supplies and common ground | **4** |
 | 9 | Accessibility/portability | Inline SVG, title/description/ARIA, print CSS, caption and exact HTML table | 3 |
@@ -89,8 +133,8 @@ Coordinates below are native SVG coordinates, independent of preview height.
 |---|---|
 | Day 1 LED | LED `(872,250)`; 220 Ω resistor `(819,433.5)`; resistor contacts `819/923` on lower row `y=445.5`; cathode strip `x=975`; GP15 pin 20 |
 | Day 2 button | Button `(661,277)`; left A pair `x=689` on 3.3 V; right B pair `x=767` on GP13 pin 17; 10 kΩ resistor `(663,217.5)` with GND left / signal right |
-| Day 2 knob | 3386P `(1001,202.5)` on the board; pin 3 `(1027,283.5)` / column 37 g; pin 2 `(1053,310.5)` / column 38 f; pin 1 `(1079,283.5)` / column 39 g; separate holes connect to 3.3 V, GP26 strip `(325,229.5)` and GND |
-| Day 3 RGB | Off-board module `(779,-190)`; IN S cable to upper strip `x=871`, then GP16 pin 21; IN V/G cables directly to top 3.3 V/GND rails |
+| Day 2 knob | 3386P `(1001,148.5)`; pin 3 `(1027,229.5)` / i37; pin 2 `(1053,256.5)` / h38; pin 1 `(1079,229.5)` / i39; unchanged jumper holes connect to 3.3 V, GP26 strip `(325,229.5)` and GND |
+| Day 3 RGB | Off-board NEOPS8 `(546,-190)`; DIN directly to GP16 j20; lower GND to top GND rail; upper GND unused; 4–7VDC cable to bottom VBUS / 5 V rail |
 | Day 4 sensor | Off-board HC-SR04 `(1005,-150)`; VCC/Trig/Echo strips `1131/1157/1183`; 1 kΩ `(1183,217.5)` and 2 kΩ `(1287,244.5)`; GP18 junction `x=1287`; Trig GP19 pin 25 / Echo GP18 pin 24 |
 | Day 4 buzzer | Buzzer `(1446,251.5)`; S8050 `(1610,214.5)` with E/B/C strips `1651/1677/1703`; 1 kΩ base resistor `(1573,433.5)`; GP14 pin 19; positive strip `1495`, collector strip `1547` |
 | Day 5 final | Identical complete circuit to the Day 4 buzzer/proximity build; nothing removed or moved |
@@ -119,12 +163,14 @@ red/blue contact dots identify actual power/signal roles.
   and no software pull-up substitution.
 - GP26/ADC0 sees the potentiometer wiper; its outer leads land on the labelled
   rails, not on unrelated GPIO strips.
-- RGB uses **IN S/V/G**, GP16 and **3.3 V**, not the OUT header or 5 V.
+- NEOPS8 uses **DIN directly from GP16**, VBUS / **5 V** and one GND.
+  The spare GND is unused; DOUT is not the input. Direct-data reliability
+  remains subject to the explicitly documented physical test.
 - HC-SR04 uses VBUS **5 V**; raw Echo passes through **1 kΩ**, then the GP18
   junction with **2 kΩ to GND**. Trig is GP19. No direct 5 V Echo-to-GPIO wire.
 - GP14 reaches S8050 **B through 1 kΩ**; buzzer + uses 5 V, − uses C, E uses
   GND. Visible E/B/C and +/− labels are outside their connector dots.
-- Top red is 3.3 V, bottom red becomes 5 V only when the protected sensor is
+- Top red is 3.3 V, bottom red becomes 5 V when NEOPS8 is
   added. The VBUS perimeter feed is separate from 3V3. Both used ground rails
   have visible Pico feeds. Unused rails are identified as unpowered.
 - USB disconnection, one contact per hole, GPIO voltage limits, partner checks
@@ -160,7 +206,7 @@ The gallery also passes the component-library checker.
 
 The 3/4 scores reflect a long 65-column board, schematic extended component
 leads, and fine canonical silkscreen/component detail, not unresolved electrical
-or geometry errors. The potentiometer body overhangs the top edge and its
+or geometry errors. The potentiometer body covers unused upper holes and its
 leads are shown extended to separate visible rail/ADC contacts. Module cable
 lengths and the VBUS perimeter route are illustrative. The HTML table is the
 authoritative electrical specification; actual lead lengths, transistor pin

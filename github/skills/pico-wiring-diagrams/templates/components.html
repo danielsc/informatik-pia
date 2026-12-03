@@ -241,6 +241,42 @@
           <text x="62" y="205" class="pin-label" fill="#fff">IN</text>
         </symbol>
 
+        <symbol id="component-neops8" viewBox="0 0 442 90"
+          data-model="NEOPS8" data-pixel-count="8" data-shape="linear"
+          data-supply-label="4–7VDC" data-inputs="GND,DIN,4–7VDC,GND"
+          data-input-edge="right" data-view="LED-front-with-rear-labels">
+          <rect x="1" y="1" width="440" height="88" rx="5"
+            fill="#171717" stroke="#64748b" stroke-width="2"/>
+          <circle cx="115" cy="13" r="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+          <circle cx="323" cy="13" r="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+          <use href="#component-rgb-pixel" x="40" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="84" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="128" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="172" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="216" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="260" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="304" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="348" y="30" width="34" height="34"/>
+          <text x="215" y="82" text-anchor="middle" fill="#fff"
+            style="font:700 12px Inter,sans-serif">NEOPS8 · 8 RGB</text>
+          <g stroke="#d4af37" stroke-width="8">
+            <line x1="432" y1="10" x2="442" y2="10"/>
+            <line x1="432" y1="30" x2="442" y2="30"/>
+            <line x1="432" y1="54" x2="442" y2="54"/>
+            <line x1="432" y1="74" x2="442" y2="74"/>
+            <line x1="0" y1="10" x2="10" y2="10"/>
+            <line x1="0" y1="30" x2="10" y2="30"/>
+            <line x1="0" y1="54" x2="10" y2="54"/>
+            <line x1="0" y1="74" x2="10" y2="74"/>
+          </g>
+          <g style="font:700 9px Inter,sans-serif;fill:#fff" text-anchor="end">
+            <text x="427" y="13">GND</text>
+            <text x="427" y="33">DIN</text>
+            <text x="427" y="57">4–7VDC</text>
+            <text x="427" y="77">GND</text>
+          </g>
+        </symbol>
+
         <symbol id="component-passive-buzzer" viewBox="0 0 150 145">
           <line x1="49" y1="105" x2="49" y2="140" stroke="#94a3b8" stroke-width="5"/>
           <line x1="101" y1="105" x2="101" y2="140" stroke="#94a3b8" stroke-width="5"/>
@@ -556,6 +592,14 @@
         <text class="card-title" x="474" y="715">Freenove 8-RGB module</text>
         <use href="#component-rgb8-module" x="535" y="710" width="220" height="220" data-obscures-holes="545,1030,745,1230"/>
         <text class="card-note" x="474" y="940">Use the IN end: S signal, V 3.3 V, G ground.</text>
+      </g>
+
+      <g aria-label="NEOPS8 linear strip component card">
+        <rect class="card" x="1260" y="680" width="550" height="285" rx="14"/>
+        <text class="card-title" x="1280" y="715">NEOPS8 · eight-pixel strip</text>
+        <use href="#component-neops8" x="1310" y="770" width="442" height="90" data-obscures-holes="1311,1081,1751,1169"/>
+        <text class="card-note" x="1280" y="920">4–7VDC → VBUS 5 V · DIN → GP16 · GND → GND.</text>
+        <text class="card-note" x="1280" y="945">Short input edge: GND / DIN / 4–7VDC / GND; one GND unused.</text>
       </g>
 
       <g aria-label="Passive buzzer component card">

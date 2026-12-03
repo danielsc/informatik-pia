@@ -27,10 +27,10 @@ Ihr müsst den unter
 beschriebenen 1-kΩ/2-kΩ-Spannungsteiler für Echo einbauen. Die direkte
 Echo-Verbindung aus dem offiziellen Freenove-Schaltplan wird **nicht**
 verwendet. Baut nach dem Kursschaltplan unten. Öffnet die
-[skalierbare, barrierearme Version](../../diagrams/distance-sensor.html), um
+[skalierbare, barrierearme Version](../../diagrams/distance-sensor-de.html), um
 jeden Kontakt und die genaue Anschlusstabelle zu prüfen.
 
-![Sichere HC-SR04-Steckbrettschaltung mit geschütztem Echo-Eingang](../../diagrams/distance-sensor.png)
+![Sichere HC-SR04-Steckbrettschaltung mit geschütztem Echo-Eingang](../../diagrams/distance-sensor-de.png)
 
 Zum Vergleich und als Quellenangabe findet ihr hier den offiziellen
 [HC-SR04-Aufbau](https://docs.freenove.com/projects/fnk0063/en/latest/_images/Chapter22_06.png)
@@ -118,11 +118,11 @@ Trennt USB. Baut die Transistortreiberschaltung aus
 [Verdrahtung und Sicherheit](WIRING_AND_SAFETY.md#passiver-buzzer-mit-transistortreiber).
 
 Öffnet den
-[skalierbaren, barrierearmen Buzzer-Schaltplan](../../diagrams/passive-buzzer.html).
+[skalierbaren, barrierearmen Buzzer-Schaltplan](../../diagrams/passive-buzzer-de.html).
 Dort findet ihr die genaue Anschlusstabelle, die Transistorausrichtung und die
 Kontrollen vor dem Einschalten.
 
-![Steckbrettschaltung mit passivem Buzzer und S8050-Transistortreiber](../../diagrams/passive-buzzer.png)
+![Steckbrettschaltung mit passivem Buzzer und S8050-Transistortreiber](../../diagrams/passive-buzzer-de.png)
 
 Zum Vergleich und als Quellenangabe findet ihr hier die offizielle
 [Freenove-Buzzer-Schaltung](https://docs.freenove.com/projects/fnk0063/en/latest/_images/Chapter07_11.png)
@@ -172,12 +172,12 @@ aus. Heute liefern die Shell und die eingebaute LED sichtbare Informationen;
 morgen ersetzt das RGB-Modul sie.
 
 Baut beide Schaltungen gemeinsam nach dem
-[skalierbaren, barrierearmen Schaltplan des Näherungsalarms](../../diagrams/proximity-alarm.html).
+[skalierbaren, barrierearmen Schaltplan des Näherungsalarms](../../diagrams/proximity-alarm-de.html).
 Er verwendet GP19 für Trigger, den geschützten GP18 für Echo, GP14 zur
 Buzzer-Steuerung und die eingebaute LED des Pico. Eine externe LED ist nicht
 nötig.
 
-![Kombinierte Verdrahtung von HC-SR04 und passivem Buzzer als Näherungsalarm](../../diagrams/proximity-alarm.png)
+![Kombinierte Verdrahtung von HC-SR04 und passivem Buzzer als Näherungsalarm](../../diagrams/proximity-alarm-de.png)
 
 Baut schichtweise:
 
