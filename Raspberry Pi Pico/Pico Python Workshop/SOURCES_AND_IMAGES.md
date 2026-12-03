@@ -34,6 +34,21 @@ not copy the original TEALS slides, and their Pico labs replace the TEALS labs.
 
 ## Hardware source
 
+- BerryBase [NEOPS8: eight-WS2812 NeoPixel stick](https://www.berrybase.de/neopixel-stick-mit-8-ws2812-5050-rgb-leds).
+  Specifications list a 4–7 V supply and approximately 54 × 10.5 mm board.
+  The retailer's rear photograph confirms four pads on each short edge:
+  input GND/DIN/4–7VDC/GND, output GND/DOUT/4–7VDC/GND.
+  The course connects one input GND and leaves the other unused.
+  `component-neops8` and `slides/assets/neops8-component.svg` are original
+  simplified vector artwork, with the rear labels explicitly overlaid on
+  the LED view; no retailer image pixels are embedded. This strip is distinct
+  from the square Freenove module retained in the historical component gallery.
+  The selected course circuit supplies VBUS / 5 V and connects GP16 directly
+  to DIN, subject to the pending physical preparation check in the teacher guide.
+  This supply choice does not assert universal 3.3 V data compatibility.
+  English diagram URLs remain unchanged; `-de.html`/`-de.png` siblings provide
+  German labels, accessible descriptions and exact connection tables.
+
 - PENGLIN 3386P 10 kΩ trimmer: [user-supplied product listing](https://www.amazon.de/dp/B0D4L6PPV9),
   photographs and mechanical drawing. The listing was unavailable during
   implementation; specifications were supplied by the user: three staggered

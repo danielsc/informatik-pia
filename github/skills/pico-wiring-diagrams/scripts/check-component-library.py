@@ -18,6 +18,7 @@ REQUIRED_COMPONENTS = {
     "component-resistor-10k",
     "component-potentiometer",
     "component-rgb8-module",
+    "component-neops8",
     "component-passive-buzzer",
     "component-s8050",
     "component-hcsr04",
@@ -78,6 +79,7 @@ def main():
     unused = sorted(REQUIRED_COMPONENTS - document.uses)
     pico = document.symbol_attributes.get("component-pico", {})
     rgb = document.symbol_attributes.get("component-rgb8-module", {})
+    neops8 = document.symbol_attributes.get("component-neops8", {})
     resistor_ids = {
         "component-resistor-220",
         "component-resistor-1k",
@@ -135,6 +137,13 @@ def main():
             all_previews_are_unscaled = False
             break
     checks = {
+        "NEOPS8 distinct from Freenove module": (
+            neops8.get("viewbox") == "0 0 442 90"
+            and neops8.get("data-pixel-count") == "8"
+            and neops8.get("data-shape") == "linear"
+            and neops8.get("data-inputs") == "GND,DIN,4–7VDC,GND"
+            and neops8.get("data-input-edge") == "right"
+        ),
         "HTML5 doctype": source.lstrip().lower().startswith("<!doctype html>"),
         "one inline SVG": document.tags.count("svg") == 1,
         "responsive viewBox": "viewbox" in document.svg_attributes,

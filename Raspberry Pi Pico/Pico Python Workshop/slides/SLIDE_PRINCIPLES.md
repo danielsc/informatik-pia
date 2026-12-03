@@ -41,8 +41,8 @@ The same slide numbers apply to English and German:
 |---|---|---|---|
 | 1 | 3 | 27: after the guided external-LED build/check/test (slides 20–26) | 27: Secret Signal |
 | 2 | 3 | 21: add/test button, then potentiometer | 31: three-round reaction game |
-| 3 | 3 | 16: add/test the RGB module | 21: Pixel Pet |
-| 4 | 3 | 15: build/test protected sensor, then buzzer | 23: Proximity Alarm |
+| 3 | 3 | 18: add/test the NEOPS8 strip | 23: Pixel Pet |
+| 4 | 3 | 16: build/test protected sensor, then buzzer | 22: Proximity Alarm |
 | 5 | 3 | 14: inspect/retest the retained circuit | 21: Parking Assistant implementation |
 
 Keep this map current when changing slide order, along with semantic quiz
@@ -59,6 +59,15 @@ earlier slides remain available. No slides are detached or reassembled.
 This is a classroom reminder, not secure access control. The existing day-entry
 password and day-end exit ticket remain separate. If cookies are blocked, a
 visible warning explains that completion lasts only for the current page.
+
+Day 3 uses the same completion-only flow at slide 11 (functions, parameters,
+return and local scope) and slide 17 (loops, indexes and NeoPixel's colour
+buffer/write). Day 4 checks measurement, `None`, dictionaries and boundaries
+at slide 15. Each quiz has its own language-shared 30-day cookie; navigation
+stops at the earliest unfinished quiz. The Day 2 cookie remains compatible.
+Day 3 has 33 slides and Day 4 has 26, with matching order in both languages.
+The removed Echo-divider review slide's semantic ID now belongs to the
+retained sensor-build slide, where the protection is still stated visibly.
 
 ## 1. Write for students in the room
 

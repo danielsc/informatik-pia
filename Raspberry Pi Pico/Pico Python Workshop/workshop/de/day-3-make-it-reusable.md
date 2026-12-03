@@ -12,7 +12,7 @@ und begleiten die einzelnen Schritte.
 
 **Python:** Importe, Funktionen, Parameter, Rückgabewerte, Listen, Tupel,
 `for`, `range`, Indizes, verschachtelte Schleifen, lokale Variablen<br>
-**Hardware:** Freenove-8-RGB-LED-Modul, Potentiometer<br>
+**Hardware:** NEOPS8 mit acht RGB-LEDs, Potentiometer<br>
 ## 1. Lernt das RGB-Modul kennen
 
 Lasst LED, Taster und Potentiometer von Tag 2 auf dem Board mit 65 Spalten
@@ -23,16 +23,23 @@ Jede mischt Rot, Grün und Blau. Das Modul kann Farben, ein wanderndes Licht
 oder eine Animation anzeigen.
 
 Trennt die USB-Verbindung und folgt der
-[8-RGB-Anschlusstabelle](WIRING_AND_SAFETY.md#freenove-8-rgb-led-modul).
+[8-RGB-Anschlusstabelle](WIRING_AND_SAFETY.md#neops8-acht-rgb-leds-in-einer-reihe).
 
 Öffnet den
-[skalierbaren, barrierearmen Schaltplan für das 8-RGB-Modul](../../diagrams/rgb8-module.html)
-und verwendet den mit `IN` beschrifteten Anschluss des Moduls. Lasst es
+[skalierbaren, barrierearmen Schaltplan für das 8-RGB-Modul](../../diagrams/rgb8-module-de.html)
+und verwendet die Anschlüsse `DIN`, `4–7VDC` und `GND` des NEOPS8. Lasst ihn
 außerhalb des Breadboards und verwendet drei Male–Female-Jumperkabel:
 Buchsen auf die Stiftkontakte des Moduls, Stecker ins Breadboard. Prüft
 die Pin-Beschriftung statt nur die Kabelreihenfolge.
 
-![Quadratisches Freenove-8-RGB-Modul, dessen IN-Anschluss mit GP16 verbunden ist](../../diagrams/rgb8-module.png)
+![NEOPS8: DIN direkt an GP16, Versorgung an der getrennten 5-V-Schiene; Drehknopf weiterhin an 3,3 V](../../diagrams/rgb8-module-de.png)
+
+`4–7VDC` erhält 5 V von VBUS, `DIN` liegt direkt an GP16, `GND` an GND.
+Die kurze Eingangsseite hat vier Anschlüsse: GND – DIN – 4–7VDC – GND
+(Rückseite, Eingang rechts, von oben nach unten). Verbindet wie im Bild das
+untere GND; das zweite GND bleibt frei. Nicht die Seite mit `DOUT` verwenden.
+Lasst die obere 3,3-V-Schiene unverändert. Kontrolliert die Anschlüsse zu zweit
+bei getrennter USB-Verbindung; erst dann USB verbinden und den Farbtest starten.
 
 Die offizielle
 [Freenove-NeoPixel-Lektion](https://docs.freenove.com/projects/fnk0063/en/latest/fnk0063/codes/Python/6_NeoPixel.html)
@@ -79,6 +86,13 @@ nächsten Abschnitten verbessert ihr sie mit Funktionen und Schleifen.
 Ihr habt bereits eingebaute Funktionen und Hardwarefunktionen wie
 `print(...)`, `sleep_ms(...)` und `pixels.fill(...)` aufgerufen. Ein
 **Argument** ist ein Wert, der in den Klammern übergeben wird.
+
+Der kurze Aufruf-Test
+[`day3_00_function_calls_de.py`](../../code/day-3/day3_00_function_calls_de.py)
+läuft mit **MicroPython auf dem Pico** und importiert `sleep_ms` aus `time`.
+Die anderen hardwarefreien Funktions- und Schleifenübungen stehen in
+[`day3_00_functions_and_loops_de.py`](../../code/day-3/day3_00_functions_and_loops_de.py)
+und laufen auch mit lokalem Python 3.
 
 Eine selbst definierte Funktion beginnt mit `def`:
 
@@ -145,6 +159,9 @@ aus. Findet:
 Erklärt, warum eine zurückgegebene Farbe besser wiederverwendbar ist als eine
 ausgegebene Farbe.
 
+Ordnet jedem Funktionsnamen seine Aufgabe zu. Ergänzt am Ende jeder Codezeile
+einen erklärenden `#`-Kommentar, ohne die Programmlogik zu ändern.
+
 Die letzten beiden Schleifen in dieser Datei sind verschachtelt: Für jeden
 Wert der äußeren Schleife erledigt die innere Schleife ihre gesamte Arbeit.
 Verfolgt zuerst ein Beispiel mit zwei Elementen auf Papier.
@@ -169,22 +186,23 @@ eine benannte Aufgabe.
 
 ## Tagesprojekt: Pixel Pet
 
-Lasst das RGB-Modul an GP16 und das Potentiometer von Tag 2 an GP26 mit
-3.3 V und GND angeschlossen. LED und Taster bleiben ebenfalls liegen;
+Lasst den NEOPS8 an GP16 mit **5 V von VBUS** und GND verbunden.
+Das Potentiometer von Tag 2 bleibt an GP26 mit **3,3 V** und GND.
+LED und Taster bleiben ebenfalls liegen;
 dieses Programm nutzt sie nicht.
 
 Verwendet das vollständige
-[NeoPixel-und-Potentiometer-Diagramm mit Verbindungstabelle](../../diagrams/neopixel-and-potentiometer.html):
+[NeoPixel-und-Potentiometer-Diagramm mit Verbindungstabelle](../../diagrams/neopixel-and-potentiometer-de.html):
 
-![Acht RGB-Pixel über Jumperkabel angeschlossen und ein Potentiometer an GP26](../../diagrams/neopixel-and-potentiometer.png)
+![Acht RGB-Pixel über Jumperkabel angeschlossen und ein Potentiometer an GP26](../../diagrams/neopixel-and-potentiometer-de.png)
 
 Behaltet die drei RGB-Verbindungen und prüft die vorhandenen Potentiometer-Verbindungen:
 
 | Potentiometer-Pin | Verbindung |
 |---|---|
-| äußerer Pin `3V3` | dieselbe versorgte 3.3-V-Schiene wie RGB `IN V` |
-| mittlerer `WIPER` | GP26 / ADC0 |
-| äußerer Pin `GND` | dieselbe gemeinsame GND-Schiene wie RGB `IN G` |
+| Pin 3 | obere 3,3-V-Schiene, niemals die 5-V-Schiene des NEOPS8 |
+| Pin 2, veränderliche Spannung | GP26 / ADC0 |
+| Pin 1 | gemeinsame GND-Schiene |
 
 Stoppt den RGB-Test und trennt USB. Kontrolliert zu zweit die drei RGB- und
 die drei vorhandenen Potentiometer-Verbindungen, ohne sie neu aufzubauen.
@@ -210,8 +228,15 @@ Anforderungen:
 Der vorgegebene `try`/`finally`-Block schaltet beim Programmende alle Pixel
 aus. Es ist das Aufräummuster von Tag 1; lasst es stehen.
 
-Nutzt bekannte Schleifen: Zählt mit `range(6)` und setzt `blue = step * 3`
-für langsames Pulsieren (Blauhelligkeiten 0, 3, 6, 9, 12, 15).
+Bearbeitet zuerst die Messung: Gebt `raw_value` mit `print()` innerhalb von
+`read_energy_percent()` aus und dreht den Knopf. Gebt danach einen passenden
+Wert von 0–100 mit `return` zurück (Tipp: Anfang von Tag 2). Ergänzt dann
+`choose_state()` mit `if`, `elif`, `else` und den drei Zustandsnamen.
+
+Ersetzt in jeder Animationsfunktion `pass` durch euren Code. Nutzt bekannte
+Schleifen: Zählt mit `range(7)` und setzt `blue = step * 5`
+für sieben Stufen zunehmender Blauhelligkeit (0, 5, 10, 15, 20, 25, 30).
+Füllt alle Pixel mit der Farbe, sendet sie und pausiert; schaltet sie danach aus.
 Verwendet `range(PIXEL_COUNT)` für das wandernde
 grüne Pixel und durchlauft eine Liste von RGB-Tupeln für schnelle
 Farbwechsel. Weder `range()` mit drei Argumenten noch `%` sind nötig.

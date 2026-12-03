@@ -58,7 +58,7 @@ one hole.
 5. **Add signal wires and resistors.** Follow each coloured route from one dot
    to the next. Use the HTML connection table when a route is hard to see.
 6. **Check polarity and direction.** Look for LED `A/K`, transistor `E/B/C`,
-   sensor pin names, and the RGB module's `IN` header.
+   sensor pin names, and the NEOPS8's `DIN` input.
 7. **Partner-check while unplugged.** Read the connection table aloud while a
    partner points to each physical contact.
 8. **Connect USB and run the smallest test.** Stop and unplug again before
@@ -68,8 +68,8 @@ one hole.
 
 | Pico connection | Voltage or role | Safe use |
 |---|---|---|
-| `VBUS` | about 5 V from USB | HC-SR04 and buzzer supply only |
-| `3V3(OUT)` | regulated 3.3 V | potentiometer, RGB module, pressed button supply |
+| `VBUS` | about 5 V from USB | NEOPS8, HC-SR04 and buzzer supply |
+| `3V3(OUT)` | regulated 3.3 V | potentiometer, pressed button supply |
 | GPIO | 3.3 V signal | input or output named by the program |
 | `GND` | 0 V reference | shared return for every part of the circuit |
 
@@ -164,37 +164,45 @@ For the isolated teacher ADC test, use the
 | Part | Connection |
 |---|---|
 | PENGLIN 3386P 10 kΩ, pin 3 | 3.3 V |
-| pin 2, `WIPER` | GP26 / ADC0 |
+| pin 2, changing voltage | GP26 / ADC0 |
 | pin 1 | GND |
 | button signal | GP13 with 10 kΩ pull-down to GND |
 | button other terminal | 3.3 V |
 | LED | GP15 through 220 Ω to LED, then GND |
 
 Insert the 3386P directly into the breadboard. Its three staggered pins must
-occupy **three separate terminal strips**: pin 3 at column 37, row g; pin 2 at
-column 38, row f; pin 1 at column 39, row g. Each jumper uses a different hole
+occupy **three separate terminal strips**: pin 3 at column 37, row i; pin 2 at
+column 38, row h; pin 1 at column 39, row i. Each jumper uses a different hole
 in the same strip. The drawing shows extended/bent leads to keep every contact
 visible; check the actual fit without forcing the legs into place. Before use,
-the teacher identifies the wiper with power disconnected: the two end pins
+the teacher identifies pin 2 with power disconnected: the two end pins
 remain about 10 kΩ apart, while resistance between pin 2 and an end pin changes
 as the adjuster turns. Its travel is about 300°; do not turn it endlessly.
 
 Use only 3.3 V across the potentiometer. Turning the shaft moves the centre
-wiper between 0 V and 3.3 V.
+voltage at pin 2 between 0 V and 3.3 V.
 
-## Freenove 8-RGB LED module
+## NEOPS8: Eight RGB LEDs in a row
 
 Build from the
 [scalable 8-RGB module diagram](../../diagrams/rgb8-module.html) in
 [Day 3](day-3-make-it-reusable.md#1-meet-the-rgb-module).
 
-Connect the header marked **IN**, not OUT:
+The four terminals are on the **short input edge**. In BerryBase's rear-view
+photo, that input is on the right; top to bottom:
+**GND – DIN – 4–7VDC – GND**. The other end says `DOUT`, not `DIN`.
+The drawing shows the LEDs with rear labels overlaid.
+Always check the printed names on the actual strip.
 
 | Module pin | Pico |
 |---|---|
-| `IN S` | GP16 |
-| `IN V` | 3.3 V |
-| `IN G` | GND |
+| upper `GND` | unused; internally connected to the other GND |
+| `DIN` | GP16, directly |
+| `4–7VDC` | bottom 5 V rail → VBUS, physical pin 40 |
+| lower `GND` | shared GND rail |
+
+**Only the strip receives 5 V.** The knob and upper 3.3 V rail remain on
+`3V3(OUT)`. Never connect the two positive rails.
 
 The examples deliberately use low RGB values to reduce glare and current.
 Use three male-to-female cables to keep the module off the breadboard.
@@ -264,15 +272,15 @@ an instructor to check the alternative while unplugged. Never use two
 
 The [Day 4 proximity-alarm diagram](../../diagrams/proximity-alarm.html) combines
 the protected sensor and transistor-driven buzzer. The
-[Day 5 parking-assistant lesson](day-5-parking-assistant.md) adds the 8-RGB
-module on GP16 and keeps its 3.3 V supply separate from the 5 V sensor and
-buzzer supply.
+[Day 5 parking-assistant lesson](day-5-parking-assistant.md) retains the
+NEOPS8 on GP16 and the shared 5 V rail for strip, sensor and buzzer.
+The 3.3 V rail remains separate.
 
 | Component | Signal | Power |
 |---|---|---|
 | HC-SR04 | Trig GP19; divided Echo to GP18 | 5 V and GND |
 | passive buzzer driver | GP14 through 1 kΩ to base | 5 V and GND |
-| 8-RGB module `IN` | GP16 | 3.3 V and GND |
+| NEOPS8 `DIN` | GP16 | VBUS / 5 V and GND |
 
 There are no GPIO conflicts in this plan.
 

@@ -108,7 +108,9 @@ git diff --check
   Keep English comments and messages in the matching English files. Keep logic
   and technical strings identical, and synchronize visible output references,
   snippets and quiz answers. Both versions live together in `code/`, not in
-  lesson or slide language directories. Diagrams and technical assets remain shared.
+  lesson or slide language directories. Diagrams use the existing English
+  HTML/PNG paths and matching `-de.html`/`-de.png` German versions, with
+  identical geometry and electrical connections. Other technical artwork stays shared.
 - Keep student-facing material age-appropriate and free of curriculum-source
   provenance such as TEALS. Preserve required source and image attribution in
   `SOURCES_AND_IMAGES.md` and teacher-facing documentation.

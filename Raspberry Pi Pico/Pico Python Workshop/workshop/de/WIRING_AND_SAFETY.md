@@ -31,9 +31,9 @@ Die GPIO-Pins des Pico arbeiten mit **3.3-V-Logik und vertragen keine 5 V**.
 ## Nach einem Kursdiagramm bauen
 
 Erkennt zuerst die internen Verbindungen im
-[markierten Vorlagen-Diagramm](../../diagrams/breadboard-connectivity.html):
+[markierten Vorlagen-Diagramm](../../diagrams/breadboard-connectivity-de.html):
 
-![Breadboard-Verbindungen: Fünfergruppen, getrennte Seiten der Mittelrinne und unabhängige Schienenreihen](../../diagrams/breadboard-connectivity.png)
+![Breadboard-Verbindungen: Fünfergruppen, getrennte Seiten der Mittelrinne und unabhängige Schienenreihen](../../diagrams/breadboard-connectivity-de.png)
 
 Die nummerierten Markierungen zeigen verborgene Metallstreifen, keine Kabel.
 Jede a–e- oder f–j-Spalte ist eine eigene Fünfergruppe; über die Mittelrinne
@@ -62,7 +62,7 @@ physische Kontakte teilen sich niemals ein Loch.
    einem Punkt zum nächsten. Verwendet die HTML-Verbindungstabelle, wenn eine
    Route schwer zu erkennen ist.
 6. **Polarität und Richtung prüfen.** Achtet auf LED `A/K`, Transistor `E/B/C`,
-   die Pin-Namen des Sensors und den `IN`-Anschluss des RGB-Moduls.
+   die Pin-Namen des Sensors und `DIN`, `4–7VDC`, `GND` am NEOPS8.
 7. **Bei getrennter Stromversorgung gegenseitig prüfen.** Lest die
    Verbindungstabelle laut vor, während die andere Person auf jeden physischen
    Kontakt zeigt.
@@ -73,8 +73,8 @@ physische Kontakte teilen sich niemals ein Loch.
 
 | Pico-Anschluss | Spannung oder Funktion | Sichere Verwendung |
 |---|---|---|
-| `VBUS` | etwa 5 V von USB | nur Stromversorgung für HC-SR04 und Buzzer |
-| `3V3(OUT)` | geregelte 3.3 V | Potentiometer, RGB-Modul, Versorgung des gedrückten Tasters |
+| `VBUS` | etwa 5 V von USB | Stromversorgung für NEOPS8, HC-SR04 und Buzzer |
+| `3V3(OUT)` | geregelte 3.3 V | Potentiometer, Versorgung des gedrückten Tasters |
 | GPIO | 3.3-V-Signal | im Programm benannter Ein- oder Ausgang |
 | `GND` | 0-V-Bezug | gemeinsamer Rückleiter für alle Teile der Schaltung |
 
@@ -107,15 +107,15 @@ der im aktuellen Diagramm genannt wird.
 
 Für die eingebaute LED des Pico werden keine externen Bauteile oder
 Jumper-Kabel benötigt. Das
-[Diagramm der eingebauten LED](../../diagrams/onboard-led.html) markiert ihre
+[Diagramm der eingebauten LED](../../diagrams/onboard-led-de.html) markiert ihre
 Position:
 
-[![Pico mit markierter eingebauter LED](../../diagrams/onboard-led.png)](../../diagrams/onboard-led.html)
+[![Pico mit markierter eingebauter LED](../../diagrams/onboard-led-de.png)](../../diagrams/onboard-led-de.html)
 
 ## Normale LED
 
 Baut nach dem
-[skalierbaren Diagramm für eine normale LED](../../diagrams/ordinary-led.html)
+[skalierbaren Diagramm für eine normale LED](../../diagrams/ordinary-led-de.html)
 in [Tag 1](day-1-make-it-light.md#4-baut-eine-externe-led).
 
 | Von | Über | Nach |
@@ -129,12 +129,12 @@ LED-Bein zum Widerstand zeigt.
 ## Taster
 
 Baut nach dem
-[skalierbaren Taster-und-LED-Diagramm](../../diagrams/button-and-led.html) in
+[skalierbaren Taster-und-LED-Diagramm](../../diagrams/button-and-led-de.html) in
 [Tag 2](day-2-make-it-decide.md#1-ein-taster-stellt-eine-boolean-frage).
 Verwendet für den einzelnen Eingangstest der Lehrkraft das
-[Nur-Taster-Diagramm](../../diagrams/button-only.html):
+[Nur-Taster-Diagramm](../../diagrams/button-only-de.html):
 
-[![Nur-Taster-Schaltung an GP13](../../diagrams/button-only.png)](../../diagrams/button-only.html)
+[![Nur-Taster-Schaltung an GP13](../../diagrams/button-only-de.png)](../../diagrams/button-only-de.html)
 
 Ein vierbeiniger Kurzhubtaster besitzt nur zwei elektrische Anschlüsse. Die
 beiden Beine von Anschluss A sind immer verbunden; ebenso die beiden Beine von
@@ -156,67 +156,75 @@ Dies ist **active-high**: losgelassen ergibt `0`, gedrückt ergibt `1`.
 ## Schrittweise Schaltung mit Taster, Potentiometer und PWM-LED
 
 Baut nach dem
-[skalierbaren Potentiometer-und-LED-Diagramm](../../diagrams/potentiometer-and-led.html)
+[skalierbaren Potentiometer-und-LED-Diagramm](../../diagrams/potentiometer-and-led-de.html)
 in [Tag 2](day-2-make-it-decide.md#2-von-der-analogen-welt-zu-zahlen).
 Lasst die Tasterschaltung aus der vorherigen Aufgabe verbunden und ergänzt nur
 das Potentiometer. Das Potentiometer-Programm ignoriert GP13; das spätere
 Reaktionsspiel ignoriert GP26.
 
-[![Beibehaltener Taster mit ergänztem GP26-Potentiometer](../../diagrams/potentiometer-and-led.png)](../../diagrams/potentiometer-and-led.html)
+[![Beibehaltener Taster mit ergänztem GP26-Potentiometer](../../diagrams/potentiometer-and-led-de.png)](../../diagrams/potentiometer-and-led-de.html)
 
 Verwendet für den einzelnen ADC-Test der Lehrkraft das
-[Nur-Potentiometer-Diagramm](../../diagrams/potentiometer-only.html):
+[Nur-Potentiometer-Diagramm](../../diagrams/potentiometer-only-de.html):
 
-[![Nur-Potentiometer-Schaltung an GP26 ADC0](../../diagrams/potentiometer-only.png)](../../diagrams/potentiometer-only.html)
+[![Nur-Potentiometer-Schaltung an GP26 ADC0](../../diagrams/potentiometer-only-de.png)](../../diagrams/potentiometer-only-de.html)
 
 | Teil | Verbindung |
 |---|---|
 | PENGLIN 3386P 10 kΩ, Pin 3 | 3.3 V |
-| Pin 2, Schleifer `WIPER` | GP26 / ADC0 |
+| Pin 2, veränderliche Spannung | GP26 / ADC0 |
 | Pin 1 | GND |
 | Tastersignal | GP13 mit 10-kΩ-Pull-down zu GND |
 | anderer Tasteranschluss | 3.3 V |
 | LED | GP15 über 220 Ω zur LED, dann GND |
 
 Der 3386P wird direkt auf das Breadboard gesteckt. Seine drei versetzten Pins
-müssen in **drei getrennten Kontaktstreifen** sitzen: Pin 3 in Spalte 37, Reihe g;
-Pin 2 in Spalte 38, Reihe f; Pin 1 in Spalte 39, Reihe g. Jumper nutzen jeweils
+müssen in **drei getrennten Kontaktstreifen** sitzen: Pin 3 in Spalte 37, Reihe i;
+Pin 2 in Spalte 38, Reihe h; Pin 1 in Spalte 39, Reihe i. Jumper nutzen jeweils
 ein anderes Loch desselben Streifens. Die Zeichnung zeigt verlängerte/gebogene
 Beine, damit alle Kontakte sichtbar bleiben; prüft die tatsächliche Passform,
 ohne die Beine mit Gewalt einzusetzen. Die Lehrkraft identifiziert vorab
-stromlos den Schleifer: zwischen den beiden Endpins bleiben etwa 10 kΩ,
+stromlos Pin 2: zwischen den beiden Endpins bleiben etwa 10 kΩ,
 zwischen Pin 2 und einem Endpin ändert sich der Widerstand beim Drehen.
 Der Einstellbereich beträgt etwa 300°, nicht endlos drehen.
 
 Verwendet am Potentiometer ausschließlich 3.3 V. Beim Drehen bewegt sich der
-mittlere Schleifer zwischen 0 V und 3.3 V.
+Messwert an Pin 2 zwischen 0 V und 3.3 V.
 
-## Freenove 8-RGB-LED-Modul
+## NEOPS8: Acht RGB-LEDs in einer Reihe
 
 Baut nach dem
-[skalierbaren Diagramm des 8-RGB-Moduls](../../diagrams/rgb8-module.html) in
+[skalierbaren Diagramm des 8-RGB-Moduls](../../diagrams/rgb8-module-de.html) in
 [Tag 3](day-3-make-it-reusable.md#1-lernt-das-rgb-modul-kennen).
 
-Verbindet den mit **IN** gekennzeichneten Anschluss, nicht OUT:
+Die vier Anschlüsse sitzen an der **kurzen Eingangsseite**. Auf dem
+BerryBase-Rückseitenfoto liegt dieser Eingang rechts; von oben nach unten:
+**GND – DIN – 4–7VDC – GND**. Am anderen Ende steht `DOUT`, nicht `DIN`.
+Die Zeichnung zeigt die LEDs und blendet die Beschriftung der Rückseite ein.
+Prüft am echten Streifen immer die gedruckten Namen.
 
 | Modul-Pin | Pico |
 |---|---|
-| `IN S` | GP16 |
-| `IN V` | 3.3 V |
-| `IN G` | GND |
+| oberes `GND` | bleibt frei; intern mit dem anderen GND verbunden |
+| `DIN` | GP16, direkt |
+| `4–7VDC` | untere 5-V-Schiene → VBUS, physischer Pin 40 |
+| unteres `GND` | gemeinsame GND-Schiene |
+
+**Nur der Streifen erhält 5 V.** Der Drehknopf und die obere
+3,3-V-Schiene bleiben an `3V3(OUT)`. Verbindet die beiden Plus-Schienen nie.
 
 Die Beispiele verwenden bewusst niedrige RGB-Werte, um Blendung und
 Stromaufnahme zu verringern.
 Verwendet drei Male–Female-Kabel, damit das Modul außerhalb des Breadboards
 bleibt. Für Pixel Pet verwendet das vollständige
-[RGB-und-Potentiometer-Diagramm](../../diagrams/neopixel-and-potentiometer.html):
+[RGB-und-Potentiometer-Diagramm](../../diagrams/neopixel-and-potentiometer-de.html):
 
-[![RGB-Modul mit einem Potentiometer an GP26](../../diagrams/neopixel-and-potentiometer.png)](../../diagrams/neopixel-and-potentiometer.html)
+[![RGB-Modul mit einem Potentiometer an GP26](../../diagrams/neopixel-and-potentiometer-de.png)](../../diagrams/neopixel-and-potentiometer-de.html)
 
 ## Passiver Buzzer mit Transistortreiber
 
 Baut nach dem
-[skalierbaren Diagramm für den passiven Buzzer](../../diagrams/passive-buzzer.html)
+[skalierbaren Diagramm für den passiven Buzzer](../../diagrams/passive-buzzer-de.html)
 in [Tag 4](day-4-make-it-sense.md#3-testet-den-passiven-buzzer).
 
 | Von | Über | Nach |
@@ -231,7 +239,7 @@ Transistors die im Diagramm gezeigte flache Seite und die Reihenfolge `E/B/C`.
 ## HC-SR04-Abstandssensor: sicherere Echo-Verbindung
 
 Baut nach dem
-[skalierbaren sicheren HC-SR04-Diagramm](../../diagrams/distance-sensor.html) in
+[skalierbaren sicheren HC-SR04-Diagramm](../../diagrams/distance-sensor-de.html) in
 [Tag 4](day-4-make-it-sense.md#sicherheitskontrolle).
 
 Der HC-SR04 verwendet 5 V, daher kann Echo fast 5 V erreichen. Dieser Kurs
@@ -275,17 +283,17 @@ Verwendet hier keine Parallelschaltung und lasst den Teiler niemals weg.
 ## Kombinierte Schaltungen
 
 Das [Diagramm des Näherungsalarms von Tag
-4](../../diagrams/proximity-alarm.html) kombiniert den geschützten Sensor und
+4](../../diagrams/proximity-alarm-de.html) kombiniert den geschützten Sensor und
 den über einen Transistor angesteuerten Buzzer. Die
-[Parkassistenten-Lektion von Tag 5](day-5-parking-assistant.md) ergänzt das
-8-RGB-Modul an GP16 und hält seine 3.3-V-Versorgung von der
-5-V-Sensor- und Buzzer-Versorgung getrennt.
+[Parkassistenten-Lektion von Tag 5](day-5-parking-assistant.md) behält den
+NEOPS8 an GP16 und die gemeinsame 5-V-Schiene für Streifen, Sensor und
+Buzzer bei. Die 3,3-V-Schiene bleibt davon getrennt.
 
 | Bauteil | Signal | Stromversorgung |
 |---|---|---|
 | HC-SR04 | Trig GP19; geteiltes Echo an GP18 | 5 V und GND |
 | Treiber für passiven Buzzer | GP14 über 1 kΩ zur Basis | 5 V und GND |
-| `IN` des 8-RGB-Moduls | GP16 | 3.3 V und GND |
+| `DIN` des NEOPS8 | GP16 | VBUS / 5 V und GND |
 
 In diesem Plan gibt es keine GPIO-Konflikte.
 

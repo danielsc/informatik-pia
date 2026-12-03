@@ -26,7 +26,7 @@ function startWorkshopSlides() {
     margin: 0.04,
     plugins: [RevealNotes, RevealHighlight]
   }).then(() => {
-    if (document.querySelector("[data-midquiz]")) startWorkshopMidquiz(Reveal);
+    if (document.querySelector("[data-midquiz]")) startWorkshopMidquizzes(Reveal);
   });
 }
 

@@ -40,7 +40,10 @@ def main():
         "SVG description": "desc" in document.tags,
         "figure caption": "figcaption" in document.tags,
         "exact connection table": (
-            "table" in document.tags and "Exact connection list" in source
+            "table" in document.tags
+            and any(label in source for label in (
+                "Exact connection list", "Genaue Anschlusstabelle"
+            ))
         ),
         "print stylesheet": "@media print" in source,
         "responsive viewBox": "viewbox" in document.svg_attributes,

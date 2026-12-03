@@ -25,7 +25,7 @@ Keep USB disconnected until an instructor has checked the HC-SR04 divider,
 Build from the
 [scalable, accessible complete parking-assistant diagram](../../diagrams/parking-assistant.html).
 It includes the protected HC-SR04, transistor-driven passive buzzer, and the
-8-RGB module's `IN` header on its separate 3.3 V supply.
+NEOPS8's `DIN` with its separate VBUS / 5 V supply.
 
 ![Complete parking assistant breadboard wiring](../../diagrams/parking-assistant.png)
 
@@ -36,7 +36,7 @@ ultrasonic-ranging, buzzer, and NeoPixel lessons.
 |---|---|---|
 | HC-SR04 | Trig GP19; Echo via divider to GP18 | 5 V and GND |
 | passive buzzer driver | GP14 through 1 kΩ to NPN base | 5 V and GND |
-| 8-RGB module IN | GP16 | 3.3 V and GND |
+| NEOPS8 DIN | GP16 | VBUS / 5 V and GND |
 
 Do not wire everything and immediately run the final endless loop. Build and
 test one layer at a time:
@@ -47,8 +47,8 @@ test one layer at a time:
    Day 4's distance test.
 2. Rerun Day 4's buzzer test and then the distance test. The buzzer is already
    built; this checks that existing parts still work, not a new construction.
-3. Stop, disconnect, and check the retained RGB module's `IN` connections on
-   3.3 V with its three male-to-female leads. Keep sensor and RGB module off the breadboard.
+3. Stop, disconnect, and check the NEOPS8's retained `DIN`, supply and GND connections on
+   VBUS / 5 V with its three male-to-female leads. Keep sensor and strip off the breadboard.
    Run Day 3's RGB colour test.
 4. Stop and compare the whole build with the final HTML connection table. Get
    one final instructor check of 5 V, 3.3 V, the divider, and common ground.

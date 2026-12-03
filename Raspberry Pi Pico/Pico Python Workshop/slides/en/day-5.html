@@ -265,8 +265,8 @@ while True:
         <h2>Power each part from the correct source</h2>
         <p class="activity watch">Read and discuss with your partner · Trace the unpowered circuit</p>
         <div class="grid-3">
-          <div class="card"><h3>5 V / VBUS</h3><p>HC-SR04 VCC and passive buzzer power.</p></div>
-          <div class="card"><h3>3.3 V</h3><p>RGB module power and Pico GPIO logic.</p></div>
+          <div class="card"><h3>5 V / VBUS</h3><p>NEOPS8, HC-SR04 VCC and passive buzzer power.</p></div>
+          <div class="card"><h3>3.3 V</h3><p>Knob, button and Pico GPIO logic; never connect to 5 V.</p></div>
           <div class="card"><h3>GND</h3><p>Every subsystem shares the same reference.</p></div>
         </div>
         <div class="callout danger" style="margin-top: 0.7em;"><p>HC-SR04 Echo still passes through the 1 kΩ/2 kΩ divider before GP18.</p></div>
@@ -313,11 +313,11 @@ while True:
 
       <section>
         <p class="eyebrow">Layer 3 · Colour</p>
-        <h2>Check the retained RGB module on 3.3 V</h2>
-        <p class="activity build">Check while unplugged · Use the header marked IN</p>
+        <h2>Check the retained NEOPS8 on 5 V</h2>
+        <p class="activity build">Check while unplugged · Use input DIN</p>
         <ol>
-          <li>Stop and unplug. Keep the RGB module off-board; use male–female jumpers, <code>IN S</code> to GP16.</li>
-          <li>Check <code>IN V</code> to 3.3 V and <code>IN G</code> to common GND; add nothing.</li>
+          <li>Stop and unplug. Keep the RGB module off-board; use male–female jumpers, <code>DIN</code> directly to GP16.</li>
+          <li>Check <code>4–7VDC</code> to VBUS / 5 V and <code>GND</code> to common GND; add nothing.</li>
           <li>Partner + instructor check while unplugged; then reconnect and run <a href="../../code/day-3/day3_01_neopixel_colours.py" download="day3_01_neopixel_colours.py"><code>day3_01_neopixel_colours.py</code></a>.</li>
           <li>Rerun sensor and buzzer tests once more.</li>
         </ol>
@@ -332,7 +332,7 @@ while True:
         <h2>Read the table aloud</h2>
         <p class="activity build">Partner + instructor check · USB remains disconnected</p>
         <div class="grid-2">
-          <div class="card"><h3>Partner traces</h3><p>Every signal, voltage, ground, divider resistor, transistor lead, and RGB IN pin.</p></div>
+          <div class="card"><h3>Partner traces</h3><p>Every signal, voltage, ground, divider resistor, transistor lead, and the NEOPS8 DIN pin.</p></div>
           <div class="card"><h3>Instructor confirms</h3><p>No 5 V reaches GPIO, both grounds are common, and every protection part is present.</p></div>
         </div>
         <div class="callout danger" style="margin-top: 0.7em;"><p>Only after this check may the final program be connected to live hardware.</p></div>

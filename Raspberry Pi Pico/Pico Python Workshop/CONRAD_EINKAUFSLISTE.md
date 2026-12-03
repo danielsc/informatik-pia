@@ -184,14 +184,18 @@ Herstellers geprüft.
 
 ### 12. 8×WS2812-RGB-Modul
 
-Der Kurs verwendet ein lineares Modul mit acht einzeln adressierbaren WS2812
-und einem klar markierten Eingang `IN S/V/G`. Bei Conrad wurde kein
+Der Kurs verwendet den NEOPS8 mit acht einzeln adressierbaren WS2812 und vier
+Anschlüssen an der kurzen Eingangsseite: `GND`, `DIN`, `4–7VDC`, `GND`.
+Bei Conrad wurde kein
 entsprechendes 8er-Modul gefunden.
 
 - **Benötigte Menge:** 40
 - **Empfehlung:** Das bestehende
   [8er-NeoPixel-Modul bei BerryBase](https://www.berrybase.de/neopixel-stick-mit-8-ws2812-5050-rgb-leds)
-  oder das zum Freenove-Kit gehörende Modul verwenden.
+  verwenden. Der aktuelle Plan versorgt ihn mit VBUS / 5 V und verbindet
+  GP16 direkt mit DIN; die physische Freigabe steht noch aus. Das quadratische
+  Freenove-Kitmodul ist ein anderes Bauteil mit anderen Anschlussnamen;
+  dessen ursprüngliche 3,3-V-Schaltung nicht ungeprüft mit diesem Plan mischen.
 - **Keinen beliebigen LED-Streifen bestellen:** Eine andere Bauform oder
   Anschlussbelegung erfordert neue Schaltpläne und möglicherweise eine
   geänderte Stromversorgung.

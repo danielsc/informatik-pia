@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 110"><defs><symbol id="component-rgb-pixel" viewBox="0 0 34 34">
+          <rect x="2" y="2" width="30" height="30" rx="3"
+            fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="17" cy="17" r="11" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+          <circle cx="17" cy="17" r="5" fill="#93c5fd"/>
+          <path d="M10 12 Q15 7 21 10" fill="none"
+            stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </symbol><symbol id="component-neops8" viewBox="0 0 442 90"
+          data-model="NEOPS8" data-pixel-count="8" data-shape="linear"
+          data-supply-label="4–7VDC" data-inputs="GND,DIN,4–7VDC,GND"
+          data-input-edge="right" data-view="LED-front-with-rear-labels">
+          <rect x="1" y="1" width="440" height="88" rx="5"
+            fill="#171717" stroke="#64748b" stroke-width="2"/>
+          <circle cx="115" cy="13" r="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+          <circle cx="323" cy="13" r="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+          <use href="#component-rgb-pixel" x="40" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="84" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="128" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="172" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="216" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="260" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="304" y="30" width="34" height="34"/>
+          <use href="#component-rgb-pixel" x="348" y="30" width="34" height="34"/>
+          <text x="215" y="82" text-anchor="middle" fill="#fff"
+            style="font:700 12px Inter,sans-serif">NEOPS8 · 8 RGB</text>
+          <g stroke="#d4af37" stroke-width="8">
+            <line x1="432" y1="10" x2="442" y2="10"/>
+            <line x1="432" y1="30" x2="442" y2="30"/>
+            <line x1="432" y1="54" x2="442" y2="54"/>
+            <line x1="432" y1="74" x2="442" y2="74"/>
+            <line x1="0" y1="10" x2="10" y2="10"/>
+            <line x1="0" y1="30" x2="10" y2="30"/>
+            <line x1="0" y1="54" x2="10" y2="54"/>
+            <line x1="0" y1="74" x2="10" y2="74"/>
+          </g>
+          <g style="font:700 9px Inter,sans-serif;fill:#fff" text-anchor="end">
+            <text x="427" y="13">GND</text>
+            <text x="427" y="33">DIN</text>
+            <text x="427" y="57">4–7VDC</text>
+            <text x="427" y="77">GND</text>
+          </g>
+        </symbol></defs><use href="#component-neops8" x="10" y="10" width="442" height="90"/></svg>

@@ -98,11 +98,11 @@ even when printed; explain their meaning around the code.
 
 ## Shared technical material
 
-- `code/` holds both language versions. `diagrams/` and `slides/assets/`
-  remain shared across languages.
-- Diagram HTML and connection tables remain shared while they contain the
-  canonical electrical design. Language-specific teaching text explains the
-  diagram around the image.
+- `code/` holds both language versions. `slides/assets/` holds shared artwork.
+- `diagrams/name.html` and `.png` retain the English URLs; matching
+  `diagrams/name-de.html` and `name-de.png` contain German labels, descriptions,
+  safety text and connection tables. German materials link the `-de` pair.
+  Keep the canonical geometry, connections and electrical design identical.
 - `SOURCES_AND_IMAGES.md`, diagram rubrics, and repository-maintenance files
   remain shared unless a translated version provides clear classroom value.
 - Safety facts, voltages, resistor values, pin assignments, and test criteria

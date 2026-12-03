@@ -256,10 +256,10 @@ while True:
       <section class="diagram-slide">
         <div class="diagram-header">
           <div><p class="eyebrow">Ohne USB prüfen · endgültige Schaltung</p><h2>Vollständiger Parkassistent</h2></div>
-          <a class="diagram-link" href="../../diagrams/parking-assistant.html">Genaues Diagramm + Tabelle</a>
+          <a class="diagram-link" href="../../diagrams/parking-assistant-de.html">Genaues Diagramm + Tabelle</a>
         </div>
         <div class="diagram-frame">
-          <img src="../../diagrams/parking-assistant.png" alt="Vollständiger Parkassistent: beibehaltener geschützter HC-SR04 an GP18/GP19 und Transistor-Buzzer an GP14, ergänzt durch 8-RGB-Modul neben dem Board an GP16, mit 5 V, 3.3 V und gemeinsamer Masse.">
+          <img src="../../diagrams/parking-assistant-de.png" alt="Vollständiger Parkassistent: beibehaltener geschützter HC-SR04 an GP18/GP19 und Transistor-Buzzer an GP14, ergänzt durch 8-RGB-Modul neben dem Board an GP16, mit 5 V, 3.3 V und gemeinsamer Masse.">
         </div>
         <aside class="notes">
           Dieses Diagramm gehört zu day5_01_parking_assistant_1_starter_de.py. Identifizieren
@@ -275,8 +275,8 @@ while True:
         <h2>Jedes Teil aus der richtigen Quelle versorgen</h2>
         <p class="activity watch">Zu zweit lesen und besprechen · Schaltung ohne USB verfolgen</p>
         <div class="grid-3">
-          <div class="card"><h3>5 V / VBUS</h3><p>Stromversorgung für HC-SR04 VCC und passiven Buzzer.</p></div>
-          <div class="card"><h3>3.3 V</h3><p>Stromversorgung des RGB-Moduls und Pico-GPIO-Logik.</p></div>
+          <div class="card"><h3>5 V / VBUS</h3><p>Stromversorgung für NEOPS8, HC-SR04 VCC und passiven Buzzer.</p></div>
+          <div class="card"><h3>3.3 V</h3><p>Drehknopf, Taster und Pico-GPIO-Logik; nie mit 5 V verbinden.</p></div>
           <div class="card"><h3>GND</h3><p>Alle Teilsysteme verwenden denselben Bezug.</p></div>
         </div>
         <div class="callout danger" style="margin-top: 0.7em;"><p>HC-SR04 Echo führt weiterhin durch den 1-kΩ/2-kΩ-Spannungsteiler, bevor es GP18 erreicht.</p></div>
@@ -325,11 +325,11 @@ while True:
 
       <section>
         <p class="eyebrow">Schicht 3 · Farbe</p>
-        <h2>Das vorhandene RGB-Modul an 3.3 V prüfen</h2>
-        <p class="activity build">Ohne USB prüfen · Anschluss mit IN verwenden</p>
+        <h2>Den vorhandenen NEOPS8 an 5 V prüfen</h2>
+        <p class="activity build">Ohne USB prüfen · Eingang DIN verwenden</p>
         <ol>
-          <li>Stoppt und trennt USB. RGB-Modul neben dem Board lassen; Male–Female-Jumper nutzen, <code>IN S</code> an GP16.</li>
-          <li>Prüft <code>IN V</code> an 3.3 V und <code>IN G</code> an gemeinsamer Masse GND; nichts ergänzen.</li>
+          <li>Stoppt und trennt USB. RGB-Modul neben dem Board lassen; Male–Female-Jumper nutzen, <code>DIN</code> direkt an GP16.</li>
+          <li>Prüft <code>4–7VDC</code> an VBUS / 5 V und <code>GND</code> an gemeinsamer Masse GND; nichts ergänzen.</li>
           <li>Team- und Lehrkraftprüfung ohne USB; danach verbinden und <a href="../../code/day-3/day3_01_neopixel_colours_de.py" download="day3_01_neopixel_colours_de.py"><code>day3_01_neopixel_colours_de.py</code></a> ausführen.</li>
           <li>Führt Sensor- und Buzzer-Test noch einmal aus.</li>
         </ol>
@@ -345,7 +345,7 @@ while True:
         <h2>Die Tabelle laut vorlesen</h2>
         <p class="activity build">Partner- und Lehrkraftprüfung · USB bleibt getrennt</p>
         <div class="grid-2">
-          <div class="card"><h3>Partnerteam verfolgt</h3><p>Jedes Signal, jede Spannung und Masse, beide Teilerwiderstände, jedes Transistorbein und den RGB-IN-Pin.</p></div>
+          <div class="card"><h3>Partnerteam verfolgt</h3><p>Jedes Signal, jede Spannung und Masse, beide Teilerwiderstände, jedes Transistorbein und den DIN-Pin des NEOPS8.</p></div>
           <div class="card"><h3>Lehrkraft bestätigt</h3><p>Keine 5 V erreichen GPIO, beide Massepunkte sind verbunden und alle Schutzbauteile sind vorhanden.</p></div>
         </div>
         <div class="callout danger" style="margin-top: 0.7em;"><p>Erst nach dieser Prüfung darf das endgültige Programm mit aktiver Hardware verbunden werden.</p></div>

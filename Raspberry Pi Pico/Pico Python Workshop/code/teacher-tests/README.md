@@ -53,6 +53,17 @@ fit while unplugged, following the [safety reference](../../workshop/en/WIRING_A
 
 ### 05 · RGB pixels
 
+The selected strip is the **NEOPS8**, not the square Freenove module:
+`4–7VDC` → bottom VBUS / 5 V rail, `GND` → shared GND, `DIN` → GP16 directly.
+Keep the knob on 3.3 V. Physical validation of direct 3.3 V data at 5 V power
+is pending; follow the [teacher preparation gate](../../workshop/en/TEACHER_GUIDE.md#before-the-week).
+Check every unit before class, including USB power cycles and an extended
+low-brightness run. A series resistor is not fitted in the selected circuit
+and would not perform level conversion.
+
+Deutsche Schaltpläne: [NEOPS8](../../diagrams/rgb8-module-de.html) und
+[NEOPS8 mit Drehknopf](../../diagrams/neopixel-and-potentiometer-de.html).
+
 [![Eight-pixel RGB module connected to GP16](../../diagrams/rgb8-module.png)](../../diagrams/rgb8-module.html)
 
 ### 06 · Passive buzzer

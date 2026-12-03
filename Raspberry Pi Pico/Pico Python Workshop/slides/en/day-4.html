@@ -79,13 +79,13 @@
         <p class="activity watch">Watch and discuss · Trace the journey</p>
         <div class="flow equal-flow">
           <div class="flow-box">Send sound</div><div class="flow-arrow">→</div>
-          <div class="flow-box">Sound out</div><div class="flow-arrow">→</div>
+          <div class="flow-box">Sound outward journey</div><div class="flow-arrow">→</div>
           <div class="flow-box">Reflection back</div>
-        </div>
+        <div class="flow-arrow">→</div><div class="flow-box">Time is measured</div></div>
         <pre><code class="language-python" data-trim>
 distance_cm = pulse_us * 0.0343 / 2
         </code></pre>
-        <div class="callout"><p>Divide by 2 because the measured time includes the trip out and the trip back.</p></div>
+        <div class="callout"><p>Divide by 2 because the measured time includes the outward and return journey. The factor <code>0.0343</code> accounts for the speed of sound.</p></div>
         <aside class="notes">Ask why the calculation divides by two. The speed constant converts microseconds of travel into centimetres. The signal timing graphic and timeout API follow in this opening, before any sensor build.</aside>
       </section>
 
@@ -100,7 +100,7 @@ for distance in [40, None]:
     else:
         print(distance)
         </code></pre>
-        <div class="callout danger"><p>Using <code>0</code> for failure would falsely mean “the object is touching the sensor.”</p></div>
+        <div class="callout danger"><p><strong>Why do we use <code>None</code> rather than <code>0</code> here?</strong></p><p><code>0</code> means a distance of 0 cm: the object touches the sensor. <code>None</code> means the sensor provides no usable measurement.</p></div>
         <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
         <aside class="notes">
           Use the hardware-free opening sample in Local Python 3. Predict and run this block; no sensor, buzzer or new wiring is needed.
@@ -208,7 +208,7 @@ ZONE_CONFIG = {
 
 pause = ZONE_CONFIG["caution"]["pause_ms"]
         </code></pre>
-        <div class="callout success"><p>First choose <code>"caution"</code>; then read its <code>"pause_ms"</code> value: <code>520</code>.</p></div>
+        <div class="callout success"><p>The last line selects the <code>"caution"</code> entry in <code>ZONE_CONFIG</code>. That entry is another dictionary. From it, <code>["pause_ms"]</code> reads the value <code>520</code>.</p><p>Think of a book: first select a chapter, then find the information within it.</p></div>
         <p class="tiny"><a href="../../code/day-4/day4_00_measurements_and_settings.py" download="day4_00_measurements_and_settings.py"><code>day4_00_measurements_and_settings.py</code></a></p>
         <aside class="notes">
           Use the hardware-free opening sample in Local Python 3. Predict and run this block; no sensor, buzzer or new wiring is needed.
@@ -240,7 +240,7 @@ alert_once(zone)
       <section id="alarm-states">
         <p class="eyebrow">Write the rules first</p>
         <h2>Every distance needs one expected state</h2>
-        <p class="activity paper">On paper · Agree before changing code</p>
+        <p class="activity paper">On paper · Agree on suitable values for your sensor. Here is one possible example:</p>
         <table class="compact-table">
           <thead><tr><th>State</th><th>Distance rule</th><th>Light</th><th>Sound</th></tr></thead>
           <tbody>
@@ -273,6 +273,14 @@ alert_once(zone)
         </aside>
       </section>
 
+      <section id="day4-sensing" data-midquiz="day4-sensing">
+        <p class="eyebrow">Mid-lesson quiz · No password needed</p>
+        <h2>Check measurements and settings</h2>
+        <p class="activity">Answer in the browser · Answer every question, then submit</p>
+        <div class="midquiz-content"></div>
+        <aside class="notes">Submit every answer; correct answers are not required to continue. Discuss feedback with a partner. Completion is saved in this browser for 30 days, without a password. Earlier slides remain available for review.</aside>
+      </section>
+
       <section class="section-slide">
         <span class="section-number">02</span>
         <p class="eyebrow">Part 2 · The together phase is over</p>
@@ -286,7 +294,7 @@ alert_once(zone)
         </aside>
       </section>
 
-      <section class="diagram-slide">
+      <section id="echo-divider" class="diagram-slide">
         <div class="diagram-header">
           <div><p class="eyebrow">Build while unplugged · Task 1</p><h2>HC-SR04 distance sensor</h2></div>
           <a class="diagram-link" href="../../diagrams/distance-sensor.html">Exact diagram + table</a>
@@ -294,6 +302,7 @@ alert_once(zone)
         <div class="diagram-frame">
           <img src="../../diagrams/distance-sensor.png" alt="Safe HC-SR04 circuit with VBUS power, GP19 Trigger, and a 1 kilohm and 2 kilohm Echo voltage divider protecting GP18.">
         </div>
+<p class="tiny"><strong>Never connect Echo directly to GP18:</strong> 1 kΩ from Echo to the GP18 junction and 2 kΩ from there to GND. Later, drive the buzzer only through its transistor.</p>
         <aside class="notes">
           This diagram belongs to day4_01_distance_sensor.py. Trace VBUS to VCC, GP19 to
           Trigger, Echo through 1 kΩ to the GP18 junction, 2 kΩ from that junction to
@@ -303,28 +312,7 @@ alert_once(zone)
         </aside>
       </section>
 
-      <section id="echo-divider">
-        <p class="eyebrow">Why two Echo resistors?</p>
-        <h2>Reduce about 5 V to about 3.3 V</h2>
-        <p class="activity watch">Read and discuss with your partner · USB stays unplugged</p>
-        <div class="flow">
-          <div class="flow-box">Echo<br><span class="tiny">up to about 5 V</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">1 kΩ<br><span class="tiny">top resistor</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">GP18 junction<br><span class="tiny">about 3.3 V</span></div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-box">2 kΩ to GND</div>
-        </div>
-        <div class="callout danger"><p>Never connect HC-SR04 Echo directly to a Pico GPIO.</p></div>
-        <p class="tiny">No 2 kΩ resistor? With an instructor check, use <strong>two 1 kΩ resistors in series</strong> for the lower leg to GND. Keep a <strong>separate 1 kΩ</strong> upper leg from Echo. The canonical diagram still shows 2 kΩ.</p>
-        <aside class="notes">
-          Use 5 × 2/(1+2) ≈ 3.33 V only as a teacher explanation. Students need to
-          identify resistor positions and the protected GP18 junction. The alternative
-          needs three separate 1 kΩ resistors in total, not two. The lower resistors
-          join end-to-end in separate breadboard strips; they must not be parallel.
-        </aside>
-      </section>
+
 
       <section>
         <p class="eyebrow">Test the sensor · Task 1</p>
@@ -363,26 +351,7 @@ alert_once(zone)
         </aside>
       </section>
 
-      <section>
-        <p class="eyebrow">Why a transistor?</p>
-        <h2>GP14 controls; it does not power the buzzer</h2>
-        <p class="activity watch">Read and discuss with your partner · USB stays unplugged</p>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Control path</h3>
-            <p>GP14 → 1 kΩ resistor → transistor base <code>B</code></p>
-          </div>
-          <div class="card">
-            <h3>Power path</h3>
-            <p>VBUS → buzzer → collector <code>C</code> → emitter <code>E</code> → GND</p>
-          </div>
-        </div>
-        <div class="callout danger" style="margin-top: 0.7em;"><p>Do not connect the buzzer directly to GP14. GP15 remains the ordinary LED pin.</p></div>
-        <aside class="notes">
-          The transistor is an electronic switch. Avoid transistor physics beyond
-          what students need for safe construction.
-        </aside>
-      </section>
+
 
       <section>
         <p class="eyebrow">Test the buzzer · Task 2</p>
@@ -503,6 +472,7 @@ alert_once(zone)
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/highlight/highlight.js"></script>
   <script src="../workshop-checkpoints.js"></script>
+  <script src="../workshop-midquiz.js"></script>
   <script src="../workshop-slides.js"></script>
 </body>
 </html>
