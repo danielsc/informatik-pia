@@ -1,5 +1,38 @@
 # Wiring Diagram Quality Rubric
 
+## Current audit: actual 6 × 6 mm button
+
+The canonical `component-button-6mm` now has a **6 × 6 mm body**, not the
+previous 94 px-wide body (about 9.2 mm). Its native symbol is `104 × 108 px`
+including leads. The body measures `61.42 × 63.78 px`, accounting for the
+26/27 px drawing pitches representing nominal 2.54 mm breadboard spacing.
+The metal cap, black actuator and four bent metal leads remain distinguishable.
+
+All nine button circuits in both languages use the same origin `(676,283.5)`
+and new contact holes: A **f24/e24**, B **f27/e27**. Each pair crosses the
+centre channel; pressing alone joins A and B. The body obscures
+`697.29,305.61,758.71,369.39`, leaving all four contacts exposed.
+The 3.3 V, GP13 and 10 kΩ pull-down jumper/resistor positions are unchanged:
+the contacts use the same connected columns as before, but sit immediately
+beside the channel rather than on rows g/d. Subsequent stages retain them.
+Exact HTML tables, captions and the Day 2 wiring guidance name the new holes.
+
+Lead alignment is schematic, not a claim about a manufacturer's unbent PCB
+pitch. The purchased sample must fit without force and its permanent pairs
+must pass an unplugged continuity check. This remains a 3/4 physical-buildability
+limitation, not a completed hardware test. Required schematic electrical,
+pin, component, orientation and safety categories remain 4/4; dense full-board
+labels retain their existing 3/4 readability limitation.
+
+All 18 changed circuits pass structure, endpoint, routing and rail-stripe
+checks (72 checks): zero contact error, shared holes, obscured contacts or
+routing conflicts. The gallery checker measures the body against the physical
+6 mm requirement and rejects the former oversized body and shifted contacts.
+Every standalone button matches the canonical symbol; released/pressed net
+checks confirm GP13's active-high behaviour and unchanged non-button wiring.
+The 18 circuit PNGs and gallery were rendered in Chromium and inspected;
+all eight affected Day 2–5 decks render at 1280 × 720 without slide overflow.
+
 ## Current audit: bilingual NEOPS8 and raised 3386P
 
 All 13 course circuits have an English HTML/PNG pair at the existing URLs and
@@ -132,7 +165,7 @@ Coordinates below are native SVG coordinates, independent of preview height.
 | Added stage | Component/body origin and invariant contacts |
 |---|---|
 | Day 1 LED | LED `(872,250)`; 220 Ω resistor `(819,433.5)`; resistor contacts `819/923` on lower row `y=445.5`; cathode strip `x=975`; GP15 pin 20 |
-| Day 2 button | Button `(661,277)`; left A pair `x=689` on 3.3 V; right B pair `x=767` on GP13 pin 17; 10 kΩ resistor `(663,217.5)` with GND left / signal right |
+| Day 2 button | 6 × 6 mm body, symbol `(676,283.5)`; left A pair f24/e24 (`x=689`) on 3.3 V; right B pair f27/e27 (`x=767`) on GP13 pin 17; 10 kΩ resistor `(663,217.5)` with GND left / signal right |
 | Day 2 knob | 3386P `(1001,148.5)`; pin 3 `(1027,229.5)` / i37; pin 2 `(1053,256.5)` / h38; pin 1 `(1079,229.5)` / i39; unchanged jumper holes connect to 3.3 V, GP26 strip `(325,229.5)` and GND |
 | Day 3 RGB | Off-board NEOPS8 `(546,-190)`; DIN directly to GP16 j20; lower GND to top GND rail; upper GND unused; 4–7VDC cable to bottom VBUS / 5 V rail |
 | Day 4 sensor | Off-board HC-SR04 `(1005,-150)`; VCC/Trig/Echo strips `1131/1157/1183`; 1 kΩ `(1183,217.5)` and 2 kΩ `(1287,244.5)`; GP18 junction `x=1287`; Trig GP19 pin 25 / Echo GP18 pin 24 |
@@ -152,7 +185,7 @@ The button's former blue jumper above the resistor is gone. GP13 is on
 the right-hand B pair and shares a five-hole strip with the resistor's right
 end; the ground end is on the left. Released A/B are separate and read 0;
 pressed A joins B and reads 1. Each permanent pair crosses the centre channel.
-The canonical pair-identification colours are retained; the circuit's labelled
+Pair A is red for 3.3 V and B blue for GP13; the circuit's labelled
 red/blue contact dots identify actual power/signal roles.
 
 ## Electrical and safety audit

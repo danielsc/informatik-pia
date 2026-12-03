@@ -19,7 +19,7 @@ gallery because every diagram must remain self-contained.
 |---|---|---|
 | `component-pico` | every breadboard circuit | Exact `520 × 192 px` canonical footprint, board details, 40 pads, and all silkscreen labels from `wiring-diagram.html` |
 | `component-led-5mm-red` | external LED and PWM activities | Translucent dome, flange, visible internals, long anode and short cathode |
-| `component-button-6mm` | button and reaction game | Left A pair, right B pair, four visible contacts |
+| `component-button-6mm` | button and reaction game | `104 × 108 px` artwork; 6 × 6 mm body, left A pair, right B pair, four visible contacts |
 | `component-resistor-220` | LED current limiting | red-red-brown-gold |
 | `component-resistor-1k` | buzzer base and Echo divider | brown-black-red-gold |
 | `component-resistor-2k` | Echo divider | red-black-red-gold |
@@ -53,6 +53,18 @@ long—two horizontal breadboard pitches. A light-grey metal lead extends
 `26 px`, one pitch, from each side. The lead endpoints are therefore four
 pitches (`104 px`) apart. Every resistor instance must use
 `width="104" height="24"` without a scaling transform.
+
+The 6 × 6 mm tactile button uses `104 × 108 px` artwork including its leads.
+Its body is `61.42 × 63.78 px`, using the drawing's 26/27 px horizontal/vertical
+pitches for the breadboard's nominal 2.54 mm spacing. Do not confuse the
+complete symbol bounds with the body size. The four exposed contacts are
+`(13,27)`, `(13,81)` for A and `(91,27)`, `(91,81)` for B. These depict legs
+gently aligned to breadboard holes, not an exact PCB drilling pattern.
+In every course circuit use origin `(676,283.5)`: A occupies f24/e24 and B
+occupies f27/e27, immediately beside the centre channel. Neither contact is
+under the body. The earlier g/d contacts and oversized body are obsolete.
+Check the purchased sample's fit and permanent pairs while unplugged; never
+force its legs into the board.
 
 The breadboard-mounted 3386P trimmer uses `104 × 108 px` artwork, including
 visible leads. Its blue body represents the approximately 9.5 × 5.4 mm

@@ -159,13 +159,15 @@ contacts, and pre-power checks.
 Build in this order:
 
 1. Match the Pico's USB-left orientation.
-2. Place the button across the centre channel exactly as shown.
+2. Place the 6 × 6 mm button across the centre channel: A in f24/e24,
+   B in f27/e27. Gently align the legs without forcing them into the board;
+   check the actual part's fit.
 3. Add the 10 kΩ pull-down; keep the existing 220 Ω LED resistor.
 4. Add the button's power, ground and GP13 wires; leave GP15 unchanged.
 5. Read the HTML connection table aloud while a partner points to each hole.
 
-A four-leg tactile button contains only two electrical terminals. The two blue
-legs marked A in the diagram are always connected, and the two red legs marked
+A four-leg tactile button contains only two electrical terminals. The two left
+legs marked A in the diagram are always connected, and the two right legs marked
 B are always connected. Pressing joins A to B.
 
 Before connecting USB, use a multimeter in continuity mode if available:
