@@ -188,7 +188,13 @@ keine zusätzlichen Hilfsdateien auf den Pico kopiert werden.
 Vor Zufall und Zeitmessung steht auf Folie 19 ein kurzer Test zum bisherigen
 Stoff. Alle fünf Fragen beantworten und abgeben genügt; ein Passwort oder
 fünf richtige Antworten sind nicht erforderlich. Nach der Abgabe erscheint
-Feedback. Ein Cookie merkt den Abschluss für 30 Tage in beiden Sprachen.
+Feedback. Cookies merken Abschluss und Antworten für 30 Tage in beiden Sprachen.
+Beim erneuten Besuch erscheinen wieder Punktzahl und Rückmeldungen.
+„Test wiederholen“ startet freiwillig einen neuen Versuch, ohne die bestehende
+Freigabe zurückzunehmen; die nächste vollständige Abgabe ersetzt das Ergebnis.
+Bei älteren Abschlüssen ohne gespeicherte Antworten wird dies erklärt und
+ebenfalls eine Wiederholung angeboten. Das gilt auch für die Zwischentests
+an Tag 3 und 4, nicht für die passwortgebenden Abschlusstests.
 Frühere Folien bleiben zugänglich; die Navigation zu späteren Folien führt
 vor dem Abschluss zum Test zurück. Es werden keine Folien aus dem Deck entfernt.
 Bei gesperrten Cookies gilt die Freigabe nur für die aktuelle Seite, mit
@@ -196,8 +202,13 @@ sichtbarer Warnung. Tagespasswort und Abschlussticket bleiben unverändert.
 
 Slide 19, before randomness and timing, checks only concepts already taught.
 Submitting all five answers is enough; no password or perfect score is needed.
-Feedback follows submission, and a cookie remembers completion for 30 days in
-both languages. Earlier slides remain accessible; navigation past the quiz
+Feedback follows submission, and cookies remember completion and answers for
+30 days in both languages. Revisiting shows the score and feedback again.
+“Retake quiz” starts an optional fresh attempt without revoking completion;
+the next full submission replaces the saved result. Older completions without
+saved answers show an explanation and offer a retake too. This also applies
+to the Day 3 and 4 mid-lesson quizzes, not the password-granting exit tickets.
+Earlier slides remain accessible; navigation past the quiz
 redirects back until completion. No slides are detached or reassembled.
 If cookies are blocked, a visible warning explains that the unlock lasts only
 for the current page. Day-entry passwords and exit tickets are unchanged.

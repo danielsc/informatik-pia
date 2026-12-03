@@ -153,25 +153,29 @@ function startWorkshopMidquiz(deck, slide, key, questions) {
   const language = document.documentElement.lang === "de" ? "de" : "en";
   const text = (de, en) => midquizText(de, en)[language];
   const cookieName = key === "midquiz" ? "pico-day2-midquiz-v1" : `pico-${key}-v1`;
+  const resultsCookieName = `${cookieName}-answers`;
   const cookiePath = new URL("../../", location.href).pathname;
   const answers = new Map();
   let questionIndex = 0;
-  let completed = readCompletion();
+  let completed = readCookie(cookieName) === "done";
 
-  function readCompletion() {
+  function readCookie(name) {
     try {
-      return document.cookie.split(";").some(value => value.trim() === `${cookieName}=done`);
+      const prefix = `${name}=`;
+      const cookie = document.cookie.split(";").map(value => value.trim())
+        .find(value => value.startsWith(prefix));
+      return cookie ? cookie.slice(prefix.length) : null;
     } catch (error) {
       if (!(error instanceof DOMException) || error.name !== "SecurityError") throw error;
       console.warn("Workshop quiz cookie cannot be read.", error);
-      return false;
+      return null;
     }
   }
 
-  function saveCompletion() {
+  function saveCookie(name, value) {
     try {
-      document.cookie = `${cookieName}=done; Path=${cookiePath}; Max-Age=2592000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
-      return readCompletion();
+      document.cookie = `${name}=${value}; Path=${cookiePath}; Max-Age=2592000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+      return readCookie(name) === value;
     } catch (error) {
       if (!(error instanceof DOMException) || error.name !== "SecurityError") throw error;
       console.warn("Workshop quiz cookie cannot be saved.", error);
@@ -179,14 +183,36 @@ function startWorkshopMidquiz(deck, slide, key, questions) {
     }
   }
 
-  function showResult(saved, showAnswers) {
+  function readSavedAnswers() {
+    const stored = readCookie(resultsCookieName);
+    if (stored === null) return null;
+    const indices = stored.split(",").map(Number);
+    if (!/^\d+(,\d+)*$/.test(stored) || indices.length !== questions.length
+      || indices.some((answer, index) => !Number.isInteger(answer)
+        || answer < 0 || answer >= questions[index].answers.length)) {
+      console.warn("Workshop quiz results are invalid or no longer match the questions.");
+      return null;
+    }
+    return indices;
+  }
+
+  function showResult({ completionSaved, resultsSaved }, focus = false) {
+    const hasAnswers = answers.size === questions.length;
     const heading = checkpointElement("h3", "", text("Alle Fragen beantwortet", "All questions answered"));
     heading.tabIndex = -1;
-    const message = checkpointElement("p", "", saved
-      ? text("Der Abschluss ist für 30 Tage in diesem Browser gespeichert. Ihr könnt weitergehen.", "Completion is saved in this browser for 30 days. You can continue.")
-      : text("Der Browser konnte das Cookie nicht speichern. Ihr könnt jetzt weitergehen; beim erneuten Öffnen müsst ihr den Test wiederholen.", "The browser could not save the cookie. You can continue now; reopening the deck will require the quiz again."));
+    let status;
+    if (!completionSaved) {
+      status = text("Der Browser konnte das Cookie nicht speichern. Ihr könnt jetzt weitergehen; beim erneuten Öffnen müsst ihr den Test wiederholen.", "The browser could not save the cookie. You can continue now; reopening the deck will require the quiz again.");
+    } else if (!hasAnswers) {
+      status = text("Ihr habt diesen Test bereits abgeschlossen und könnt weitergehen. Zu diesem Abschluss sind keine Antworten gespeichert. Wiederholt den Test, um ein Ergebnis zu speichern.", "You have already completed this quiz and can continue. No answers were saved for this completion. Retake the quiz to save a result.");
+    } else if (!resultsSaved) {
+      status = text("Der Abschluss ist gespeichert, aber der Browser konnte das Ergebnis nicht speichern. Ihr könnt weitergehen; beim erneuten Öffnen ist dieses Ergebnis nicht verfügbar.", "Completion is saved, but the browser could not save the result. You can continue; this result will not be available after reopening the deck.");
+    } else {
+      status = text("Abschluss und Ergebnis sind für 30 Tage in diesem Browser gespeichert. Ihr müsst den Test nicht erneut beantworten und könnt weitergehen oder ihn freiwillig wiederholen.", "Completion and results are saved in this browser for 30 days. You do not need to answer again; you can continue or choose to retake the quiz.");
+    }
+    const message = checkpointElement("p", "", status);
     const result = checkpointElement("div", "midquiz-result");
-    if (showAnswers) {
+    if (hasAnswers) {
       let correct = 0;
       questions.forEach((question, index) => {
         const right = answers.get(index) === question.correct;
@@ -203,9 +229,18 @@ function startWorkshopMidquiz(deck, slide, key, questions) {
       : text("Weiter zur nächsten Folie", "Continue to the next slide"));
     next.type = "button";
     next.addEventListener("click", () => deck.slide(deck.getIndices(slide).h + 1));
-    main.replaceChildren(heading, message, result, next);
+    const retry = checkpointElement("button", "checkpoint-button", text("Test wiederholen", "Retake quiz"));
+    retry.type = "button";
+    retry.addEventListener("click", () => {
+      answers.clear();
+      questionIndex = 0;
+      showQuestion(true);
+    });
+    const actions = checkpointElement("div", "midquiz-actions");
+    actions.append(retry, next);
+    main.replaceChildren(heading, message, result, actions);
     deck.layout();
-    if (showAnswers) heading.focus();
+    if (focus) heading.focus();
   }
 
   function showQuestion(focus = false) {
@@ -265,16 +300,21 @@ function startWorkshopMidquiz(deck, slide, key, questions) {
         throw new Error("Every mid-lesson quiz question must have an answer.");
       }
       completed = true;
-      const saved = saveCompletion();
-      if (!saved) console.warn("Workshop quiz completion is only remembered for this page.");
-      showResult(saved, true);
+      const resultsSaved = saveCookie(resultsCookieName, questions.map((_, index) => answers.get(index)).join(","));
+      const completionSaved = saveCookie(cookieName, "done");
+      if (!resultsSaved) console.warn("Workshop quiz results are only remembered for this page.");
+      if (!completionSaved) console.warn("Workshop quiz completion is only remembered for this page.");
+      showResult({ completionSaved, resultsSaved }, true);
     });
     main.replaceChildren(form);
     deck.layout();
     if (focus) legend.focus();
   }
 
-  if (completed) showResult(true, false);
-  else showQuestion();
+  if (completed) {
+    const stored = readSavedAnswers();
+    if (stored) stored.forEach((answer, index) => answers.set(index, answer));
+    showResult({ completionSaved: true, resultsSaved: stored !== null });
+  } else showQuestion();
   return () => completed;
 }

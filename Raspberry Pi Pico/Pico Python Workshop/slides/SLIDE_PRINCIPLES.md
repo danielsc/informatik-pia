@@ -65,6 +65,14 @@ return and local scope) and slide 17 (loops, indexes and NeoPixel's colour
 buffer/write). Day 4 checks measurement, `None`, dictionaries and boundaries
 at slide 15. Each quiz has its own language-shared 30-day cookie; navigation
 stops at the earliest unfinished quiz. The Day 2 cookie remains compatible.
+Each quiz also stores answer indices in a companion `-answers` cookie with
+the same 30-day lifetime and workshop path, so revisiting or changing language
+shows the score and per-question feedback. Retaking is optional and does not
+revoke completion; only a new full submission replaces the saved answers.
+Legacy completions without answers remain unlocked, explain the missing
+result and offer a retake. Invalid stored results are logged and handled the
+same way, never displayed as a fabricated score. Blocked storage warns visibly.
+Password-granting exit tickets are unaffected.
 Day 3 has 33 slides and Day 4 has 26, with matching order in both languages.
 The removed Echo-divider review slide's semantic ID now belongs to the
 retained sensor-build slide, where the protection is still stated visibly.

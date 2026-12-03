@@ -119,8 +119,10 @@ Do not index an empty list or call `min` before it contains a result.
 First complete the **mid-lesson quiz on slide 19** of the
 [Day 2 presentation](../../slides/en/day-2.html#/midquiz). Answer all five
 questions and submit them. This quiz needs no password; incorrect answers
-do not prevent you from continuing. Discuss the feedback. A cookie remembers
-completion for 30 days in the same browser, including after switching languages.
+do not prevent you from continuing. Discuss the feedback. Cookies remember
+completion and answers for 30 days in the same browser, including after
+switching languages. Returning shows your result and feedback again. Use
+“Retake quiz” for an optional fresh attempt; completion stays unlocked.
 Until completion, navigation to later slides returns to the quiz.
 
 Download [day2_06_random_timing.py](../../code/day-2/day2_06_random_timing.py).
