@@ -45,10 +45,10 @@ The template also fails if:
 |---|---:|
 | Breadboard bounds | `y=96`, `height=500` |
 | Breadboard centre | `346 px` |
-| Horizontal hole columns | Exactly `65` in every terminal field and rail row |
-| Field X / width | `78 px` / `1690 px` |
-| First / last hole X | `91 px` / `1755 px`, at `26 px` pitch |
-| Breadboard outer width | `1774 px`; no widened full-build variant |
+| Horizontal hole columns | `63` in each terminal field; `50` holes per rail row |
+| Field X / width | `78 px` / `1638 px` (terminal fields) |
+| First / last hole X | `91 px` / `1703 px` (terminal fields), at `26 px` pitch |
+| Breadboard outer width | `1722 px`; no widened full-build variant |
 | Lower terminal rows | Five complete rows; no clipped row below the channel |
 | Power-rail rows | Exactly two complete rows per bank |
 | Printed board orientation | Letters run a–j bottom-to-top; blue (−) above red (+) in both rail banks |
@@ -73,4 +73,4 @@ The template's complete PNG remains **1850 × 760**. Its footer demonstrates
 the larger legend and unplugged check without resizing the canonical board or
 Pico. Circuit authors must add the installed stage's polarity/protection
 checks and place callouts clear of the actual routes; see the quality rubric's
-65-column typography guidance.
+63-column typography guidance.

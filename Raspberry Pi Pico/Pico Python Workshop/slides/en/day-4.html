@@ -342,12 +342,13 @@ alert_once(zone)
           <a class="diagram-link" href="../../diagrams/passive-buzzer.html">Exact diagram + table</a>
         </div>
         <div class="diagram-frame">
-          <img src="../../diagrams/passive-buzzer.png" alt="Passive buzzer powered from VBUS and switched by an S8050 transistor whose base is connected to GP14 through a 1 kilohm resistor.">
-        </div>
+          <img src="../../diagrams/passive-buzzer.png" alt="Reichelt 428982 piezo powered from VBUS with 1 kilohm across the piezo, switched by a C–B–E BC337-25 and a 1 kilohm base resistor on GP14.">
+        </div><p class="tiny"><strong>Check before USB:</strong> BC337-25: flat face, leads down C–B–E. Piezo d53–d57: five hole positions. 1 kΩ at the base plus another 1 kΩ across the piezo. Partner and teacher check.</p>
         <aside class="notes">
-          This diagram belongs to day4_02_buzzer_test.py. Students locate the buzzer
-          positive mark and the transistor's flat face. Verify E, B, C against the
-          course diagram, not a guessed transistor orientation.
+          This diagram belongs to day4_02_buzzer_test.py. Piezo: Reichelt 428982,
+          80 dB at 5,000 Hz / 5 Vpp, Ø13.8 mm. Locate the positive mark and flat
+          transistor face. Verify C, B, E against the diagram and actual component.
+          The listening test with the updated circuit is still outstanding.
         </aside>
       </section>
 
@@ -355,13 +356,13 @@ alert_once(zone)
 
       <section>
         <p class="eyebrow">Test the buzzer · Task 2</p>
-        <h2>Start short and quiet</h2>
-        <p class="activity">Test the circuit · Partner-check E/B/C, then connect USB</p>
+        <h2>Test with three short tones</h2>
+        <p class="activity">Test the circuit · Partner-check C/B/E, then connect USB</p>
         <div class="grid-2">
           <div class="card"><h3>Run</h3><p><a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py"><code>day4_02_buzzer_test.py</code></a></p></div>
-          <div class="card"><h3>Observe</h3><p>Three brief tones: 1200 Hz, 1600 Hz, and 2000 Hz.</p></div>
+          <div class="card"><h3>Observe</h3><p>Three brief tones: 4,000 Hz, 5,000 Hz and 6,000 Hz; 80 ms each at 50% duty.</p></div>
         </div>
-        <div class="callout warning" style="margin-top: 0.7em;"><p>Keep the buzzer away from ears. Visual-only participation is always acceptable.</p></div>
+        <div class="callout warning" style="margin-top: 0.7em;"><p>The component test may be loud. Keep the buzzer away from ears. Visual-only participation is always acceptable.</p></div>
         <aside class="notes">
           The beep function and PWM setup are supplied. Ask what changes across the
           tones and what remains constant.
@@ -404,8 +405,8 @@ alert_once(zone)
         <p class="activity build">Check while unplugged · Instructor checks before USB</p>
         <ol>
           <li>Keep the verified sensor and Echo divider in place.</li>
-          <li>Keep the tested buzzer, transistor, and 1 kΩ base resistor in place; add nothing.</li>
-          <li>Check 5 V, common GND, divider junction, and transistor <code>E/B/C</code>.</li>
+          <li>Keep the tested piezo, BC337-25, 1 kΩ base resistor and 1 kΩ parallel resistor in place; add nothing.</li>
+          <li>Check 5 V, common GND, divider junction, and transistor <code>C/B/E</code>.</li>
           <li>Reconnect and rerun the <a href="../../code/day-4/day4_01_distance_sensor.py" download="day4_01_distance_sensor.py">distance test</a>.</li>
           <li>Rerun the <a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py">buzzer test</a>.</li>
           <li>Only then download and open the complete example <a href="../../code/day-4/day4_03_proximity_alarm.py" download="day4_03_proximity_alarm.py"><code>day4_03_proximity_alarm.py</code></a>.</li>

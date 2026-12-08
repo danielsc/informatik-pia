@@ -118,3 +118,10 @@ HC-SR04 Echo is a 5 V signal and RP2040 GPIO is 3.3 V-only. See
 If this workshop is distributed as an adaptation of TEALS or Freenove
 materials, preserve the relevant attribution, non-commercial, and share-alike
 terms. This note is practical attribution guidance, not legal advice.
+
+## Hardware correction: purchased classroom parts
+
+- Breadboard: [Reichelt 282600](https://www.reichelt.de/de/de/shop/produkt/experimentier-steckboard_830_kontakte-282600), 165 × 55 × 10 mm; product photo checked for 63 terminal columns and 50 holes per rail row in groups of five, with unperforated corner sign areas. No photo pixels are embedded in artwork.
+- Piezo: [Reichelt 428982](https://www.reichelt.de/de/de/shop/produkt/piezo-signalgeber_piezoelektrisch_80_5000_hz_5_0_vpp_13_8-428982), ECON CONNECT, 80 dB at 5,000 Hz / 5 Vpp, Ø13.8 mm. Five-position contact span is the user's supplied physical observation (four intervals), not a newly measured manufacturer footprint.
+- Transistor: user identifies M04-150 BC337-25; [Reichelt BC337-25](https://www.reichelt.de/de/de/shop/produkt/bipolartransistor_npn_45v_0_8a_0_625w_to-92-4986). The linked [CDIL datasheet, page 3](https://cdn-reichelt.de/documents/datenblatt/A100/BC327_28_BC337_38-CDIL.pdf) labels pins 1 E, 2 B, 3 C and shows 3–2–1 facing the flat side: C–B–E. Confirm actual supplier markings; the stock identifier alone does not establish manufacturer.
+- A separate 1 kΩ resistor across the capacitive piezo provides charge equalization in the low-side NPN driver; the 1 kΩ base resistor is retained. At 5 V the parallel resistor dissipates at most about 25 mW. Electrical drawing review is not a completed physical listening test.

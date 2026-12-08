@@ -21,14 +21,14 @@ gallery because every diagram must remain self-contained.
 | `component-led-5mm-red` | external LED and PWM activities | Translucent dome, flange, visible internals, long anode and short cathode |
 | `component-button-6mm` | button and reaction game | `104 × 108 px` artwork; 6 × 6 mm body, left A pair, right B pair, four visible contacts |
 | `component-resistor-220` | LED current limiting | red-red-brown-gold |
-| `component-resistor-1k` | buzzer base and Echo divider | brown-black-red-gold |
+| `component-resistor-1k` | buzzer base, piezo charge equalization and Echo divider | brown-black-red-gold |
 | `component-resistor-2k` | Echo divider | red-black-red-gold |
 | `component-resistor-10k` | active-high button pull-down | brown-black-orange-gold |
 | `component-potentiometer` | ADC and threshold activities | PENGLIN 3386P, 10 kΩ; staggered pins 3/2/1; pin 2 is the wiper |
 | `component-rgb8-module` | historical Freenove kit reference | square black PCB, four mounting holes, eight radial pixels, and separate labelled S/V/G IN and OUT headers |
 | `component-neops8` | current Pixel Pet and parking assistant | `442 × 90 px`; eight linear pixels, two mounting holes, four pads on each short edge; input GND/DIN/4–7VDC/GND, one GND unused |
-| `component-passive-buzzer` | proximity sound | polarity marks and two leads |
-| `component-s8050` | buzzer driver | flat face, S8050 marking, and E/B/C labels |
+| `component-passive-buzzer` | Reichelt 428982, 5 kHz / 5 Vpp, Ø13.8 mm | `180 × 145 px`; + at x38, − at x142; five hole positions including endpoints |
+| `component-bc337` | buzzer driver | flat face, BC337-25 marking, and C/B/E labels |
 | `component-hcsr04` | distance measurement | two transducers and VCC/Trig/Echo/GND labels |
 
 The gallery also demonstrates the canonical breadboard appearance and jumper
@@ -36,8 +36,10 @@ wire colours.
 
 The shared breadboard uses the workshop hardware's orientation: a–j runs
 bottom-to-top, and both power-rail banks have blue (−) above red (+).
-Its four hole fields each contain exactly 65 horizontal columns at 26 px
-pitch, from `x=91` to `x=1755`, within fields `x=78`, width `1690`.
+Its terminal fields contain exactly 63 columns at 26 px pitch, from `x=91`
+to `x=1703`, within fields `x=78`, width `1638`. Each rail row has 50 holes
+in ten groups of five: field `x=130`, width `1534`, pattern period `156`,
+five hole centres at offsets `13,39,65,91,117`. Corner sign areas have no holes.
 The gallery previews this complete foundation, not a shortened decorative
 breadboard. Component cards below it are artwork samples, not extra parts
 placed on that foundation.

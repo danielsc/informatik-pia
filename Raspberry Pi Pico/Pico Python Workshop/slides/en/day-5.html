@@ -152,14 +152,14 @@ sound_zone(zone)
       <section>
         <p class="eyebrow">Decomposition</p>
         <h2>Break a large task into testable pieces</h2>
-        <p class="activity paper">On paper · Match each function to one promise</p>
+        <p class="activity paper">On paper · Match each function to its return value</p>
         <table class="compact-table">
-          <thead><tr><th>Function</th><th>Promise</th><th>First test</th></tr></thead>
+          <thead><tr><th>Function</th><th><code>return</code> / return value</th><th>First test</th></tr></thead>
           <tbody>
             <tr><td><code>measure_distance_cm()</code></td><td>number or <code>None</code></td><td>flat target, then no echo</td></tr>
             <tr><td><code>classify_distance(distance)</code></td><td>one state string</td><td>fixed numbers, no sensor</td></tr>
-            <tr><td><code>show_zone(zone, distance)</code></td><td>matching RGB output</td><td>each state string</td></tr>
-            <tr><td><code>sound_zone(zone)</code></td><td>matching sound pattern</td><td>each state string</td></tr>
+            <tr><td><code>show_zone(zone, distance)</code></td><td><code>None</code>; changes the pixels</td><td>each state string</td></tr>
+            <tr><td><code>sound_zone(zone)</code></td><td><code>None</code>; controls sound</td><td>each state string</td></tr>
           </tbody>
         </table>
         <aside class="notes">
@@ -189,7 +189,7 @@ print(classify_distance(None))  # invalid
 
       <section id="parking-colours">
         <p class="eyebrow">Configuration lookup</p>
-        <h2>The state selects its colour</h2>
+        <h2>The state uses a dictionary to choose its matching colour</h2>
         <p class="activity">Try in Thonny · Local Python 3 · Predict the tuple, then run</p>
         <pre><code class="language-python" data-trim>
 ZONE_COLOURS = {
@@ -223,7 +223,6 @@ while True:
     show_zone(zone, distance)
     sound_zone(zone)
         </code></pre>
-        <div class="callout warning"><p>Stop with <code>Ctrl+C</code>. The supplied <code>finally</code> block turns RGB and PWM outputs off.</p></div>
         <aside class="notes">
           Students are not assessed on writing try/finally. They should understand
           why shutdown behaviour is one of the tests.
@@ -251,28 +250,12 @@ while True:
         <div class="diagram-frame">
           <img src="../../diagrams/parking-assistant.png" alt="Complete parking assistant: retained protected HC-SR04 on GP18/GP19 and transistor buzzer on GP14, plus off-board 8-RGB module on GP16, with separate 5 V and 3.3 V supplies and common ground.">
         </div>
-        <aside class="notes">
+        <p class="tiny">Check while unplugged: 5 V only to NEOPS8, sensor and piezo; knob/button on 3.3 V; common ground; Echo through 1 kΩ / 2 kΩ. Teacher check before USB.</p><aside class="notes">
           This diagram belongs to day5_01_parking_assistant_1_starter.py. Identify all three
           subsystems: retained sensor on GP18/GP19, retained buzzer control on GP14,
           retained RGB data on GP16. Do not rebuild the Day 4 base or move earlier components.
           Both modules remain off-board with male–female jumpers.
           Instructor checks every power domain before USB.
-        </aside>
-      </section>
-
-      <section>
-        <p class="eyebrow">Two voltages, one common ground</p>
-        <h2>Power each part from the correct source</h2>
-        <p class="activity watch">Read and discuss with your partner · Trace the unpowered circuit</p>
-        <div class="grid-3">
-          <div class="card"><h3>5 V / VBUS</h3><p>NEOPS8, HC-SR04 VCC and passive buzzer power.</p></div>
-          <div class="card"><h3>3.3 V</h3><p>Knob, button and Pico GPIO logic; never connect to 5 V.</p></div>
-          <div class="card"><h3>GND</h3><p>Every subsystem shares the same reference.</p></div>
-        </div>
-        <div class="callout danger" style="margin-top: 0.7em;"><p>HC-SR04 Echo still passes through the 1 kΩ/2 kΩ divider before GP18.</p></div>
-        <aside class="notes">
-          Students should trace the Echo divider and transistor driver from memory,
-          then verify against the exact table.
         </aside>
       </section>
 
@@ -298,10 +281,10 @@ while True:
       <section>
         <p class="eyebrow">Layer 2 · Sound</p>
         <h2>Retest the buzzer already built on Day 4</h2>
-        <p class="activity build">Check while unplugged · Check transistor E/B/C</p>
+        <p class="activity build">Check while unplugged · Check transistor C/B/E</p>
         <ol>
           <li>Stop the sensor test and unplug USB.</li>
-          <li>Keep the passive buzzer, S8050, and 1 kΩ base resistor on GP14. Check E/B/C; add nothing.</li>
+          <li>Keep the piezo, BC337-25, 1 kΩ base resistor on GP14 and 1 kΩ across the piezo. Check C/B/E; add nothing.</li>
           <li>Reconnect and run <a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py"><code>day4_02_buzzer_test.py</code></a>.</li>
           <li>Rerun the distance test to prove the sensor still works.</li>
         </ol>
@@ -371,33 +354,107 @@ while True:
             <ul><li>distance measurement;</li><li>classification;</li><li>RGB display;</li><li>sound behaviour;</li><li>tests and one improvement.</li></ul>
           </div>
         </div>
-        <aside class="notes">
+        <p class="tiny">For the next isolated tests, replace only the loop inside <code>try</code>; keep <code>finally</code>. Restore the loop afterwards.</p><aside class="notes">
           Use the complete day5_01_parking_assistant_2_solution.py only for teacher demonstration,
           recovery, or final comparison.
         </aside>
       </section>
 
-      <section>
-        <p class="eyebrow">Implementation order</p>
-        <h2>Finish, test, then move down the list</h2>
+      <section class="project-step" id="implement-classification">
+        <p class="eyebrow">Step 1 · Decide</p>
+        <h2>Which state belongs to this distance?</h2>
+        <p class="activity">Task · Complete classify_distance() in the starter</p>
+        <div class="grid-2">
+          <div class="card"><h3>Your decision</h3><p>Check <code>None</code> first, then the 60 cm and 25 cm boundaries. Use <code>return</code> to send back exactly one of the four state strings.</p><p><a href="#/parking-states">Review the rules and boundaries</a></p></div>
+          <div class="card"><h3>Tip · Start the function like this</h3><pre><code class="language-python" data-trim>
+if distance_cm is None:
+    return "invalid"
+# Now check the two boundaries.
+          </code></pre><p>Indent this fragment inside the function. A value above 60 is also above 25: order matters.</p></div>
+        </div>
+        <p><strong>Task:</strong> Temporarily replace the <code>while</code> loop inside <code>try</code> with the <a href="#/isolated-tests">four fixed-value tests</a>. Keep <code>finally</code> unchanged. Expect: safe, caution, stop, invalid.</p>
+        <p class="tiny">Working file: <a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py">day5_01_parking_assistant_1_starter.py</a> · Extra boundary tests: 60 → caution; 25 → stop.</p>
+        <aside class="notes">Independent pair work. This code fragment supports the existing starter; it is not a separate program. Students save a working copy and replace only the loop under try for isolated tests; finally still switches off every output. Continue only when fixed values and both boundaries work. No sensor is needed for these logic tests.</aside>
+      </section>
+
+      <section class="project-step" id="implement-colours">
+        <p class="eyebrow">Step 2 · Show colour</p>
+        <h2>A state becomes a visible colour</h2>
+        <p class="activity">Task · Complete show_zone() and check all four colours</p>
         <ol>
-          <li>Complete <code>classify_distance()</code>; run the <a href="#/isolated-tests">fixed-value tests</a>.</li>
-          <li>Complete <code>show_zone()</code>; call it with each state.</li>
-          <li>Complete <code>sound_zone()</code>; keep safe and invalid silent.</li>
-          <li>Complete <code>measure_distance_cm()</code>; test target and no echo.</li>
-          <li>Run the loop with sound muted; then add short buzzer feedback.</li>
-          <li>Run every written test and record the actual result.</li>
+          <li>Read the matching RGB tuple with <code>ZONE_COLOURS[zone]</code>.</li>
+          <li>Fill the pixels with <code>pixels.fill(colour)</code>. Send the colour with <code>pixels.write()</code>.</li>
         </ol>
-        <aside class="notes">
-          Classification comes first because it can be tested without hardware input.
-          Sound is integrated last to reduce distraction and make failures visible.
-        </aside>
+        <div class="grid-2">
+          <div class="card"><h3>Task · Isolated test inside try</h3><pre><code class="language-python" data-trim>
+show_zone("safe", 100)
+sleep_ms(1000)
+show_zone("caution", 40)
+sleep_ms(1000)
+          </code></pre><p>Add stop and invalid, each displayed for one second. No endless loop; keep <code>finally</code>.</p></div>
+          <div class="card"><h3>Note · Narrow down a fault</h3><p>Expect green, amber, red and blue. Everything stays dark? Check that <code>pixels.write()</code> runs.</p><p><a href="#/parking-colours">Review dictionary access</a> · This basic colour display does not need <code>distance_cm</code> yet.</p></div>
+        </div>
+        <p class="tiny">Continue in your working copy of the <a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py">starter</a>; do not download it again and overwrite your changes.</p>
+        <aside class="notes">The baseline colours all eight pixels equally. A distance-dependent pixel count is a later improvement, not a prerequisite. Students add the other two states to the two visible calls. Outputs switch off through finally at the end; this is expected.</aside>
+      </section>
+
+      <section class="project-step" id="implement-sound">
+        <p class="eyebrow">Step 3 · Control sound</p>
+        <h2>The pause controls the beep rate</h2>
+        <p class="activity">Task · Complete sound_zone(); safe and invalid stay silent</p>
+        <div class="grid-2">
+          <div class="card"><h3>Tip · A building block for a short beep</h3><pre><code class="language-python" data-trim>
+buzzer.duty_u16(BUZZER_DUTY)
+sleep_ms(80)
+buzzer.duty_u16(0)
+sleep_ms(pause_ms)
+          </code></pre><p>Before this block, set <code>pause_ms</code>: 520 for caution, 120 for stop.</p></div>
+          <div class="card"><h3>Task · Special cases first</h3><p>For safe or invalid: switch sound off, wait 250 ms and leave the function with <code>return</code>. The beep block must not run afterwards.</p><p><strong>Note:</strong> The starter sets the frequency. Change the pauses here, not the pitch. Keep away from ears.</p></div>
+        </div>
+        <p><strong>Task:</strong> In the test block, call <code>sound_zone("caution")</code>, <code>sound_zone("stop")</code>, <code>sound_zone("safe")</code> and <code>sound_zone("invalid")</code> in order. Run each call three times to hear repeated beeps; keep <code>finally</code>.</p>
+        <p class="tiny">Working file: <a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py">starter</a> · Hardware problems: <a href="../../code/day-4/day4_02_buzzer_test.py" download="day4_02_buzzer_test.py">checked isolated buzzer test</a>.</p>
+        <aside class="notes">No new shared explanation: this slide supplies a time-limited beep block while students make the state decisions. Test safe and invalid after a sounding state to expose a missing switch-off. Use RGB only first if noise or sound sensitivity is a concern. The 5 kHz base frequency is already configured.</aside>
+      </section>
+
+      <section class="project-step" id="implement-measurement">
+        <p class="eyebrow">Step 4 · Real measurements</p>
+        <h2>Reuse the measurement function you already tested</h2>
+        <p class="activity">Task · Complete measure_distance_cm() in the <a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py">starter</a> using the Day 4 example</p>
+        <div class="card"><p>Copy only the body of <code>measure_distance_cm()</code> from the <a href="../../code/day-4/day4_01_distance_sensor.py" download="day4_01_distance_sensor.py">Day 4 test</a>. Keep the starter's imports, setup and loop unchanged; all constants are already provided.</p></div>
+        <div class="grid-2">
+          <div class="card"><h3>Note · Keep these safeguards</h3><p>10 µs trigger pulse; <code>time_pulse_us()</code> with a timeout; <code>None</code> for a negative result; halve the outward-and-return journey when converting.</p><p>Change wiring only with USB disconnected; keep the Echo divider.</p></div>
+          <div class="card"><h3>Task · Test measurement on its own</h3><pre><code class="language-python" data-trim>
+for attempt in range(10):
+    print(measure_distance_cm())
+    sleep_ms(100)
+          </code></pre><p>Run inside the test block, once with a flat target and once without a usable echo. Expect: distance or <code>None</code>, no freezing.</p></div>
+        </div>
+        <aside class="notes">Reuse the specialized sensor control from the working example rather than inventing it. The starter now also includes SPEED_OF_SOUND_CM_PER_US. These ten readings still replace the main loop inside try; finally remains unchanged. Invalid readings must not be returned as 0 cm.</aside>
+      </section>
+
+      <section class="project-step" id="integrate-parking">
+        <p class="eyebrow">Step 5 · Put it together</p>
+        <h2>Now connect your tested functions</h2>
+        <p class="activity">Task · Restore the main loop inside try</p>
+        <pre><code class="language-python" data-trim>
+while True:
+    distance = measure_distance_cm()
+    zone = classify_distance(distance)
+    print("Distance:", distance, "Zone:", zone)
+    show_zone(zone, distance)
+    # sound_zone(zone)  # enable only after the colour test
+    sleep_ms(100)
+        </code></pre>
+        <p><strong>Task:</strong> Check distance, state and colour first. Only then remove the first <code>#</code> before <code>sound_zone(zone)</code> and check the beep rate.</p>
+        <div class="callout"><p><strong>Note:</strong> Indent the loop under <code>try:</code>. Keep the existing <code>finally</code> block below it unchanged. Stop with <code>Ctrl+C</code>; pixels and buzzer must switch off.</p></div>
+        <p class="tiny">Your <a href="../../code/day-5/day5_01_parking_assistant_1_starter.py" download="day5_01_parking_assistant_1_starter.py">starter working copy</a> remains the project. The next slide guides the full check.</p>
+        <aside class="notes">Replace earlier isolated tests with this loop rather than leaving them in front of it. Sound is commented out for the first integration run. The 100 ms delay prevents rapid printing and spaces sensor triggers while sound is disabled. No further whole-class lesson.</aside>
       </section>
 
       <section id="shutdown-tests">
         <p class="eyebrow">Test evidence</p>
         <h2>Normal, boundary, invalid, shutdown</h2>
-        <p class="activity">Test the product · Record actual results</p>
+        <p class="activity">Task · Run every written test and record the actual result</p>
         <table class="compact-table">
           <thead><tr><th>Test</th><th>Input/setup</th><th>Expected</th></tr></thead>
           <tbody>
@@ -417,14 +474,14 @@ while True:
 
       <section>
         <p class="eyebrow">Scope</p>
-        <h2>One reliable improvement</h2>
-        <p class="activity paper">On paper · Choose only after the baseline passes</p>
-        <div class="grid-3">
+        <h2>Possible improvements</h2>
+        <p class="activity">Task · Extend only after the baseline passes every test</p>
+        <div class="callout warning" style="margin-top: 0.7em;"><p>If you have time, add one or more of the features below to your parking assistant.</p></div><div class="grid-3">
           <div class="card"><h3>Distance bar</h3><p>Fill more pixels as the object approaches.</p></div>
           <div class="card"><h3>Mute mode</h3><p>Keep visual warnings while silencing sound.</p></div>
           <div class="card"><h3>Self-test</h3><p>Show each colour and play one quiet tone at startup.</p></div>
         </div>
-        <div class="callout warning" style="margin-top: 0.7em;"><p>If time becomes short, cut the improvement—not required tests or safe cleanup.</p></div>
+
         <aside class="notes">
           This is the TEALS cut-list principle. One finished feature is better evidence
           than several unfinished changes.
@@ -434,7 +491,7 @@ while True:
       <section>
         <p class="eyebrow">Final demonstration</p>
         <h2>Three minutes of evidence</h2>
-        <ol>
+        <p><strong>Task:</strong> Prepare a short final presentation of your parking assistant. Cover the points below. Highlight your own improvements and the challenges you overcame!</p><ol>
           <li>State the user problem and prototype limitation.</li>
           <li>Demonstrate safe, caution, stop, and invalid.</li>
           <li>Show one exact boundary test.</li>

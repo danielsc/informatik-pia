@@ -51,7 +51,7 @@ Endlosschleife. Baut und testet jeweils eine Schicht:
 2. Führt den Buzzer-Test von Tag 4 und danach den Abstandstest erneut aus.
    Der Buzzer ist schon aufgebaut; ihr prüft bestehende Teile, statt neu zu bauen.
 3. Stoppt das Programm, trennt USB und prüft die beibehaltenen `DIN`-, Versorgungs- und GND-Verbindungen
-   des NEOPS8 mit VBUS / 5 V und drei Male–Female-Kabeln. Sensor und RGB-Modul
+   des NEOPS8 mit VBUS / 5 V und drei Stecker-Buchse-Kabeln. Sensor und RGB-Modul
    bleiben außerhalb des Breadboards. Führt den RGB-Farbtest von Tag 3 aus.
 4. Stoppt das Programm und vergleicht den gesamten Aufbau mit der
    Verbindungstabelle im abschließenden HTML-Diagramm. Lasst 5 V, 3.3 V, den
@@ -98,6 +98,16 @@ Die Starterdatei enthält bewusst bereits Imports, Pin-Konfiguration, Aufräumen
 und Funktionsnamen. Ihr ergänzt die Logik mit bereits behandelten Konzepten:
 Bedingungen, Funktionen, Rückgabewerte, Schleifen und Dictionary-Zugriffe.
 
+### Schrittweise im Starter arbeiten
+
+**Aufgabe:** Speichert eine eigene Arbeitskopie. Für die Einzeltests ersetzt ihr vorübergehend nur die `while`-Schleife innerhalb von `try`; der vorhandene `finally`-Block bleibt unverändert. Die [Schritt-für-Schritt-Folien](../../slides/de/day-5.html#/implement-classification) enthalten unterschiedliche Hilfen und Testausschnitte.
+
+1. Ergänzt `classify_distance()`: zuerst `None`, dann 60 cm und 25 cm prüfen. Testet 100, 40, 15 und `None`, außerdem genau 60 und 25.
+2. Ergänzt `show_zone()`: Farbe aus `ZONE_COLOURS` lesen, Pixel füllen und `pixels.write()` aufrufen. Jeden Zustand eine Sekunde anzeigen.
+3. Ergänzt `sound_zone()`: safe und invalid bleiben stumm; caution bekommt 520 ms, stop 120 ms Pause nach einem 80-ms-Ton. Jeden Zustand dreimal testen.
+4. Übernehmt den Inhalt von `measure_distance_cm()` aus dem [Tag-4-Sensortest](../../code/day-4/day4_01_distance_sensor_de.py). Die Konstanten sind im Starter vorhanden. Zehn Messungen mit Ziel und zehn ohne brauchbares Echo prüfen; Zeitbegrenzung und `None` beibehalten.
+5. Stellt die Hauptschleife wieder her. Zunächst `sound_zone(zone)` auskommentieren und pro Durchlauf `sleep_ms(100)` verwenden. Erst nach geprüfter Messung, Klassifizierung und Farbe den Ton einschalten. Danach alle schriftlichen Tests durchführen.
+
 ## 4. Gefordertes Verhalten
 
 - Verwendet benannte Konstanten für Pins und Grenzwerte.
@@ -127,8 +137,8 @@ das gesamte Programm neu.
 
 ## 6. Produkt-Challenge
 
-Wenn die Ausgangsversion alle Tests besteht, wählt **eine** sinnvolle
-Verbesserung:
+Wenn die Ausgangsversion alle Tests besteht, ergänzt bei verbleibender Zeit **eine oder mehrere** sinnvolle
+Verbesserungen:
 
 - eine Abstandsanzeige, bei der mehr Pixel leuchten, je näher das Hindernis
   kommt;
@@ -144,7 +154,7 @@ Verbesserung ist besser als fünf unfertige Ideen.
 
 ## 7. Abschlusspräsentation
 
-Jedes Paar hat drei Minuten:
+**Aufgabe:** Bereitet eine kurze Abschlusspräsentation eures Parkassistenten vor. Berücksichtigt die folgenden Punkte und hebt besonders eure eigenen Verbesserungen und gemeisterten Hürden hervor. Jedes Paar hat drei Minuten:
 
 1. Beschreibt das Problem der Nutzenden und die Sicherheitsgrenze.
 2. Demonstriert die Fälle safe, caution, stop und invalid.

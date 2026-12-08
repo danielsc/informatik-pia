@@ -14,7 +14,7 @@ the end of the together phase and the project start; use their staged directions
 **Hardware:** NEOPS8 eight-RGB-LED strip, potentiometer<br>
 ## 1. Meet the RGB module
 
-Keep the Day 2 LED, button and potentiometer in place on the 65-column board.
+Keep the Day 2 LED, button and potentiometer in place on the 63-column board.
 Add only the RGB module and its three cables; the RGB test ignores GP13/GP15.
 
 Look at the physical module first: it has eight individually controllable

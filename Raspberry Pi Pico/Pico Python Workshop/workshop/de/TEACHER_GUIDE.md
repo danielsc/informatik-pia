@@ -43,13 +43,18 @@ gesondert klären. Die 5-V-Prüfung durch die Lehrkraft beginnt jetzt an Tag 3.
   MicroPython-Firmware auf jedem Pico.
 - Führen Sie `code/day-1/day1_01_hello_pico_de.py` an jedem Arbeitsplatz aus.
 - Gleichen Sie jedes Kit mit den Bauteillisten der Tageslektionen ab.
-- Identifizieren Sie den passiven Buzzer. Er hat meist keine versiegelte
-  Unterseite; verlassen Sie sich bei beschrifteten Bauteilen nicht allein auf
-  das Aussehen.
+- Identifizieren Sie den gelieferten Piezo: Reichelt 428982, 80 dB bei
+  5.000 Hz / 5 Vpp, Ø13,8 mm. Der BC337-25 (M04-150) wird mit flacher Seite
+  nach vorn, Beinen nach unten als C–B–E gezeigt. Datenblatt und tatsächliche
+  Markierung abgleichen; die frühere S8050-Ausrichtung nicht übernehmen.
+- Prüfen Sie den aktualisierten Musteraufbau samt Hörtest vor dem Unterricht:
+  1 kΩ an der Basis und ein zusätzlicher 1 kΩ parallel zum Piezo.
+  Der Bauteiltest verwendet 80-ms-Töne bei 50 % Tastgrad und kann laut sein.
 - Prüfen Sie `220 Ω`, `1 kΩ`, `2 kΩ` und `10 kΩ`; nicht jedes Kit enthält
   2 kΩ. Bereiten Sie gegebenenfalls die dokumentierte Alternative aus zwei
-  1-kΩ-Widerständen in Reihe vor.
-- Packen Sie zehn Male–Female-Kabel pro Kit (sieben genutzt, drei Reserve).
+  1-kΩ-Widerständen in Reihe vor. Pro Kit werden regulär drei 1-kΩ-Widerstände
+  benötigt, bei dieser Teileralternative fünf.
+- Packen Sie zehn Stecker-Buchse-Kabel pro Kit (sieben genutzt, drei Reserve).
   Prüfen Sie verlötete Modul-Header vor dem Anschluss von RGB und HC-SR04
   außerhalb des Breadboards.
 - Drucken Sie eine Darstellung der physischen Pico-Pinbelegung aus oder zeigen
@@ -305,8 +310,11 @@ Zerlegung, Datenkette, Konfigurationszugriff und Abschalten. Den Farbzugriff
 ohne Hardware mit Local Python 3 üben; Klassifizierungstests vorhersagen,
 ohne unfertige Starterfunktionen aufzurufen. Folie 14 beendet die gemeinsame
 Phase. Teams prüfen und testen die vorhandene Schaltung selbstständig;
-Folie 21 startet die Umsetzung des Parkassistenten mit dem Starter.
-Umsetzung, Nachweise und Präsentation folgen im jeweiligen Teamtempo.
+Folie 20 startet die Umsetzung des Parkassistenten mit dem Starter.
+Folien 22–26 führen durch Klassifizierung, Farbe, Ton, Messung und Integration;
+Folie 27 weist die schriftlichen Tests zu, Folie 29 die Abschlusspräsentation.
+Alle Schritte folgen im jeweiligen Teamtempo. Für Einzeltests wird nur die
+Schleife innerhalb von `try` ersetzt; `finally` bleibt erhalten.
 
 Mindestanforderungen:
 
@@ -375,7 +383,7 @@ Am Ende jedes Tages:
 - PWM und RGB-LEDs ausschalten;
 - USB trennen;
 - normale LED, Taster, Potentiometer und später RGB-Modul an ihren bisherigen
-  Positionen auf dem Board mit 65 Spalten behalten und über die Tage erweitern;
+  Positionen auf dem Board mit 63 Spalten behalten und über die Tage erweitern;
 - geschützten Sensor und Buzzer an Tag 4 ergänzen, ohne Tag 3 abzubauen;
   5 V und 3.3 V getrennt halten und vor USB von der Lehrkraft prüfen lassen;
 - Bauteile zählen und Widerstände nach Werten getrennt aufbewahren.

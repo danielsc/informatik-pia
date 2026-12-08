@@ -68,11 +68,16 @@ Deutsche Schaltpläne: [NEOPS8](../../diagrams/rgb8-module-de.html) und
 
 ### 06 · Passive buzzer
 
-[![Passive buzzer connected through an S8050 transistor driver](../../diagrams/passive-buzzer.png)](../../diagrams/passive-buzzer.html)
+[![Passive buzzer connected through a BC337-25 transistor driver](../../diagrams/passive-buzzer.png)](../../diagrams/passive-buzzer.html)
 
-The buzzer test deliberately keeps each sound short and uses a low duty value.
-The physical buzzer must use the 1 kΩ base resistor and S8050 transistor driver
-shown in the diagram. Do not connect the physical buzzer directly to GP14 and
+The component test uses 80 ms tones at 4,000, 5,000 and 6,000 Hz with 50% duty.
+It may be loud; project examples retain a lower duty value.
+The physical buzzer must use the 1 kΩ base resistor and BC337-25 transistor driver
+shown in the diagram, plus an additional 1 kΩ resistor across the piezo.
+Use the purchased Reichelt 428982 piezo and BC337-25 (M04-150):
+flat face toward you, leads down, C–B–E. Piezo contacts span five hole
+positions (four pitches), d53 to d57. Do not copy the former S8050 orientation.
+The updated physical sample and listening test remain outstanding. Do not connect the physical buzzer directly to GP14 and
 do not hold it near an ear.
 
 ### 07 · Distance sensor
@@ -86,7 +91,7 @@ kit has no 2 kΩ resistor, use two 1 kΩ in series for the lower divider leg,
 with a separate 1 kΩ upper leg; get an unplugged check against the
 [alternative connection reference](../../workshop/en/WIRING_AND_SAFETY.md#hc-sr04-distance-sensor-safer-echo-connection).
 
-Resistors and the S8050 transistor do not receive software commands of their
+Resistors and the BC337-25 transistor do not receive software commands of their
 own. They are tested as part of the external-LED, button, buzzer, and sensor
 circuits where they limit current, establish a known input level, switch the
 buzzer supply, or protect the Echo input.

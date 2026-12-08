@@ -7,7 +7,9 @@ Verbindungstabelle unter dem skalierbaren HTML-Diagramm.
 
 ## Regeln für jeden Aufbau
 
-Das Kurs-Breadboard hat **65 waagerechte Lochspalten**. Lasst fertige Bauteile
+Das Breadboard aus der Einkaufsliste ist Reichelt **282600**: **63 nummerierte Kontaktspalten**, je zehn Löcher, sowie **50 Löcher je Stromschienenreihe** (insgesamt 830 Kontakte). Die Stromschienen zeigen Fünfergruppen mit Lücken; an allen vier Ecken ist Platz für +/− statt für je 2 × 2 Löcher. Diese Zeichen sind keine Steckkontakte. Eine sichtbare Lücke beweist keine elektrische Unterbrechung; Schienenverbindungen nur stromlos mit dem Multimeter prüfen.
+
+Das Kurs-Breadboard hat **63 waagerechte Kontaktspalten**. Lasst fertige Bauteile
 stecken und erweitert den Aufbau über die Tage anhand des vollständigen
 Diagramms der jeweiligen Stufe. Einzelne Lehrkraft-Testdiagramme verlangen
 keinen Abbau der Schülerschaltung. Vor der externen LED an Tag 1 gilt:
@@ -52,7 +54,7 @@ physische Kontakte teilen sich niemals ein Loch.
    etwas einsetzt.
 2. **Pico ausrichten.** Richtet ihn wie im Kursdiagramm mit USB links aus.
 3. **Bauteile platzieren.** Setzt Taster, LED und Transistor wie gezeigt ein.
-   Lasst HC-SR04 und RGB-Modul außerhalb des Breadboards. Male–Female-Kabel
+   Lasst HC-SR04 und RGB-Modul außerhalb des Breadboards. Stecker-Buchse-Kabel
    verbinden die Buchsen mit Modul-Stiftkontakten und die Stecker mit
    Breadboard-Löchern. Lasst die Schallöffnungen des Sensors frei.
 4. **Stromversorgung und Masse verbinden.** Eine farbige Schiene führt erst
@@ -61,7 +63,7 @@ physische Kontakte teilen sich niemals ein Loch.
 5. **Signalkabel und Widerstände ergänzen.** Folgt jeder farbigen Route von
    einem Punkt zum nächsten. Verwendet die HTML-Verbindungstabelle, wenn eine
    Route schwer zu erkennen ist.
-6. **Polarität und Richtung prüfen.** Achtet auf LED `A/K`, Transistor `E/B/C`,
+6. **Polarität und Richtung prüfen.** Achtet auf LED `A/K`, Transistor `C/B/E`,
    die Pin-Namen des Sensors und `DIN`, `4–7VDC`, `GND` am NEOPS8.
 7. **Bei getrennter Stromversorgung gegenseitig prüfen.** Lest die
    Verbindungstabelle laut vor, während die andere Person auf jeden physischen
@@ -221,7 +223,7 @@ Prüft am echten Streifen immer die gedruckten Namen.
 
 Die Beispiele verwenden bewusst niedrige RGB-Werte, um Blendung und
 Stromaufnahme zu verringern.
-Verwendet drei Male–Female-Kabel, damit das Modul außerhalb des Breadboards
+Verwendet drei Stecker-Buchse-Kabel, damit das Modul außerhalb des Breadboards
 bleibt. Für Pixel Pet verwendet das vollständige
 [RGB-und-Potentiometer-Diagramm](../../diagrams/neopixel-and-potentiometer-de.html):
 
@@ -229,18 +231,27 @@ bleibt. Für Pixel Pet verwendet das vollständige
 
 ## Passiver Buzzer mit Transistortreiber
 
+Verwendet den **passiven Piezo-Signalgeber Reichelt 428982**, Ø13,8 mm, 80 dB bei 5.000 Hz / 5 Vpp, und den **BC337-25 (M04-150)**. Die Zeichnung zeigt den BC337-25 bei Blick auf die flache Seite, Beine nach unten: **C–B–E**. Nicht die frühere S8050-Ausrichtung übernehmen. Die Piezo-Beine sitzen in **d53 und d57**: fünf Lochpositionen einschließlich der beiden Enden, also vier Rasterabstände. Nicht gewaltsam einstecken.
+
+Zusätzlich zum 1-kΩ-Basiswiderstand liegt ein **zweiter 1-kΩ-Widerstand parallel zum Piezo**, zwischen Plus und Minus. Er ermöglicht den Ladungsausgleich, wenn der Transistor ausschaltet; er ersetzt den Basiswiderstand nicht. Beim eingeschalteten Transistor fließen durch diesen Parallelwiderstand ungefähr 5 mA; ein 0,25-W-Widerstand genügt.
+
+**Vor dem Einschalten:** BC337-Kollektor an Piezo-Minus, Emitter an GND, Basis über 1 kΩ an GP14; Piezo-Plus an VBUS / 5 V; Parallelwiderstand vorhanden. GP14 ist der physische Pico-Pin 19. Datenblatt und tatsächliche Bauteilmarkierung abgleichen. Der aktualisierte physische Musteraufbau samt Hörtest ist noch ausstehend.
+
 Baut nach dem
 [skalierbaren Diagramm für den passiven Buzzer](../../diagrams/passive-buzzer-de.html)
 in [Tag 4](day-4-make-it-sense.md#3-testet-den-passiven-buzzer).
 
+[![Piezo mit BC337-25, C–B–E, Basiswiderstand und zusätzlichem Parallelwiderstand](../../diagrams/passive-buzzer-de.png)](../../diagrams/passive-buzzer-de.html)
+
 | Von | Über | Nach |
 |---|---|---|
-| GP14 | 1-kΩ-Widerstand | S8050-Basis `B` |
-| VBUS / 5 V | passiver Buzzer | S8050-Kollektor `C` |
-| S8050-Emitter `E` | GND-Schiene | Pico GND |
+| GP14 | 1-kΩ-Widerstand | BC337-25-Basis `B` |
+| VBUS / 5 V | passiver Buzzer | BC337-25-Kollektor `C` |
+| Piezo Plus | zusätzlicher 1-kΩ-Parallelwiderstand | Piezo Minus / Kollektor C |
+| BC337-25-Emitter `E` | GND-Schiene | Pico GND |
 
 Steuert den Buzzer nicht direkt über einen GPIO an. Prüft vor dem Einsetzen des
-Transistors die im Diagramm gezeigte flache Seite und die Reihenfolge `E/B/C`.
+Transistors die im Diagramm gezeigte flache Seite und die Reihenfolge `C/B/E`.
 
 ## HC-SR04-Abstandssensor: sicherere Echo-Verbindung
 
@@ -263,7 +274,7 @@ Spannungsteiler:
 Der Spannungsteiler erzeugt ungefähr `5 V × 2/(1+2) = 3.33 V`. Eine Lehrkraft
 sollte jede stromlose Sensorschaltung prüfen, bevor USB verbunden wird.
 
-Lasst den Sensor mit vier Male–Female-Kabeln außerhalb des Breadboards.
+Lasst den Sensor mit vier Stecker-Buchse-Kabeln außerhalb des Breadboards.
 Lest die tatsächlichen Pin-Beschriftungen: Vertauschte Trig- und Echo-Kabel
 verhindern eine Messung.
 

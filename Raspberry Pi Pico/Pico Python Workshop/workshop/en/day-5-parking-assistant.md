@@ -91,6 +91,16 @@ The starter deliberately supplies imports, pin setup, cleanup, and function
 names. Students complete logic using concepts already taught: conditions,
 functions, return values, loops, and dictionary lookups.
 
+### Work through the starter in stages
+
+**Task:** Save your own working copy. For isolated tests, temporarily replace only the `while` loop inside `try`; keep the existing `finally` block unchanged. The [step-by-step slides](../../slides/en/day-5.html#/implement-classification) provide varied support and test fragments.
+
+1. Complete `classify_distance()`: check `None` first, then 60 cm and 25 cm. Test 100, 40, 15 and `None`, plus exactly 60 and 25.
+2. Complete `show_zone()`: read the colour from `ZONE_COLOURS`, fill pixels and call `pixels.write()`. Show each state for one second.
+3. Complete `sound_zone()`: safe and invalid stay silent; caution uses a 520 ms pause, stop 120 ms after an 80 ms beep. Test each state three times.
+4. Copy the body of `measure_distance_cm()` from the [Day 4 sensor test](../../code/day-4/day4_01_distance_sensor.py). The starter supplies the constants. Check ten readings with a target and ten without a usable echo; retain the timeout and `None`.
+5. Restore the main loop. Comment out `sound_zone(zone)` first and use `sleep_ms(100)` per iteration. Enable sound only after measurement, classification and colour work. Then run all written tests.
+
 ## 4. Required behaviour
 
 - Use named constants for pins and thresholds.
@@ -134,7 +144,7 @@ unfinished ideas.
 
 ## 7. Final demonstration
 
-Each pair has three minutes:
+**Task:** Prepare a short final presentation of your parking assistant. Cover the points below and highlight your own improvements and the challenges you overcame. Each pair has three minutes:
 
 1. State the user problem and safety limitation.
 2. Demonstrate safe, caution, stop, and invalid cases.

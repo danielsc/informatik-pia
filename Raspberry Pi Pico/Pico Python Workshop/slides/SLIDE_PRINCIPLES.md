@@ -43,7 +43,7 @@ The same slide numbers apply to English and German:
 | 2 | 3 | 21: add/test button, then potentiometer | 31: three-round reaction game |
 | 3 | 3 | 18: add/test the NEOPS8 strip | 23: Pixel Pet |
 | 4 | 3 | 16: build/test protected sensor, then buzzer | 22: Proximity Alarm |
-| 5 | 3 | 14: inspect/retest the retained circuit | 21: Parking Assistant implementation |
+| 5 | 3 | 14: inspect/retest the retained circuit | 20: Parking Assistant implementation |
 
 Keep this map current when changing slide order, along with semantic quiz
 review targets. Audit visible directions and presenter notes, not just headings.
@@ -76,6 +76,8 @@ Password-granting exit tickets are unaffected.
 Day 3 has 33 slides and Day 4 has 26, with matching order in both languages.
 The removed Echo-divider review slide's semantic ID now belongs to the
 retained sensor-build slide, where the protection is still stated visibly.
+
+Day 5 now has 31 slides in both languages: overview 3, independent-work transition 14 and main-project launch 20. The former voltage-review slide 16 is removed; its safety checks remain at the full diagram and component checks. Implementation is split across slides 22–26: classification, colour, sound, measurement and integration. Each uses an explicit Task label (Aufgabe in German), with tips/notes separated, a starter download, isolated tests and retained cleanup. Slide 27 assigns the written tests; optional improvements and presentation preparation follow at 28–29. Semantic quiz targets parking-states, isolated-tests and shutdown-tests are retained.
 
 ## 1. Write for students in the room
 
@@ -160,7 +162,7 @@ For each circuit:
 Combined circuits must be introduced as layered builds. Students retest each
 known-working layer before running the combined program.
 
-Use additive hardware transitions across days on the classroom's 65-column
+Use additive hardware transitions across days on the classroom's 63-column
 breadboard. Introduce builder/checker roles before the Day 1 LED build. If a later task needs a
 component that is already connected safely, keep it in place and add the next
 component around it. Explicitly say when the current program ignores connected

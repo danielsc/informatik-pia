@@ -1,5 +1,38 @@
 # Wiring Diagram Quality Rubric
 
+## Current audit: purchased 63-column board and piezo driver
+
+The 26 bilingual circuit drawings, canonical template and component gallery
+now use the purchased 830-contact board: **63 × 10 terminal holes plus four
+rows of 50 rail holes**. Each rail row has ten groups of five, one-position
+gaps between groups, and unperforated corner sign areas. Visible gaps do not
+establish electrical rail continuity; verify the sample unplugged.
+
+The purchased piezo is Reichelt 428982, Ø13.8 mm, 80 dB at 5 kHz / 5 Vpp.
+Its contacts span five hole positions including endpoints: d53 (+) to d57
+(−), four pitches. The BC337-25 (user-supplied identifier M04-150) replaces
+the former S8050 drawing: flat face toward the viewer, leads down **C–B–E**.
+The supplier-linked CDIL datasheet confirms that orientation; check the
+actual supplied manufacturer. Collector is column 61, base 62, emitter 63.
+The additional **1 kΩ across the piezo** provides charge equalization; the
+separate 1-kΩ base resistor and protected HC-SR04 divider are retained.
+
+All 26 circuits pass structure, endpoints, routing and rail-stripe checks;
+the template passes its six geometry checks, and the gallery checker checks
+the rendered transistor terminal labels and piezo lead spacing. Breadboard
+net checks cover separate supplies, GPIO isolation, prior-stage continuity,
+collector/base/emitter, the parallel resistor and the protected Echo node.
+PNG previews use Chromium and the complete SVG viewBox.
+
+Critical schematic categories are **4/4**. Physical-reference resemblance,
+buildability and dense full-board readability remain **3/4**: supplied
+component fit, actual pin identification, rail continuity and the physical
+listening test are still outstanding. The 5 kHz nominal resonance does not
+mean other frequencies cannot produce sound. Diagnostics use brief 80 ms
+tones at 4/5/6 kHz with 50% duty and an explicit sound warning; project
+programs retain their lower duty setting. Do not equate these schematic
+checks with a successful hardware test.
+
 ## Current audit: actual 6 × 6 mm button
 
 The canonical `component-button-6mm` now has a **6 × 6 mm body**, not the
@@ -82,7 +115,7 @@ hardware arrangement is not a rubric result or a completed physical test.
 The eight diagrams containing a potentiometer now use the original canonical
 3386P 10 kΩ symbol (`104 × 108 px`) at `(1001,202.5)`. Every later stage retains
 this placement. Pin 3 reaches 3.3 V, pin 2 reaches GP26/ADC0, and pin 1 reaches
-GND, each through its own strip and separate jumper hole. The 65-column board,
+GND, each through its own strip and separate jumper hole. The 63-column board,
 all GPIO assignments and all other component placements remain unchanged.
 
 Structure, endpoints, routing and rail stripes are checked for these eight
@@ -93,7 +126,7 @@ unplugged check with the actual part. Required electrical/safety categories
 remain 4; physical-reference resemblance and buildability are 3 because the
 visible lead extension is illustrative, not a manufacturer lead-length claim.
 
-## Previous audit: 65-column incremental workshop build
+## Previous audit: 63-column incremental workshop build
 
 This audit supersedes the earlier shortened-board and isolated student-circuit
 audits. The typography revision renders all 13 standalone diagrams and the
@@ -117,7 +150,7 @@ the previous audit's pixel-difference comparison between separate captures.
 | 3 | Pico pin accuracy | Official 40-pad order, GPIO names and physical pins agree with code | **4** |
 | 4 | Breadboard buildability | Distinct visible hole contacts, traceable paths and plausible component orientation | 3 |
 | 5 | Component accuracy | Canonical dimensions, resistor bands/values, polarity and terminal names | **4** |
-| 6 | Interaction/orientation clarity | Button pairs/states, ADC pin 2, NEOPS8 DIN versus DOUT and spare GND, sensor pins and transistor E/B/C are explicit | **4** |
+| 6 | Interaction/orientation clarity | Button pairs/states, ADC pin 2, NEOPS8 DIN versus DOUT and spare GND, sensor pins and transistor C/B/E are explicit | **4** |
 | 7 | Readability | Legible labels without collisions or ambiguous crossings; colour has text support | 3 |
 | 8 | Safety | USB disconnection, 3.3 V-only GPIO, protected LED/Echo/buzzer, separate supplies and common ground | **4** |
 | 9 | Accessibility/portability | Inline SVG, title/description/ARIA, print CSS, caption and exact HTML table | 3 |
@@ -132,10 +165,10 @@ noncanonical component scaling, and failure to render and inspect.
 
 | Check | Result |
 |---|---|
-| Horizontal columns | Exactly **65** in all four hole fields of every one of the 15 HTML files |
-| Horizontal pitch | **26 px**, unchanged; all field rectangles `x=78`, width `1690` |
-| First/last hole | `x=91` / `x=1755`; no partial extra horizontal column |
-| Breadboard bounds | `x=38`, `y=96`, width `1774`, height `500` |
+| Horizontal columns | Exactly **63** in each terminal field of all 26 course diagrams; **50** holes per rail row |
+| Horizontal pitch | **26 px**; terminal fields `x=78`, width `1638`; rail fields `x=130`, width `1534`, five holes every `156 px` |
+| First/last hole | Terminal `x=91` / `1703`; rail `x=143` / `1651`; no corner sockets |
+| Breadboard bounds | `x=38`, `y=96`, width `1722`, height `500` |
 | Rows and channel | a–j bottom-to-top; complete five-hole fields on opposite sides of the channel |
 | Rails | Blue above red in both banks; two complete rows; stripe spacing **13.5 px**, no error |
 | Pico centring | Centre `y=346`, offset **0 px** |
@@ -169,7 +202,7 @@ Coordinates below are native SVG coordinates, independent of preview height.
 | Day 2 knob | 3386P `(1001,148.5)`; pin 3 `(1027,229.5)` / i37; pin 2 `(1053,256.5)` / h38; pin 1 `(1079,229.5)` / i39; unchanged jumper holes connect to 3.3 V, GP26 strip `(325,229.5)` and GND |
 | Day 3 RGB | Off-board NEOPS8 `(546,-190)`; DIN directly to GP16 j20; lower GND to top GND rail; upper GND unused; 4–7VDC cable to bottom VBUS / 5 V rail |
 | Day 4 sensor | Off-board HC-SR04 `(1005,-150)`; VCC/Trig/Echo strips `1131/1157/1183`; 1 kΩ `(1183,217.5)` and 2 kΩ `(1287,244.5)`; GP18 junction `x=1287`; Trig GP19 pin 25 / Echo GP18 pin 24 |
-| Day 4 buzzer | Buzzer `(1446,251.5)`; S8050 `(1610,214.5)` with E/B/C strips `1651/1677/1703`; 1 kΩ base resistor `(1573,433.5)`; GP14 pin 19; positive strip `1495`, collector strip `1547` |
+| Day 4 buzzer | Piezo `(1405,251.5)`, d53 (+) / d57 (−); BC337-25 `(1610,214.5)` with C/B/E strips `1651/1677/1703`; 1 kΩ base resistor `(1573,433.5)`; 1 kΩ parallel resistor `(1443,433.5)`; GP14 pin 19; positive strip `1443`, collector strip `1547` |
 | Day 5 final | Identical complete circuit to the Day 4 buzzer/proximity build; nothing removed or moved |
 
 `ordinary-led → button-and-led → potentiometer-and-led → rgb8-module →
@@ -179,7 +212,7 @@ lead, jumper, endpoint and contact dot at exactly the same coordinate.
 The later programs may ignore retained inputs/outputs.
 Only `button-only` and `potentiometer-only` remain isolated teacher tests;
 `onboard-led` and `breadboard-connectivity` intentionally have no external
-circuit. All still depict the same 65-column board.
+circuit. All still depict the same 63-column board.
 
 The button's former blue jumper above the resistor is gone. GP13 is on
 the right-hand B pair and shares a five-hole strip with the resistor's right
@@ -201,8 +234,8 @@ red/blue contact dots identify actual power/signal roles.
   remains subject to the explicitly documented physical test.
 - HC-SR04 uses VBUS **5 V**; raw Echo passes through **1 kΩ**, then the GP18
   junction with **2 kΩ to GND**. Trig is GP19. No direct 5 V Echo-to-GPIO wire.
-- GP14 reaches S8050 **B through 1 kΩ**; buzzer + uses 5 V, − uses C, E uses
-  GND. Visible E/B/C and +/− labels are outside their connector dots.
+- GP14 reaches BC337-25 **B through 1 kΩ**; buzzer + uses 5 V, − uses C, E uses
+  GND. Visible C/B/E and +/− labels are outside their connector dots.
 - Top red is 3.3 V, bottom red becomes 5 V when NEOPS8 is
   added. The VBUS perimeter feed is separate from 3V3. Both used ground rails
   have visible Pico feeds. Unused rails are identified as unpowered.
@@ -237,7 +270,7 @@ The gallery also passes the component-library checker.
 
 ### Honest presentation and hardware limitations
 
-The 3/4 scores reflect a long 65-column board, schematic extended component
+The 3/4 scores reflect a long 63-column board, schematic extended component
 leads, and fine canonical silkscreen/component detail, not unresolved electrical
 or geometry errors. The potentiometer body covers unused upper holes and its
 leads are shown extended to separate visible rail/ADC contacts. Module cable
@@ -277,9 +310,9 @@ solely footer space: no board/route/module is scaled or cropped.
 The wire legend is split into two columns below the VBUS perimeter route.
 Safety checks are specific to installed parts, with a second line for combined
 builds. The LED's long A/short K, active-high button/pull-down, knob/RGB 3.3 V,
-RGB IN direction, protected Echo path and buzzer E/B/C/base-resistor checks
+RGB IN direction, protected Echo path and buzzer C/B/E/base-resistor checks
 remain explicit. Early/isolated stages no longer list uninstalled sensor or
-buzzer checks. Component micro-labels are unchanged; essential E/B/C and
+buzzer checks. Component micro-labels are unchanged; essential C/B/E and
 polarity information is repeated in larger callouts/checks instead.
 
 Browser bounding-box checks found **zero clipped visible text, zero

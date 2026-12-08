@@ -7,7 +7,9 @@ diagram.
 
 ## Rules for every build
 
-The classroom board has **65 horizontal hole columns**. Keep completed parts
+The shopping-list breadboard is Reichelt **282600**: **63 numbered terminal columns**, ten holes each, plus **50 holes per power-rail row** (830 contacts in total). The rails have groups of five holes with gaps; all four corners reserve space for +/− instead of 2 × 2 holes. These signs are not sockets. A visible gap does not prove an electrical break; check rail continuity with a meter only while unplugged.
+
+The classroom board has **63 horizontal terminal columns**. Keep completed parts
 in place and extend the build across days, using the full diagram for the
 current stage. Isolated teacher-test diagrams are not instructions to dismantle
 the student circuit. Introduce the builder/checker procedure before Day 1's
@@ -57,7 +59,7 @@ one hole.
    visibly connects it to Pico `3V3(OUT)`, `VBUS`, or `GND`.
 5. **Add signal wires and resistors.** Follow each coloured route from one dot
    to the next. Use the HTML connection table when a route is hard to see.
-6. **Check polarity and direction.** Look for LED `A/K`, transistor `E/B/C`,
+6. **Check polarity and direction.** Look for LED `A/K`, transistor `C/B/E`,
    sensor pin names, and the NEOPS8's `DIN` input.
 7. **Partner-check while unplugged.** Read the connection table aloud while a
    partner points to each physical contact.
@@ -218,17 +220,26 @@ For Pixel Pet, use the complete
 
 ## Passive buzzer with transistor driver
 
+Use the **passive piezo sounder Reichelt 428982**, Ø13.8 mm, 80 dB at 5,000 Hz / 5 Vpp, and the **BC337-25 (M04-150)**. The drawing shows the BC337-25 facing its flat side, leads down: **C–B–E**. Do not copy the former S8050 orientation. The piezo leads use **d53 and d57**: five hole positions including both ends, or four pitches. Do not force the leads into the board.
+
+In addition to the 1 kΩ base resistor, a **second 1 kΩ resistor goes across the piezo**, between positive and negative. It provides charge equalization when the transistor switches off; it does not replace the base resistor. With the transistor on, this parallel resistor carries about 5 mA; a 0.25 W resistor is sufficient.
+
+**Before power:** BC337 collector to piezo negative, emitter to GND, base through 1 kΩ to GP14; piezo positive to VBUS / 5 V; parallel resistor present. GP14 is physical Pico pin 19. Check the datasheet against the actual part marking. The updated physical sample build and listening test remain outstanding.
+
 Build from the
 [scalable passive-buzzer diagram](../../diagrams/passive-buzzer.html) in
 [Day 4](day-4-make-it-sense.md#3-test-the-passive-buzzer).
 
+[![Piezo with C–B–E BC337-25, base resistor and additional parallel resistor](../../diagrams/passive-buzzer.png)](../../diagrams/passive-buzzer.html)
+
 | From | Through | To |
 |---|---|---|
-| GP14 | 1 kΩ resistor | S8050 base `B` |
-| VBUS / 5 V | passive buzzer | S8050 collector `C` |
-| S8050 emitter `E` | GND rail | Pico GND |
+| GP14 | 1 kΩ resistor | BC337-25 base `B` |
+| VBUS / 5 V | passive buzzer | BC337-25 collector `C` |
+| Piezo positive | additional 1 kΩ parallel resistor | Piezo negative / collector C |
+| BC337-25 emitter `E` | GND rail | Pico GND |
 
-Do not drive the buzzer directly from a GPIO. Check the flat face and `E/B/C`
+Do not drive the buzzer directly from a GPIO. Check the flat face and `C/B/E`
 order shown in the diagram before inserting the transistor.
 
 ## HC-SR04 distance sensor: safer Echo connection
