@@ -4,6 +4,7 @@ import argparse
 import math
 import re
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -20,7 +21,7 @@ REQUIRED_COMPONENTS = {
     "component-rgb8-module",
     "component-neops8",
     "component-passive-buzzer",
-    "component-s8050",
+    "component-bc337",
     "component-hcsr04",
 }
 
@@ -110,6 +111,31 @@ def button_is_six_mm(document):
     return True
 
 
+def bc337_is_cbe(source):
+    match = re.search(r'<symbol\b[^>]*id="component-bc337".*?</symbol>', source, re.S)
+    if not match:
+        return False
+    try:
+        symbol = ET.fromstring(match[0])
+        labels = {
+            (float(element.get("x")), float(element.get("y"))): element.text
+            for element in symbol.findall("text")
+            if "pin-label" in element.get("class", "").split()
+        }
+        leads = {
+            tuple(float(element.get(key)) for key in ("x1", "y1", "x2", "y2"))
+            for element in symbol.findall("line")
+        }
+        return (
+            symbol.get("data-pin-order") == "C,B,E"
+            and symbol.get("data-view") == "flat-face"
+            and labels == {(41, 148): "C", (67, 148): "B", (93, 148): "E"}
+            and leads == {(x, 105, x, 150) for x in (41, 67, 93)}
+        )
+    except (ET.ParseError, TypeError, ValueError):
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Check the Pico workshop SVG component gallery."
@@ -183,6 +209,16 @@ def main():
             all_previews_are_unscaled = False
             break
     checks = {
+        "BC337 flat-face pin order C/B/E": bc337_is_cbe(source),
+        "piezo spans five hole positions": (
+            document.symbol_attributes.get("component-passive-buzzer", {}).get("data-pin-span") == "4"
+            and document.symbol_attributes.get("component-passive-buzzer", {}).get("viewbox") == "0 0 180 145"
+            and {
+                float(attributes["x1"])
+                for tag, attributes in document.symbol_elements.get("component-passive-buzzer", [])
+                if tag == "line" and attributes.get("y1") == "105"
+            } == {38, 142}
+        ),
         "6 mm button body and four exposed paired contacts": button_is_six_mm(document),
         "NEOPS8 distinct from Freenove module": (
             neops8.get("viewbox") == "0 0 442 90"

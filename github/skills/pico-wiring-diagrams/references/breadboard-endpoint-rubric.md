@@ -123,8 +123,12 @@ intentionally has no lesson-specific circuit elements. Its breadboard exposes
 four explicit hole fields so derived diagrams can be checked without treating
 the grid as infinite.
 
-All four fields have exactly 65 horizontal columns: `x=78`, width `1690`,
-hole centres `91 + 26 × column_index` for indices `0` through `64`.
+The terminal fields have exactly 63 columns: `x=78`, width `1638`,
+hole centres `91 + 26 × column_index` for indices `0` through `62`.
+Each rail row has 50 contacts: ten groups of five, separated by one missing
+column, with two missing columns at each end for signs. Rail fields use
+`x=130`, width `1534`; pattern origin `130`, period `156`, hole offsets
+`13,39,65,91,117`. Gaps and corner signs are not valid contact positions.
 Every student stage retains the prior stage's component bodies and electrical
 contacts at the same coordinates. The right button pair and the signal end
 of its 10 kΩ pull-down occupy separate holes in the same connected strip;

@@ -168,10 +168,13 @@ Draw from back to front:
 
 Use a landscape breadboard as the dominant object. Keep component proportions
 close to real hardware. Components should not become oversized teaching icons.
-The workshop hardware has exactly **65 horizontal hole columns**. Every
-terminal field and rail row must show 65 columns at the canonical `26 px`
-horizontal pitch: field `x=78`, width `1690`, first hole `x=91`, last hole
-`x=1755`. Preserve this geometry in isolated circuits as well as full builds;
+The workshop hardware has exactly **63 horizontal terminal columns**. Every
+terminal field has 63 columns at the canonical `26 px` horizontal pitch:
+field `x=78`, width `1638`, first hole `x=91`, last hole `x=1703`.
+Each power-rail row has 50 holes in ten groups of five, with gaps between
+groups and no sockets in the two-column corner sign areas. Rail fields begin
+at `x=130`, width `1534`; the grouped pattern repeats every `156 px`.
+Preserve this geometry in isolated circuits as well as full builds;
 never widen the board or shrink canonical components to make a circuit fit.
 Plan the complete build first, then reuse the same holes and component
 positions for each student stage: GP15 LED → GP13 button → GP26 knob →

@@ -17,7 +17,7 @@ Anforderungen, Testfälle<br>
 ## Sicherheitskontrolle
 
 Lasst LED, Taster, Potentiometer und RGB-Modul von Tag 3 stecken.
-Erweitert den Aufbau mit 65 Spalten um den geschützten Sensor, danach um
+Erweitert den Aufbau mit 63 Spalten um den geschützten Sensor, danach um
 den Buzzer-Treiber. Bestehende Bauteile nicht versetzen; 3.3 V und 5 V
 nicht miteinander verbinden.
 
@@ -40,7 +40,7 @@ Der lokale Schaltplan ist eine eigene Kursgrafik auf Grundlage dieser Quelle.
 
 Eine Lehrkraft muss die stromlose Schaltung prüfen, bevor USB verbunden wird.
 Holt den HC-SR04, einen 1-kΩ-Widerstand, einen 2-kΩ-Widerstand und vier
-Male–Female-Jumperkabel. Lasst den Sensor außerhalb des Breadboards mit
+Stecker-Buchse-Kabelkabel. Lasst den Sensor außerhalb des Breadboards mit
 freien Schallöffnungen. Die Buchsen passen auf seine Stiftkontakte, die
 Stecker ins Breadboard. Setzt beide Widerstände ein, bevor ihr 5 V verbindet.
 Prüft mit der Anschlusstabelle:
@@ -122,7 +122,7 @@ Trennt USB. Baut die Transistortreiberschaltung aus
 Dort findet ihr die genaue Anschlusstabelle, die Transistorausrichtung und die
 Kontrollen vor dem Einschalten.
 
-![Steckbrettschaltung mit passivem Buzzer und S8050-Transistortreiber](../../diagrams/passive-buzzer-de.png)
+![Steckbrettschaltung mit passivem Buzzer und BC337-25-Transistortreiber](../../diagrams/passive-buzzer-de.png)
 
 Zum Vergleich und als Quellenangabe findet ihr hier die offizielle
 [Freenove-Buzzer-Schaltung](https://docs.freenove.com/projects/fnk0063/en/latest/_images/Chapter07_11.png)
@@ -130,8 +130,10 @@ und die
 [Buzzer-Lektion](https://docs.freenove.com/projects/fnk0063/en/latest/fnk0063/codes/Python/7_Buzzer.html).
 Der lokale Schaltplan ist eine eigene Kursgrafik auf Grundlage dieser Quelle.
 
+Prüft BC337-25 C–B–E, den 1-kΩ-Basiswiderstand und den zusätzlichen 1-kΩ-Widerstand parallel zum Piezo. Die fünf Lochpositionen zwischen den Piezo-Anschlüssen schließen beide Anschlusslöcher ein.
+
 Führt [`code/day-4/day4_02_buzzer_test_de.py`](../../code/day-4/day4_02_buzzer_test_de.py) aus.
-Beginnt mit kurzen Tönen und einem niedrigen PWM-Tastgrad. Eine Teilnahme nur
+Der kurze Bauteiltest spielt 4.000, 5.000 und 6.000 Hz mit 50 % Tastgrad. Der Piezo kann dabei deutlich lauter sein: Abstand zu den Ohren halten. Projektprogramme verwenden danach einen niedrigeren Tastgrad. Eine Teilnahme nur
 mit visuellen Signalen ist immer möglich.
 
 ## 4. Ein Dictionary speichert Einstellungen
@@ -185,7 +187,7 @@ Baut schichtweise:
 2. Lasst den geprüften Sensor-Spannungsteiler und die getestete Buzzer-Schaltung
    an ihren Positionen. Ergänzt nichts; der kombinierte Schaltplan zeigt denselben Aufbau.
 3. Vergleicht jede Verbindung mit der HTML-Tabelle.
-4. Lasst 5 V, Spannungsteiler, Transistor `E/B/C` und gemeinsame Masse von
+4. Lasst 5 V, Spannungsteiler, Transistor `C/B/E` und gemeinsame Masse von
    einer Lehrkraft prüfen.
 5. Verbindet USB wieder und führt die einzelnen Sensor- und Buzzer-Tests erneut
    aus, bevor ihr das kombinierte Programm startet.

@@ -185,6 +185,28 @@ body {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.project-step h2 {
+  font-size: 1.45em;
+}
+
+.project-step .card h3 {
+  font-size: 0.82em;
+}
+
+.project-step .card > p:first-child {
+  margin-top: 0;
+}
+
+.project-step > .card {
+  margin-bottom: 0.25em;
+}
+
+.project-step > p:not(.eyebrow):not(.activity):not(.tiny),
+.project-step > ol {
+  margin: 0.55em 0;
+  font-size: 0.74em;
+}
+
 .card {
   border: 1px solid var(--line);
   border-radius: 0.5em;

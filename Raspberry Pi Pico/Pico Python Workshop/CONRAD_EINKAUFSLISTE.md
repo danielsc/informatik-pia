@@ -27,16 +27,16 @@ kritischen Bauteilen ist zunächst ein Muster zu bestellen.
 | passiver 5-V-Summer | 38 + Reserve | 40 | direkt passend |
 | HC-SR04-kompatibler Ultraschallsensor | 38 + Reserve | 40 | direkt passend |
 | 220-Ω-Widerstand | 38 + Reserve | 100 | direkt passend |
-| 1-kΩ-Widerstand | 76 + Reserve | 100 | direkt passend |
+| 1-kΩ-Widerstand | 114 + Reserve | 200 | direkt passend |
 | 2-kΩ-Widerstand | 38 + Reserve | 100 | direkt passend |
 | 10-kΩ-Widerstand | 38 + Reserve | 100 | direkt passend |
 | USB-Datenkabel | 38 | 38 | Anschluss der Schulgeräte prüfen |
-| BC337-25-NPN-Transistor | 38 + Reserve | 50 | für geplante Kursumstellung |
+| BC337-25-NPN-Transistor | 38 + Reserve | 50 | für aktualisierte Piezo-Schaltung |
 | 8×WS2812-RGB-Modul | 38 + Reserve | 40 | nicht passend bei Conrad gefunden |
 
 Der höhere Bedarf bei **1 kΩ** ist beabsichtigt: Jedes vollständige Set braucht
-einen 1-kΩ-Widerstand für den Summer-Treiber und einen zweiten für den
-HC-SR04-Echo-Spannungsteiler.
+drei 1-kΩ-Widerstände: einen an der Transistorbasis, einen parallel zum
+Piezo und einen im oberen HC-SR04-Echo-Spannungsteiler.
 
 ## Direkt bei Conrad bestellbare Teile
 
@@ -65,7 +65,7 @@ HC-SR04-Echo-Spannungsteiler.
   Schaltungen auf dem Breadboard werden überwiegend Stecker–Stecker-Kabel
   benötigt.
 
-Zusätzlich **10 Bänder mit je 40 Stecker–Buchse-Kabeln (Male–Female),
+Zusätzlich **10 Bänder mit je 40 Stecker-Buchse-Kabeln,
 20–30 cm** anfragen. Pro Kit zehn einzelne Kabel einpacken: vier für den
 HC-SR04, drei für RGB `IN`, drei als Reserve. Module bleiben außerhalb des
 Breadboards; Buchsen kommen auf ihre Stiftkontakte, Stecker ins Board.
@@ -90,7 +90,7 @@ bestellen. Preis separat bestätigen lassen.
 - **Nicht verwechseln:** Es muss ein **passiver** Summer ohne eingebaute
   Tonerzeugung sein. Nur damit kann das Programm unterschiedliche Tonhöhen
   erzeugen.
-- **Schaltung:** Der Summer wird über den S8050-Treiber geschaltet und niemals
+- **Schaltung:** Der Summer wird über den BC337-25-Treiber geschaltet und niemals
   direkt an einem GPIO betrieben.
 
 ### 6. Ultraschallsensor
@@ -108,7 +108,7 @@ die Kursschaltungen ausreichend.
 | Wert | Verwendung | Menge | Conrad |
 |---:|---|---:|---|
 | 220 Ω | Vorwiderstand der gewöhnlichen LED | 100 | [TRU COMPONENTS, 100 Stück, Bestell-Nr. 1584857](https://www.conrad.de/de/p/tru-components-1584857-tc-cfr0w4j0221kit203-kohleschicht-widerstand-220-axial-bedrahtet-0207-0-25-w-5-100-st-bag-1584857.html) |
-| 1 kΩ | Transistor-Basis und oberer HC-SR04-Teilerwiderstand | 100 | [TRU COMPONENTS, Bestell-Nr. 1583972; 100 Stück bestellen](https://www.conrad.de/de/p/tru-components-1583972-tc-mf0w4ff1001a50203-metallschicht-widerstand-1-k-axial-bedrahtet-0207-0-25-w-1-1-st-1583972.html) |
+| 1 kΩ | Transistor-Basis, Piezo-Parallelwiderstand und oberer HC-SR04-Teilerwiderstand | 200 | [TRU COMPONENTS, Bestell-Nr. 1583972; 200 Stück bestellen](https://www.conrad.de/de/p/tru-components-1583972-tc-mf0w4ff1001a50203-metallschicht-widerstand-1-k-axial-bedrahtet-0207-0-25-w-1-1-st-1583972.html) |
 | 2 kΩ | unterer HC-SR04-Teilerwiderstand | 100 | [Yageo MF0207F2KH, Bestell-Nr. 1417622; 100 Stück bestellen](https://www.conrad.de/de/p/yageo-mf0207f2kh-mf0207fte52-2k-metallschicht-widerstand-2-k-axial-bedrahtet-0207-0-6-w-1-1-st-1417622.html) |
 | 10 kΩ | Pull-down des Tasters | 100 | [TRU COMPONENTS, 100 Stück, Bestell-Nr. 1583903](https://www.conrad.de/de/p/tru-components-1583903-tc-mf0w4ff1002kit203-metallschicht-widerstand-10-k-axial-bedrahtet-0207-0-25-w-1-100-st-1583903.html) |
 
@@ -117,7 +117,7 @@ des Echo-Spannungsteilers verwenden ausdrücklich 1 kΩ und 2 kΩ.
 
 Vorhandene Kits ohne 2 kΩ können für den unteren Teilerzweig **zwei 1 kΩ
 in Reihe** nutzen; oben bleibt ein separater 1 kΩ. Mit Buzzer benötigt
-jedes Kit vier 1-kΩ-Widerstände. Für diese Alternative **200 statt 100
+jedes Kit fünf 1-kΩ-Widerstände. Für diese Alternative **200 mit zusätzlicher Reserve statt 100
 Stück 1 kΩ** bestellen. Die reguläre Liste enthält weiterhin 2 kΩ.
 
 ### 8. USB-Datenkabel
@@ -160,27 +160,13 @@ Bestellung von 40 Stück sollte Conrad nach einem günstigeren, breadboardfähig
 
 ## Nicht passend bei Conrad gefunden
 
-### 11. NPN-Transistor: geplante Umstellung auf BC337-25
+### 11. NPN-Transistor: BC337-25 für die aktualisierte Piezo-Schaltung
 
 - **Zielmenge:** 50
 - **Conrad:** [Diotec BC337-25, TO-92, Bestell-Nr. 155900](https://www.conrad.de/de/p/diotec-transistor-bjt-diskret-bc337-25-to-92-anzahl-kanaele-1-npn-155900.html)
 - **Verwendung:** Schalter für den passiven 5-V-Summer
 
-Der BC337-25 kann die Schaltfunktion übernehmen und ist bei Conrad erhältlich.
-Er ist jedoch **kein mechanisch identischer Ersatz** für den S8050. Bei
-typischen TO-92-Ausführungen ist die Anschlussreihenfolge bei Blick auf die
-flache Seite:
-
-| Transistor | Anschlussfolge bei Blick auf die flache Seite |
-|---|---|
-| derzeitiger S8050 im Kurs | E–B–C |
-| vorgesehener BC337-25 | C–B–E |
-
-**Noch nicht für den Unterricht bestellen:** Die veröffentlichten
-Kurs-Schaltpläne zeigen weiterhin den S8050. Vor der Großbestellung werden
-Summer-Schaltpläne, PNGs, Anschlusslisten und Sicherheitstexte gemeinsam auf
-den BC337-25 umgestellt und mit dem Datenblatt des tatsächlich gelieferten
-Herstellers geprüft.
+Der BC337-25 ist in den aktualisierten Kursdiagrammen berücksichtigt. Bei Blick auf die flache Seite, Beine nach unten: **C–B–E**. Der frühere S8050 hatte in unserer Zeichnung E–B–C; die äußeren Anschlüsse dürfen nicht übernommen werden. Herstellerdatenblatt prüfen. Zusätzlich zum 1-kΩ-Basiswiderstand benötigt der Piezo einen 1-kΩ-Parallelwiderstand.
 
 ### 12. 8×WS2812-RGB-Modul
 
@@ -217,7 +203,7 @@ Breadboard, Pico, Kabel und Module gemeinsam hineinpassen.
 2. Mit den Kurs-Schaltplänen alle Bauteile mechanisch und elektrisch prüfen.
 3. USB-Anschlüsse der Schulgeräte zählen.
 4. Bei Conrad ein Mengenangebot für die bestätigten Stückzahlen anfragen.
-5. Nach der geplanten Schaltplanänderung BC337-25 bei Conrad und
+5. BC337-25 bei Conrad und
    8er-WS2812-Module separat bei BerryBase beschaffen.
 6. Nach Lieferung 38 nummerierte Sets zusammenstellen; Sets 36–38 als Reserve
    zurückhalten.

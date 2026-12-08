@@ -12,15 +12,19 @@ Diese Liste bündelt die passenden Teile bei möglichst wenigen Versendern:
 - **Conrad** wird in der aktuellen Preisrechnung nicht benötigt, bleibt aber
   als Ausweichlieferant dokumentiert.
 
+Der Preis des tatsächlich verwendeten Piezo-Modells 428982 ist neu zu bestätigen;
+er ist ebenso wie die Stecker-Buchse-Kabel nicht in den bekannten Summen enthalten.
+Die Widerstandsmenge wurde für den zusätzlichen Piezo-Parallelwiderstand erhöht.
+
 Die Preise sind Momentaufnahmen aus den verlinkten Shops. Vor der Bestellung
 sollte für 40 Kits jeweils ein schriftliches Schul- oder Mengenangebot
 eingeholt werden.
 
-## Kalkulierte Teilekosten ohne zusätzlich benötigte Male–Female-Kabel
+## Bekannte Teilekosten ohne Piezo und zusätzliche Stecker-Buchse-Kabel
 
 | Reichelt | BerryBase | Warenwert gesamt | Pro Kit |
 |---:|---:|---:|---:|
-| 480,95 € | 283,20 € | **764,15 €** | **19,10 €** |
+| 470,65 € | 283,20 € | **753,85 €** | **18,85 €** |
 
 Versandkosten sind nicht eingerechnet. Bei BerryBase liegt der Warenwert über
 der üblichen Schwelle für kostenlosen Versand; dies muss im B2B-Angebot
@@ -28,7 +32,7 @@ bestätigt werden. Bei Reichelt Versandkosten oder kostenlose Lieferung im
 Angebot gesondert ausweisen lassen.
 
 Die 40 USB-A-auf-Micro-B-Datenkabel sind in der Bestellkalkulation enthalten.
-**Die zusätzlich benötigten Male–Female-Kabel sind noch nicht eingepreist.**
+**Die zusätzlich benötigten Stecker-Buchse-Kabel sind noch nicht eingepreist.**
 Die Tabelle ist deshalb keine vollständige Kit-Gesamtsumme; deren bestätigten
 Preis vor Freigabe zu BerryBase, Gesamtwert und Pro-Kit-Kosten addieren.
 
@@ -41,37 +45,34 @@ Preis vor Freigabe zu BerryBase, Gesamtwert und Pro-Kit-Kosten addieren.
 | 3 | [Rote 5-mm-LEDs, 100 Stück](https://www.reichelt.de/de/de/shop/produkt/led_5_mm_-_farbe_rot_100_stueck-280134) | 1 Pack | 5,55 € | 5,55 € |
 | 4 | [Kurzhubtaster 6×6 mm, vier Pins](https://www.reichelt.de/de/de/shop/produkt/kurzhubtaster_6x6mm_hoehe_4_3mm_12v_vertikal-27892) | 50 | 0,20 € | 10,00 € |
 | 5 | [BC337-25, NPN, TO-92](https://www.reichelt.de/de/de/shop/produkt/bipolartransistor_npn_45v_0_8a_0_625w_to-92-4986) | 50 | 0,06 € | 3,00 € |
-| 6 | [Passiver Piezo-Signalgeber ohne Oszillator, 5 Vpp](https://www.reichelt.de/de/de/shop/produkt/piezo-signalgeber_piezoelektrisch_85_4000_hz_5_0_vpp_14_mm-428983) | 40 | 0,31 € | 12,40 € |
+| 6 | [Passiver Piezo, 80 dB, 5.000 Hz, 5 Vpp, Ø13,8 mm](https://www.reichelt.de/de/de/shop/produkt/piezo-signalgeber_piezoelektrisch_80_5000_hz_5_0_vpp_13_8-428982) | 40 | neu bestätigen | offen |
 | 7 | [220-Ω-Widerstand, 0,25 W](https://www.reichelt.de/de/de/shop/produkt/widerstand_kohleschicht_220_ohm_0207_250_mw_5_-1382) | 100 | ca. 0,021 € | 2,10 € |
-| 8 | [1-kΩ-Widerstand, 0,25 W](https://www.reichelt.de/de/de/shop/produkt/widerstand_kohleschicht_1_0_kohm_0207_250_mw_5_-1315) | 100 | ca. 0,021 € | 2,10 € |
+| 8 | [1-kΩ-Widerstand, 0,25 W](https://www.reichelt.de/de/de/shop/produkt/widerstand_kohleschicht_1_0_kohm_0207_250_mw_5_-1315) | 200 | ca. 0,021 € | 4,20 € |
 | 9 | [2-kΩ-Widerstand, 0,25 W](https://www.reichelt.de/de/de/shop/produkt/widerstand_kohleschicht_2_0_kohm_0207_250_mw_5_-1366) | 100 | ca. 0,021 € | 2,10 € |
 | 10 | [10-kΩ-Widerstand, 0,25 W](https://www.reichelt.de/de/de/shop/produkt/widerstand_kohleschicht_10_kohm_0207_250_mw_5_-1338) | 100 | ca. 0,021 € | 2,10 € |
 | 11 | [USB-A auf Micro-B, 1 m, Datenkabel](https://www.reichelt.de/de/de/shop/produkt/sync-_ladekabel_usb-a_-_micro-b_nylon_schwarz_grau_1_0_m-315218) | 40 | 1,29 € | 51,60 € |
-|  | **Zwischensumme Reichelt** |  |  | **480,95 €** |
+|  | **Bekannte Zwischensumme Reichelt ohne Piezo** |  |  | **470,65 €** |
 
 Reine Ladekabel sind ungeeignet, weil Thonny eine Datenverbindung zum Pico
 benötigt.
 
-Der zweite 1-kΩ-Widerstand pro Kit ist beabsichtigt: Einer gehört an die Basis
-des Summer-Transistors, einer in den HC-SR04-Echo-Spannungsteiler.
-Fehlt in vorhandenen Kits 2 kΩ, ersetzen zwei 1 kΩ in Reihe den unteren
-Teilerzweig; der obere 1 kΩ bleibt separat. Mit Buzzer braucht ein Kit dann
-vier 1-kΩ-Widerstände. Für diese Alternative 200 statt 100 Stück 1 kΩ
-einplanen und die Kalkulation entsprechend anpassen. Die reguläre Liste
-enthält weiterhin den einzelnen 2-kΩ-Widerstand.
+Jedes Kit benötigt drei 1-kΩ-Widerstände: Basis, Piezo-Parallelwiderstand
+und oberer Echo-Teilerzweig. Für 40 Kits sind 200 Stück einschließlich Reserve
+eingeplant. Wenn zwei weitere 1 kΩ den unteren 2-kΩ-Teilerzweig ersetzen,
+braucht jedes Kit fünf 1-kΩ-Widerstände; dafür zusätzlich Reserve bestellen.
 
 ## Bestellung 2: BerryBase
 
 | Pos. | Artikel | Bestellmenge | Einzelpreis | Summe |
 |---:|---|---:|---:|---:|
-| 1 | [40-poliges Jumperkabel-Band Male–Male, trennbar, 20 cm](https://www.berrybase.de/40pin-jumper-dupont-kabel-male-male-trennbar/laenge-0-20-m) | 40 | 1,80 € | 72,00 € |
+| 1 | [40-poliges Jumperkabel-Band Stecker-Stecker, trennbar, 20 cm](https://www.berrybase.de/40pin-jumper-dupont-kabel-male-male-trennbar/laenge-0-20-m) | 40 | 1,80 € | 72,00 € |
 | 2 | [Breadboard-Potentiometer, 10 kΩ linear](https://www.berrybase.de/breadboard-potentiometer-10k-ohm) | 40 | 1,19 € | 47,60 € |
 | 3 | [HC-SR04-Ultraschallsensor](https://www.berrybase.de/hc-sr04-ultraschall-sensor) | 40 | 1,49 € | 59,60 € |
 | 4 | [NeoPixel-Stick mit 8 WS2812-LEDs, SKU NEOPS8](https://www.berrybase.de/neopixel-stick-mit-8-ws2812-5050-rgb-leds) | 40 | 2,60 € | 104,00 € |
-| 5 | [40-poliges Jumperkabel-Band Male–Female, 20 cm, SKU DUPK-40-FM-20](https://www.berrybase.de/40pin-jumper-dupont-kabel-male-female-trennbar/laenge-0-20-m) | 10 Bänder (400 Kabel) | Angebot anfordern | noch offen |
+| 5 | [40-poliges Jumperkabel-Band Stecker-Buchse, 20 cm, SKU DUPK-40-FM-20](https://www.berrybase.de/40pin-jumper-dupont-kabel-male-female-trennbar/laenge-0-20-m) | 10 Bänder (400 Kabel) | Angebot anfordern | noch offen |
 |  | **Bekannte Zwischensumme BerryBase ohne Pos. 5** |  |  | **283,20 €** |
 
-Je Kit zehn Male–Female-Kabel einpacken: vier für HC-SR04, drei für RGB `IN`,
+Je Kit zehn Stecker-Buchse-Kabel einpacken: vier für HC-SR04, drei für RGB `IN`,
 drei als Reserve. Buchsen kommen auf Modul-Stiftkontakte, Stecker ins
 Breadboard; Sensor und RGB-Modul bleiben außerhalb des Boards.
 Prüfen, ob die RGB-Header verlötet geliefert werden, und gegebenenfalls
@@ -108,13 +109,13 @@ einem besseren Mengenangebot, weil sonst ein dritter Versandvorgang entsteht.
    `code/teacher-tests/06_passive_buzzer.py` und der Transistorschaltung testen.
 4. Die Pinreihenfolge des tatsächlich gelieferten BC337-25 im Hersteller-
    Datenblatt prüfen.
-5. Vor Einsatz des BC337-25 die noch auf S8050 ausgelegten Summer-Schaltpläne,
-   PNGs, Anschlusslisten sowie englischen und deutschen Texte ändern.
+5. Die aktualisierten BC337-25-Schaltpläne mit dem gelieferten Bauteil prüfen;
+   zusätzlich 1 kΩ parallel zum Piezo vorsehen. Musteraufbau samt Hörtest durchführen.
 6. Am HC-SR04 weiterhin zwingend den dokumentierten
    1-kΩ/2-kΩ-Echo-Spannungsteiler verwenden; nicht 2,2 kΩ liefern lassen.
 7. Bei Position 11 kontrollieren, dass tatsächlich Datenkabel und keine reinen
    Ladekabel geliefert werden.
-8. Male–Female-Kabel und mindestens einen 2-kΩ-Widerstand pro Kit prüfen.
+8. Stecker-Buchse-Kabel und mindestens einen 2-kΩ-Widerstand pro Kit prüfen.
    Der 10-kΩ-Tasterwiderstand wird als **Pull-down** verwendet; GP15 bleibt
    für die LED, GP14 steuert den Buzzer über den Transistor.
 

@@ -14,7 +14,7 @@ trigger = Pin(TRIGGER_PIN, Pin.OUT, value=0)
 echo = Pin(ECHO_PIN, Pin.IN)
 led = Pin("LED", Pin.OUT)
 buzzer = PWM(Pin(BUZZER_PIN))
-buzzer.freq(1800)
+buzzer.freq(5000)
 buzzer.duty_u16(0)
 
 ZONE_CONFIG = {

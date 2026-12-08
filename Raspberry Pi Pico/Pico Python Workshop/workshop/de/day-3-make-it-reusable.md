@@ -15,7 +15,7 @@ und begleiten die einzelnen Schritte.
 **Hardware:** NEOPS8 mit acht RGB-LEDs, Potentiometer<br>
 ## 1. Lernt das RGB-Modul kennen
 
-Lasst LED, Taster und Potentiometer von Tag 2 auf dem Board mit 65 Spalten
+Lasst LED, Taster und Potentiometer von Tag 2 auf dem Board mit 63 Spalten
 stecken. Ergänzt nur RGB-Modul und drei Kabel; der RGB-Test ignoriert GP13/GP15.
 
 Schaut euch zuerst das Bauteil an: Es hat acht einzeln steuerbare RGB-LEDs.
@@ -28,7 +28,7 @@ Trennt die USB-Verbindung und folgt der
 Öffnet den
 [skalierbaren, barrierearmen Schaltplan für das 8-RGB-Modul](../../diagrams/rgb8-module-de.html)
 und verwendet die Anschlüsse `DIN`, `4–7VDC` und `GND` des NEOPS8. Lasst ihn
-außerhalb des Breadboards und verwendet drei Male–Female-Jumperkabel:
+außerhalb des Breadboards und verwendet drei Stecker-Buchse-Kabelkabel:
 Buchsen auf die Stiftkontakte des Moduls, Stecker ins Breadboard. Prüft
 die Pin-Beschriftung statt nur die Kabelreihenfolge.
 

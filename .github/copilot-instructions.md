@@ -233,8 +233,9 @@ git diff --check
 - Build the hardware incrementally across days: students should normally leave
   completed components in place and extend the circuit. Plan the placement
   through the final project, not just the first isolated component.
-- The classroom breadboard has 65 hole positions across its horizontal
-  direction. Use that geometry consistently in the canonical template,
+- The classroom breadboard has 63 terminal columns and 830 contacts.
+  Each rail row has 50 holes in ten groups of five; corner sign areas have
+  no sockets. Use that geometry consistently in the canonical template,
   schematics, standalone diagrams, and rendered PNGs; do not squeeze the final
   build onto a smaller board.
 - Prefer placements that avoid unnecessary bridging or crossing jumpers while

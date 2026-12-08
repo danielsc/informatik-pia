@@ -27,7 +27,7 @@ Use this rubric for every diagram created by this skill.
 | 9 | Accessibility and portability | Responsive vector output, semantic title/description, printable styling, text alternative, and no image-model or remote-image dependency | 3 |
 | 10 | Source independence and attribution | Original vector artwork, source acknowledged, and no copied pixels, traced artwork, protected logo, or endorsement implication | **4** |
 
-## Typography on the 65-column board
+## Typography on the 63-column board
 
 Use the physical board's geometry unchanged; do not shrink it, its Pico, or
 components to make text fit. The wiring template separates dense orientation

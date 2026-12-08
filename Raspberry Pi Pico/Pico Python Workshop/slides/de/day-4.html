@@ -289,7 +289,7 @@ alert_once(zone)
         </div>
 <p class="tiny"><strong>Nie Echo direkt an GP18:</strong> 1 kΩ von Echo zum GP18-Anschluss und 2 kΩ von dort zu GND. Buzzer später nur mit Transistor betreiben.</p>
         <aside class="notes">
-          Dieser Schaltplan gehört zu day4_01_distance_sensor_de.py. Verfolgt VBUS zu VCC, GP19 zu Trigger, Echo über 1 kΩ zum GP18-Knotenpunkt, von dort 2 kΩ zu GND und Sensor-GND zu gemeinsamer Masse. HC-SR04 neben dem Breadboard lassen: Female-Jumperenden an das Modul, Male-Enden ins Board. Prüfung durch Lehrkraft vor USB.
+          Dieser Schaltplan gehört zu day4_01_distance_sensor_de.py. Verfolgt VBUS zu VCC, GP19 zu Trigger, Echo über 1 kΩ zum GP18-Knotenpunkt, von dort 2 kΩ zu GND und Sensor-GND zu gemeinsamer Masse. HC-SR04 neben dem Breadboard lassen: Buchsenenden an das Modul, Steckerenden ins Board. Prüfung durch Lehrkraft vor USB.
         </aside>
       </section>
 
@@ -323,10 +323,10 @@ alert_once(zone)
           <a class="diagram-link" href="../../diagrams/passive-buzzer-de.html">Genauer Schaltplan + Tabelle</a>
         </div>
         <div class="diagram-frame">
-          <img src="../../diagrams/passive-buzzer-de.png" alt="Passiver Buzzer an VBUS, geschaltet durch einen S8050-Transistor; dessen Basis ist über 1 kΩ mit GP14 verbunden.">
-        </div>
+          <img src="../../diagrams/passive-buzzer-de.png" alt="Piezo-Signalgeber Reichelt 428982 an VBUS mit 1 kΩ parallel zum Piezo, geschaltet durch BC337-25 mit C–B–E; 1-kΩ-Basiswiderstand an GP14.">
+        </div><p class="tiny"><strong>Vor USB prüfen:</strong> BC337-25: flache Seite, Beine nach unten C–B–E. Piezo d53–d57: fünf Lochpositionen. 1 kΩ an der Basis und zusätzlich 1 kΩ parallel zum Piezo. Partner- und Lehrkraftprüfung.</p>
         <aside class="notes">
-          Dieser Schaltplan gehört zu day4_02_buzzer_test_de.py. Lasst Plusmarkierung und flache Transistorseite finden. E, B und C immer mit dem Kursschaltplan prüfen.
+          Dieser Schaltplan gehört zu day4_02_buzzer_test_de.py. Piezo: Reichelt 428982, 80 dB bei 5.000 Hz / 5 Vpp, Ø13,8 mm. Lasst Plusmarkierung und flache Transistorseite finden. C, B und E mit dem Kursschaltplan und dem tatsächlichen Bauteil prüfen. Der Hörtest mit der aktualisierten Schaltung ist noch offen.
         </aside>
       </section>
 
@@ -334,13 +334,13 @@ alert_once(zone)
 
       <section>
         <p class="eyebrow">Buzzer testen · Aufgabe 2</p>
-        <h2>Beginnt kurz und leise</h2>
-        <p class="activity">Schaltung testen · E/B/C zu zweit prüfen, dann USB verbinden</p>
+        <h2>Testet mit drei kurzen Tönen</h2>
+        <p class="activity">Schaltung testen · C/B/E zu zweit prüfen, dann USB verbinden</p>
         <div class="grid-2">
           <div class="card"><h3>Ausführen</h3><p><a href="../../code/day-4/day4_02_buzzer_test_de.py" download="day4_02_buzzer_test_de.py"><code>day4_02_buzzer_test_de.py</code></a></p></div>
-          <div class="card"><h3>Beobachten</h3><p>Drei kurze Töne: 1200 Hz, 1600 Hz und 2000 Hz.</p></div>
+          <div class="card"><h3>Beobachten</h3><p>Drei kurze Töne: 4.000 Hz, 5.000 Hz und 6.000 Hz; je 80 ms mit 50 % Tastgrad.</p></div>
         </div>
-        <div class="callout warning" style="margin-top: 0.7em;"><p>Haltet den Buzzer von Ohren fern. Eine Teilnahme nur mit visuellen Signalen ist immer möglich.</p></div>
+        <div class="callout warning" style="margin-top: 0.7em;"><p>Der Bauteiltest kann laut sein. Haltet den Buzzer von Ohren fern. Eine Teilnahme nur mit visuellen Signalen ist immer möglich.</p></div>
         <aside class="notes">
           beep-Funktion und PWM-Setup sind vorgegeben. Fragt, was sich zwischen den Tönen ändert und was gleich bleibt.
         </aside>
@@ -379,8 +379,8 @@ alert_once(zone)
         <p class="activity build">Ohne USB prüfen · Prüfung durch Lehrkraft vor USB</p>
         <ol>
           <li>Lasst den geprüften Sensor und Echo-Spannungsteiler liegen.</li>
-          <li>Lasst getesteten Buzzer, Transistor und 1-kΩ-Basiswiderstand liegen; ergänzt nichts.</li>
-          <li>Prüft 5 V, gemeinsame Masse, Spannungsteiler-Knotenpunkt und Transistor <code>E/B/C</code>.</li>
+          <li>Lasst getesteten Piezo, BC337-25, 1-kΩ-Basiswiderstand und 1-kΩ-Parallelwiderstand liegen; ergänzt nichts.</li>
+          <li>Prüft 5 V, gemeinsame Masse, Spannungsteiler-Knotenpunkt und Transistor <code>C/B/E</code>.</li>
           <li>Verbindet USB wieder und führt den <a href="../../code/day-4/day4_01_distance_sensor_de.py" download="day4_01_distance_sensor_de.py">Entfernungstest</a> erneut aus.</li>
           <li>Führt den <a href="../../code/day-4/day4_02_buzzer_test_de.py" download="day4_02_buzzer_test_de.py">Buzzer-Test</a> erneut aus.</li>
           <li>Ladet erst danach das vollständige Beispiel <a href="../../code/day-4/day4_03_proximity_alarm_de.py" download="day4_03_proximity_alarm_de.py"><code>day4_03_proximity_alarm_de.py</code></a> herunter und öffnet es.</li>

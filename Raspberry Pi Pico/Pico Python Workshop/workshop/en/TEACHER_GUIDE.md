@@ -38,10 +38,16 @@ resolved separately. Teacher checks of 5 V wiring now begin on Day 3.
 - Install current Thonny and MicroPython firmware on every Pico.
 - Run `code/day-1/day1_01_hello_pico.py` on every workstation.
 - Inventory each kit against the component lists in the daily lessons.
-- Identify the passive buzzer. It usually has no sealed underside; do not rely
-  on appearance alone if the components are labelled.
+- Identify the supplied piezo: Reichelt 428982, 80 dB at 5,000 Hz / 5 Vpp,
+  Ø13.8 mm. The BC337-25 (M04-150) is shown flat face forward, leads down,
+  C–B–E. Check the datasheet against the actual marking; do not copy the
+  former S8050 orientation.
+- Test the updated physical sample and listen before class: 1 kΩ at the base
+  plus an additional 1 kΩ across the piezo. The component test uses 80 ms
+  tones at 50% duty and may be loud.
 - Inventory `220 Ω`, `1 kΩ`, `2 kΩ`, and `10 kΩ` resistors; not every kit
   contains 2 kΩ. Prepare the documented two-series-1-kΩ alternative if needed.
+  Each kit needs three 1 kΩ resistors normally, or five with that divider alternative.
 - Pack ten male-to-female leads per kit (seven used, three spare); confirm
   module headers are fitted before students connect off-board RGB and HC-SR04.
 - Print or display a Pico physical pinout.
@@ -269,9 +275,12 @@ for about 30 minutes: requirements, expected results, decomposition, the data
 pipeline, configuration lookup and shutdown. Practise colour lookup with the
 hardware-free Local Python 3 sample; predict classification tests without
 calling unfinished starter functions. Slide 14 ends the together phase.
-Pairs inspect and retest the retained circuit independently; slide 21 starts
-Parking Assistant implementation with the starter. Follow the staged
-implementation, evidence and demonstration slides at each team's own pace.
+Pairs inspect and retest the retained circuit independently; slide 20 starts
+Parking Assistant implementation with the starter. Slides 22–26 guide
+classification, colour, sound, measurement and integration; slide 27 assigns
+the written tests and slide 29 the final presentation. Teams follow all steps
+at their own pace. For isolated tests, replace only the loop inside `try`;
+keep `finally` intact.
 
 Minimum acceptance criteria:
 
@@ -334,7 +343,7 @@ At the end of each day:
 - turn off PWM and RGB LEDs;
 - unplug USB;
 - retain the ordinary LED, button, potentiometer and later RGB module in their
-  existing positions on the 65-column board; extend the build across days;
+  existing positions on the 63-column board; extend the build across days;
 - add the protected Day 4 sensor and buzzer without dismantling Day 3;
   keep 5 V and 3.3 V supplies separate and get an unplugged instructor check;
 - count components and store resistors separately by value.

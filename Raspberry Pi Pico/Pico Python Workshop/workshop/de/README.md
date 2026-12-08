@@ -12,7 +12,7 @@ Welt reagiert.
 **Hardware:** Raspberry Pi Pico und Freenove FNK0063 Super Starter Kit<br>
 **Editor:** Thonny
 
-Prüft euer Kit vor dem Kurs: Ihr braucht zusätzlich Male–Female-Kabel für
+Prüft euer Kit vor dem Kurs: Ihr braucht zusätzlich Stecker-Buchse-Kabel für
 Module und einen 2-kΩ-Widerstand (oder die dokumentierte Alternative aus
 zwei 1 kΩ in Reihe). Nicht jedes gelieferte Kit enthält diese Teile.
 

@@ -28,16 +28,16 @@ Muster bestellt werden.
 | HC-SR04-Ultraschallsensor | 38 + Reserve | 40 | direkt passend |
 | 8×WS2812-NeoPixel-Stick | 38 + Reserve | 40 | direkt passend |
 | 220-Ω-Widerstand | 38 + Reserve | 100 | über B2B-Angebot |
-| 1-kΩ-Widerstand | 76 + Reserve | 100 | über B2B-Angebot |
+| 1-kΩ-Widerstand | 114 + Reserve | 200 | über B2B-Angebot |
 | 2-kΩ-Widerstand | 38 + Reserve | 100 | über B2B-Angebot |
 | 10-kΩ-Widerstand | 38 + Reserve | 100 | über B2B-Angebot |
 | USB-Datenkabel | 38 | 38 | Anschluss der Schulgeräte prüfen |
 | passiver 5-V-Summer, unmoduliert | 38 + Reserve | 40 | nicht passend bestätigt |
-| BC337-25-NPN-Transistor | 38 + Reserve | 50 | separat nach Kursumstellung |
+| BC337-25-NPN-Transistor | 38 + Reserve | 50 | separat beschaffen |
 
 Der höhere Bedarf bei **1 kΩ** ist beabsichtigt: Jedes vollständige Set braucht
-einen 1-kΩ-Widerstand für den Summer-Treiber und einen zweiten für den
-HC-SR04-Echo-Spannungsteiler.
+drei 1-kΩ-Widerstände: einen an der Transistorbasis, einen parallel zum
+Piezo und einen im oberen HC-SR04-Echo-Spannungsteiler.
 
 ## Direkt bei BerryBase bestellbare Teile
 
@@ -59,11 +59,11 @@ HC-SR04-Echo-Spannungsteiler.
 ### 3. Jumperkabel
 
 - **Menge:** 38 Bänder mit je 40 Kabeln
-- **BerryBase:** [40pin Jumper-/Dupont-Kabel Male–Male, trennbar, 20 cm](https://www.berrybase.de/40pin-jumper-dupont-kabel-male-male-trennbar-laenge-0-20-m)
+- **BerryBase:** [40pin Jumper-/Dupont-Kabel Stecker-Stecker, trennbar, 20 cm](https://www.berrybase.de/40pin-jumper-dupont-kabel-male-male-trennbar-laenge-0-20-m)
 - **SKU:** `DUPK-40-MM-20`
 - **Hinweis:** Die Kabel lassen sich einzeln vom Flachband trennen.
 
-Zusätzlich **10 Bänder mit je 40 Male–Female-Kabeln, 20 cm** bestellen:
+Zusätzlich **10 Bänder mit je 40 Stecker-Buchse-Kabeln, 20 cm** bestellen:
 [Stecker–Buchse, SKU `DUPK-40-FM-20`](https://www.berrybase.de/40pin-jumper-dupont-kabel-male-female-trennbar/laenge-0-20-m).
 Pro Kit zehn Kabel einpacken: vier für HC-SR04, drei für NEOPS8 (`DIN`, Versorgung, ein `GND`) und drei
 als Reserve. Die Buchsen kommen auf Modul-Stiftkontakte, die Stecker ins
@@ -139,7 +139,7 @@ THT-Widerstände stehen:
 | Wert | Verwendung | Bestellmenge |
 |---:|---|---:|
 | 220 Ω | Vorwiderstand der gewöhnlichen LED | 100 |
-| 1 kΩ | Transistor-Basis und oberer HC-SR04-Teilerwiderstand | 100 |
+| 1 kΩ | Transistor-Basis, Piezo-Parallelwiderstand und oberer HC-SR04-Teilerwiderstand | 200 |
 | 2 kΩ | unterer HC-SR04-Teilerwiderstand | 100 |
 | 10 kΩ | Pull-down des Tasters | 100 |
 
@@ -149,8 +149,8 @@ Echo-Spannungsteilers verwenden ausdrücklich 1 kΩ und 2 kΩ.
 
 Manche vorhandenen Kits enthalten nur 220 Ω, 1 kΩ und 10 kΩ. Dann ersetzen
 **zwei 1 kΩ in Reihe** den unteren 2-kΩ-Zweig; der obere 1-kΩ-Widerstand
-bleibt separat. Mit Buzzer sind es vier 1-kΩ-Widerstände pro Kit.
-Bei dieser Alternative **200 statt 100 Stück 1 kΩ** bestellen. Die reguläre
+bleibt separat. Mit Buzzer sind es fünf 1-kΩ-Widerstände pro Kit.
+Bei dieser Alternative werden 190 Stück benötigt; **zusätzliche Reserve** bestellen. Die reguläre
 Bestellung enthält weiterhin 2 kΩ; den Teiler niemals weglassen.
 
 ### 10. Taster
@@ -177,27 +177,21 @@ Kursdiagramm.
 - **Empfehlung:** Im B2B-Angebot ausdrücklich nach einem zweipoligen passiven
   5-V-Summer ohne eigene Tonerzeugung und ohne Modulplatine fragen.
 - **Vor Bestellung:** Ein Muster mit der vorhandenen
-  S8050-Treiberschaltung und `06_passive_buzzer.py` testen.
+  BC337-25-Treiberschaltung und `06_passive_buzzer.py` testen.
 - **Keine stillschweigende Modulsubstitution:** Bei einem KY-006- oder
   Grove-Modul müssten Schaltplan, Anschlussliste und möglicherweise die
   Treiberschaltung geändert werden.
 
-### 12. NPN-Transistor: geplante Umstellung auf BC337-25
+### 12. NPN-Transistor: BC337-25 für die aktualisierte Piezo-Schaltung
 
-BerryBase führt weder den S8050 noch einen belastbar dokumentierten BC337-25
-als Einzelartikel. Für die nächste Fassung des Workshops ist deshalb eine
-Umstellung auf den bei Conrad verfügbaren
+Bei BerryBase ist kein belastbar dokumentierter BC337-25 als Einzelartikel
+bestätigt. Beschafft den in den aktualisierten Schaltplänen verwendeten
 [Diotec BC337-25](https://www.conrad.de/de/p/diotec-transistor-bjt-diskret-bc337-25-to-92-anzahl-kanaele-1-npn-155900.html)
-vorgesehen.
+separat.
 
 - **Zielmenge:** 50
 - **Beschaffung:** separat bei Conrad
-- **Wichtig:** Der derzeitige S8050 wird im Kurs bei Blick auf die flache Seite
-  als E–B–C gezeigt; der vorgesehene BC337-25 hat typischerweise C–B–E.
-- **Noch nicht für den Unterricht bestellen:** Vor der Großbestellung werden
-  alle Summer-Schaltpläne, PNGs, Anschlusslisten und Sicherheitstexte auf den
-  BC337-25 umgestellt und mit dem Datenblatt des tatsächlich gelieferten
-  Herstellers geprüft.
+- **Wichtig:** Die aktualisierten Kursdiagramme zeigen den BC337-25 mit C–B–E bei Blick auf die flache Seite und nach unten gerichteten Beinen. Die frühere S8050-Ausrichtung nicht übernehmen. Herstellerdatenblatt prüfen; ein zusätzlicher 1-kΩ-Widerstand liegt parallel zum Piezo.
 
 ## Warum das Elektronik-Projekt-Kit nicht genügt
 
@@ -211,7 +205,7 @@ nicht:
   220 Ω, 1 kΩ, 2 kΩ und 10 kΩ;
 - der enthaltene Summer ist aktiv und kann nicht die programmierten Tonhöhen
   des Workshops erzeugen;
-- Potentiometer, HC-SR04, 8er-NeoPixel-Stick und S8050 fehlen.
+- Potentiometer, HC-SR04, 8er-NeoPixel-Stick und BC337-25 fehlen.
 
 Das Kit wäre daher nur eine zusätzliche Materialsammlung und kein vollständiger
 Klassensatz für diesen Workshop.
@@ -224,7 +218,7 @@ Klassensatz für diesen Workshop.
 3. USB-Anschlüsse der Schulgeräte zählen.
 4. Bei BerryBase B2B ein Mengenangebot für 38 Sets und die genannten
    Reserve-Stückzahlen anfragen.
-5. Nach der geplanten Schaltplanänderung BC337-25 und gegebenenfalls den
+5. BC337-25 und gegebenenfalls den
    passiven Summer separat beschaffen.
 6. Nach Lieferung 38 nummerierte Sets zusammenstellen; Sets 36–38 als Reserve
    zurückhalten.

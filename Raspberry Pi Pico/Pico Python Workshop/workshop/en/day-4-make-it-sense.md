@@ -16,7 +16,7 @@ requirements, test cases<br>
 ## Safety gate
 
 Keep the Day 3 LED, button, potentiometer and RGB module in place.
-Extend the 65-column build with the protected sensor, then its buzzer driver;
+Extend the 63-column build with the protected sensor, then its buzzer driver;
 do not move existing components or join the 3.3 V and 5 V rails.
 
 The HC-SR04 is a 5 V device, but Pico GPIO is 3.3 V-only. You must add the
@@ -112,12 +112,14 @@ Disconnect USB. Build the transistor driver from
 Open the [scalable, accessible buzzer diagram](../../diagrams/passive-buzzer.html) for
 the exact connection table, transistor orientation, and pre-power checks.
 
-![Passive buzzer and S8050 transistor-driver breadboard wiring](../../diagrams/passive-buzzer.png)
+![Passive buzzer and BC337-25 transistor-driver breadboard wiring](../../diagrams/passive-buzzer.png)
 
 For comparison and attribution, see the official Freenove
 [passive-buzzer circuit](https://docs.freenove.com/projects/fnk0063/en/latest/_images/Chapter07_11.png)
 and [Buzzer lesson](https://docs.freenove.com/projects/fnk0063/en/latest/fnk0063/codes/Python/7_Buzzer.html).
 The local diagram is original course artwork informed by that source.
+
+Check BC337-25 C–B–E, the 1 kΩ base resistor and the additional 1 kΩ resistor across the piezo. The five hole positions between piezo contacts include both contact holes.
 
 Run [`code/day-4/day4_02_buzzer_test.py`](../../code/day-4/day4_02_buzzer_test.py). Start with
 brief sounds and low PWM duty. Visual-only participation is always acceptable.
@@ -169,7 +171,7 @@ Build in layers:
 2. Keep the verified sensor divider and tested buzzer circuit in their existing
    positions. Add nothing; the combined diagram shows the same retained build.
 3. Compare every combined connection with the HTML table.
-4. Ask an instructor to check 5 V, the divider, transistor `E/B/C`, and common
+4. Ask an instructor to check 5 V, the divider, transistor `C/B/E`, and common
    ground.
 5. Reconnect and rerun the separate sensor and buzzer tests before starting the
    combined program.

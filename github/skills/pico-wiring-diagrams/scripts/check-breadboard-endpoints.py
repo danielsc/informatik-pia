@@ -33,6 +33,9 @@ class EndpointParser(HTMLParser):
         self._defs_depth = 0
         self._in_terminal_pattern = False
         self.terminal_hole_radius = None
+        self.rail_pattern = None
+        self.rail_holes = []
+        self._in_rail_pattern = False
         self.structure_errors = []
 
     def handle_starttag(self, tag, attrs):
@@ -42,6 +45,11 @@ class EndpointParser(HTMLParser):
             self._defs_depth += 1
         if tag == "pattern" and element_id == "terminal-holes":
             self._in_terminal_pattern = True
+        if tag == "pattern" and element_id == "rail-holes":
+            self._in_rail_pattern = True
+            self.rail_pattern = attributes
+        elif tag == "circle" and self._in_rail_pattern and attributes.get("r") == "4.5":
+            self.rail_holes.append(attributes)
         elif (
             tag == "circle"
             and self._in_terminal_pattern
@@ -107,6 +115,8 @@ class EndpointParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "pattern" and self._in_terminal_pattern:
             self._in_terminal_pattern = False
+        if tag == "pattern":
+            self._in_rail_pattern = False
         if tag == "g" and self._connections_depth > 0:
             self._connections_depth -= 1
         if tag == "defs" and self._defs_depth > 0:
@@ -258,6 +268,11 @@ def hole_at(point, fields, origin_x, origin_y, pitch_x, pitch_y):
     in_field = any(
         number(field, "x") <= hole_x < number(field, "x") + number(field, "width")
         and number(field, "y") <= hole_y < number(field, "y") + number(field, "height")
+        and (
+            "data-rail-group-size" not in field
+            or grid_index(hole_x, number(field, "x") + pitch_x / 2, pitch_x)
+            % int(field["data-rail-group-pitch"]) < int(field["data-rail-group-size"])
+        )
         for field in fields
     )
     return hole_x, hole_y, in_field
@@ -323,6 +338,29 @@ def main():
         pitch_x = number(document.breadboard, "data-hole-pitch-x")
         pitch_y = number(document.breadboard, "data-hole-pitch-y")
         hole_radius = float(document.terminal_hole_radius)
+        if document.breadboard.get("data-hole-columns") != "63":
+            raise ValueError("The purchased breadboard must have 63 terminal columns")
+        if document.rail_pattern is None or (
+            number(document.rail_pattern, "x") != 130
+            or number(document.rail_pattern, "width") != 156
+            or number(document.rail_pattern, "height") != 27
+            or [(number(hole, "cx"), number(hole, "cy")) for hole in document.rail_holes]
+            != [(x, 13.5) for x in (13, 39, 65, 91, 117)]
+        ):
+            raise ValueError("Rail artwork must repeat five holes followed by one empty position")
+        for field in document.fields:
+            rail = "power-rail" in field.get("id", "")
+            if rail:
+                if (
+                    number(field, "x") != 130 or number(field, "width") != 1534
+                    or field.get("fill") != "url(#rail-holes)"
+                    or field.get("data-rail-group-size") != "5"
+                    or field.get("data-rail-group-pitch") != "6"
+                    or field.get("data-rail-hole-count") != "50"
+                ):
+                    raise ValueError("Each rail row must contain 50 holes, with both corner areas empty")
+            elif number(field, "x") != 78 or number(field, "width") != 1638:
+                raise ValueError("Each terminal field must contain 63 columns at 26 px pitch")
         clipped_rows = clipped_hole_rows(
             document.fields, origin_y, pitch_y, hole_radius
         )
